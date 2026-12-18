@@ -4,11 +4,19 @@
   "private": true,
   "type": "module",
   "license": "MIT",
-  "engines": { "node": ">=22.18.0" },
+  "engines": {
+    "node": ">=22.18.0"
+  },
   "scripts": {
     "test": "vitest run",
     "test:cov": "vitest run --coverage",
-    "typecheck": "tsc --noEmit"
+    "typecheck": "tsc --noEmit",
+    "crew": "node src/crew.ts",
+    "night": "zsh scripts/night.sh",
+    "plugtest": "zsh scripts/plugtest.sh",
+    "baseline": "node src/cli/baseline.ts",
+    "report": "node src/cli/report.ts",
+    "audit": "node src/cli/audit.ts"
   },
   "dependencies": {
     "@future-agi/omega-core": "1.5.0"
