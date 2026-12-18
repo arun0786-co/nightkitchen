@@ -1,0 +1,16 @@
+import { copyFileSync, existsSync, mkdirSync, writeFileSync } from "node:fs";
+import { join } from "node:path";
+import { loadConfig } from "../config.ts";
+import { Ledger } from "../ledger.ts";
+import { morningReport } from "../report.ts";
+
+const cfg = loadConfig(process.env);
+const ledger = new Ledger(join(cfg.stateDir, "events.jsonl"));
+const events = ledger.read();
+const night = process.argv[2] ?? (events[0]?.at ?? new Date().toISOString()).slice(0, 10);
+const dir = join("runs", night);
+mkdirSync(dir, { recursive: true });
+writeFileSync(join(dir, "morning-report.md"), morningReport(events, (n) => `https://github.com/${cfg.forkSlug}/pull/${n}`));
+copyFileSync(ledger.path, join(dir, "events.jsonl"));
+if (existsSync(join(cfg.stateDir, "crew.log"))) copyFileSync(join(cfg.stateDir, "crew.log"), join(dir, "crew.log"));
+console.log(`wrote ${join(dir, "morning-report.md")}`);
