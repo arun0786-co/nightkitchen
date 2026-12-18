@@ -1,0 +1,38 @@
+import { join } from "node:path";
+
+export type Config = {
+  forkSlug: string;
+  forkPath: string;
+  base: string;
+  sonarProject: string;
+  sonarToken: string;
+  nvidiaKey: string;
+  model: string;
+  stateDir: string;
+  workRoot: string;
+  tirion: string;
+  python: string;
+};
+
+export function loadConfig(env: NodeJS.ProcessEnv): Config {
+  const need = (name: string): string => {
+    const v = env[name];
+    if (!v) throw new Error(`${name} is not set`);
+    return v;
+  };
+  const home = need("HOME");
+  const forkPath = env.NK_FORK_PATH ?? join(home, "workspace", "nk-fork");
+  return {
+    forkSlug: env.NK_FORK_SLUG ?? "arun0786-co/httpie",
+    forkPath,
+    base: env.NK_BASE ?? "master",
+    sonarProject: env.NK_SONAR_PROJECT ?? "arun0786-co_httpie",
+    sonarToken: need("SONAR_TOKEN"),
+    nvidiaKey: need("NVIDIA_API_KEY"),
+    model: env.NK_MODEL ?? "z-ai/glm-5.3-flash",
+    stateDir: env.NK_STATE ?? "state",
+    workRoot: env.NK_WORK ?? join(home, "workspace", "nk-work"),
+    tirion: env.NK_TIRION ?? join(home, ".local", "bin", "tirion"),
+    python: env.NK_PYTHON ?? join(forkPath, ".venv", "bin", "python")
+  };
+}

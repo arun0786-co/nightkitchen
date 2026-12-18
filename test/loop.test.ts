@@ -1,0 +1,143 @@
+import { mkdirSync, mkdtempSync, writeFileSync } from "node:fs";
+import { tmpdir } from "node:os";
+import { join } from "node:path";
+import { describe, expect, it } from "vitest";
+import { Ledger } from "../src/ledger.ts";
+import { crewLoop, inFlight, type LoopOptions } from "../src/loop.ts";
+import type { Job } from "../src/night.ts";
+import type { SonarIssue } from "../src/sonar.ts";
+
+const issue = (key: string, rule = "python:S9000"): SonarIssue => ({ key, rule, file: `tests/${key}.py`, line: 1, message: "" });
+
+function clock(steps: number) {
+  let t = 0;
+  return { now: () => new Date(t), until: new Date(steps), sleep: async () => void t++, tick: () => t++ };
+}
+
+function opts(over: Partial<LoopOptions> & { stateDir: string; ledger: Ledger }): LoopOptions {
+  const c = clock(1);
+  return {
+    listIssues: async () => [],
+    runIssue: async () => {
+      throw new Error("not set");
+    },
+    until: c.until,
+    now: c.now,
+    sleep: c.sleep,
+    log: () => {},
+    ...over
+  };
+}
+
+const setup = () => {
+  const stateDir = mkdtempSync(join(tmpdir(), "nk-loop-"));
+  return { stateDir, ledger: new Ledger(join(stateDir, "events.jsonl")) };
+};
+
+const writeJob = (stateDir: string, job: Job) => {
+  mkdirSync(join(stateDir, "jobs"), { recursive: true });
+  writeFileSync(join(stateDir, "jobs", `${job.issue.key}.json`), JSON.stringify(job));
+};
+
+describe("inFlight", () => {
+  it("finds nothing without a jobs folder", () => {
+    expect(inFlight(setup().stateDir, new Set())).toBeUndefined();
+  });
+
+  it("finds an unfinished job and skips finished ones", () => {
+    const { stateDir } = setup();
+    writeJob(stateDir, { issue: issue("A"), branch: "nk/A", dir: "/w/A", merged: true });
+    writeJob(stateDir, { issue: issue("B"), branch: "nk/B", dir: "/w/B", rejected: "x" });
+    writeJob(stateDir, { issue: issue("C"), branch: "nk/C", dir: "/w/C" });
+    writeJob(stateDir, { issue: issue("D"), branch: "nk/D", dir: "/w/D" });
+    expect(inFlight(stateDir, new Set(["C"]))?.key).toBe("D");
+  });
+});
+
+describe("crewLoop", () => {
+  it("works through the allowlisted issues until the deadline", async () => {
+    const { stateDir, ledger } = setup();
+    const c = clock(3);
+    const ran: string[] = [];
+    const r = await crewLoop(
+      opts({
+        stateDir,
+        ledger,
+        until: c.until,
+        now: c.now,
+        sleep: c.sleep,
+        listIssues: async () => [issue("B"), issue("X", "python:S4830"), issue("A")],
+        runIssue: async (i) => {
+          ran.push(i.key);
+          ledger.append("merged", i.key, { pr: 1 });
+          c.tick();
+          return { issue: i, branch: "", dir: "", merged: true, pr: 1 };
+        }
+      })
+    );
+    expect(ran).toEqual(["A", "B"]);
+    expect(r).toEqual({ merged: 2, rejected: 0 });
+  });
+
+  it("resumes the in-flight job before asking sonar", async () => {
+    const { stateDir, ledger } = setup();
+    writeJob(stateDir, { issue: issue("Z"), branch: "nk/Z", dir: "/w/Z" });
+    const ran: string[] = [];
+    const c = clock(1);
+    await crewLoop(
+      opts({
+        stateDir,
+        ledger,
+        until: c.until,
+        now: c.now,
+        sleep: c.sleep,
+        listIssues: async () => {
+          throw new Error("should not be called");
+        },
+        runIssue: async (i) => {
+          ran.push(i.key);
+          c.tick();
+          return { issue: i, branch: "", dir: "", rejected: "tests" };
+        }
+      })
+    );
+    expect(ran).toEqual(["Z"]);
+  });
+
+  it("waits when sonar is down", async () => {
+    const { stateDir, ledger } = setup();
+    const logs: string[] = [];
+    await crewLoop(opts({ stateDir, ledger, listIssues: async () => Promise.reject(new Error("503")), log: (m) => logs.push(m) }));
+    expect(logs[0]).toContain("sonar unavailable: Error: 503");
+  });
+
+  it("idles when nothing is left", async () => {
+    const { stateDir, ledger } = setup();
+    const logs: string[] = [];
+    await crewLoop(opts({ stateDir, ledger, log: (m) => logs.push(m) }));
+    expect(logs).toEqual(["no open issue on the allowlist; waiting"]);
+  });
+
+  it("gives up on an issue after three failed attempts", async () => {
+    const { stateDir, ledger } = setup();
+    const c = clock(5);
+    let calls = 0;
+    const r = await crewLoop(
+      opts({
+        stateDir,
+        ledger,
+        until: c.until,
+        now: c.now,
+        sleep: c.sleep,
+        listIssues: async () => [issue("A")],
+        runIssue: async () => {
+          calls++;
+          throw new Error("model 503");
+        }
+      })
+    );
+    expect(calls).toBe(3);
+    expect(r.rejected).toBe(1);
+    expect(ledger.read().at(-1)?.detail).toEqual({ reason: "gave up after 3 failed attempts" });
+  });
+});
