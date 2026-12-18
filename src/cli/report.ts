@@ -11,6 +11,6 @@ const night = process.argv[2] ?? (events[0]?.at ?? new Date().toISOString()).sli
 const dir = join("runs", night);
 mkdirSync(dir, { recursive: true });
 writeFileSync(join(dir, "morning-report.md"), morningReport(events, (n) => `https://github.com/${cfg.forkSlug}/pull/${n}`));
-copyFileSync(ledger.path, join(dir, "events.jsonl"));
+if (existsSync(ledger.path)) copyFileSync(ledger.path, join(dir, "events.jsonl"));
 if (existsSync(join(cfg.stateDir, "crew.log"))) copyFileSync(join(cfg.stateDir, "crew.log"), join(dir, "crew.log"));
 console.log(`wrote ${join(dir, "morning-report.md")}`);
