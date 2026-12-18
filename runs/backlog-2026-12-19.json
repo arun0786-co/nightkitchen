@@ -1,0 +1,568 @@
+{
+ "taken_at": "2026-12-18T19:21:28+00:00",
+ "project": "arun0786-co_httpie",
+ "fork_head": "5b604c3",
+ "total": 56,
+ "issues": [
+  {
+   "key": "AaKKbLwD9O4JGqD7zecf",
+   "rule": "githubactions:S7637",
+   "component": "arun0786-co_httpie:.github/workflows/release-brew.yml",
+   "line": 21,
+   "message": "Use full commit SHA hash for this dependency.",
+   "severity": "MAJOR",
+   "type": "VULNERABILITY",
+   "creationDate": "2023-01-04T11:18:15+0000"
+  },
+  {
+   "key": "AaKKbLxW9O4JGqD7zec8",
+   "rule": "python:S8519",
+   "component": "arun0786-co_httpie:httpie/cli/nested_json/interpret.py",
+   "line": 125,
+   "message": "Replace \"list(...)[0]\" with \"next(iter(...))\" to avoid materializing the entire iterable.",
+   "severity": "MAJOR",
+   "type": "CODE_SMELL",
+   "creationDate": "2022-10-01T10:38:19+0000"
+  },
+  {
+   "key": "AaKKbLwB9O4JGqD7zecc",
+   "rule": "githubactions:S8541",
+   "component": "arun0786-co_httpie:.github/workflows/release-linux-standalone.yml",
+   "line": 54,
+   "message": "Omitting \"--only-binary :all:\" can lead to the execution of setup scripts. Make sure it is safe here.",
+   "severity": "MAJOR",
+   "type": "VULNERABILITY",
+   "creationDate": "2022-05-06T12:40:14+0000"
+  },
+  {
+   "key": "AaKKbLwB9O4JGqD7zecd",
+   "rule": "githubactions:S8544",
+   "component": "arun0786-co_httpie:.github/workflows/release-linux-standalone.yml",
+   "line": 54,
+   "message": "Using dependencies without locking resolved versions is security-sensitive.",
+   "severity": "MAJOR",
+   "type": "VULNERABILITY",
+   "creationDate": "2022-05-06T12:40:14+0000"
+  },
+  {
+   "key": "AaKKbLxo9O4JGqD7zedD",
+   "rule": "python:S4830",
+   "component": "arun0786-co_httpie:httpie/internal/update_warnings.py",
+   "line": 44,
+   "message": "Enable server certificate validation on this SSL/TLS connection.",
+   "severity": "CRITICAL",
+   "type": "VULNERABILITY",
+   "creationDate": "2022-05-05T18:18:20+0000"
+  },
+  {
+   "key": "AaKKbLvx9O4JGqD7zecZ",
+   "rule": "githubactions:S7637",
+   "component": "arun0786-co_httpie:.github/workflows/content.yml",
+   "line": 17,
+   "message": "Use full commit SHA hash for this dependency.",
+   "severity": "MAJOR",
+   "type": "VULNERABILITY",
+   "creationDate": "2022-04-15T20:35:46+0000"
+  },
+  {
+   "key": "AaKKbLxM9O4JGqD7zecu",
+   "rule": "docker:S6471",
+   "component": "arun0786-co_httpie:extras/packaging/linux/Dockerfile",
+   "line": 3,
+   "message": "The \"ubuntu\" image runs with \"root\" as the default user. Make sure it is safe here.",
+   "severity": "MINOR",
+   "type": "VULNERABILITY",
+   "creationDate": "2022-04-14T15:11:12+0000"
+  },
+  {
+   "key": "AaKKbLxM9O4JGqD7zecv",
+   "rule": "docker:S6500",
+   "component": "arun0786-co_httpie:extras/packaging/linux/Dockerfile",
+   "line": 6,
+   "message": "Make sure automatically installing recommended packages is safe here.",
+   "severity": "MINOR",
+   "type": "CODE_SMELL",
+   "creationDate": "2022-04-14T15:11:12+0000"
+  },
+  {
+   "key": "AaKKbLxM9O4JGqD7zecw",
+   "rule": "docker:S6500",
+   "component": "arun0786-co_httpie:extras/packaging/linux/Dockerfile",
+   "line": 7,
+   "message": "Make sure automatically installing recommended packages is safe here.",
+   "severity": "MINOR",
+   "type": "CODE_SMELL",
+   "creationDate": "2022-04-14T15:11:12+0000"
+  },
+  {
+   "key": "AaKKbLxM9O4JGqD7zecx",
+   "rule": "docker:S6500",
+   "component": "arun0786-co_httpie:extras/packaging/linux/Dockerfile",
+   "line": 12,
+   "message": "Make sure automatically installing recommended packages is safe here.",
+   "severity": "MINOR",
+   "type": "CODE_SMELL",
+   "creationDate": "2022-04-14T15:11:12+0000"
+  },
+  {
+   "key": "AaKKbLxM9O4JGqD7zecy",
+   "rule": "docker:S6500",
+   "component": "arun0786-co_httpie:extras/packaging/linux/Dockerfile",
+   "line": 15,
+   "message": "Make sure automatically installing recommended packages is safe here.",
+   "severity": "MINOR",
+   "type": "CODE_SMELL",
+   "creationDate": "2022-04-14T15:11:12+0000"
+  },
+  {
+   "key": "AaKKbLxM9O4JGqD7zect",
+   "rule": "docker:S6470",
+   "component": "arun0786-co_httpie:extras/packaging/linux/Dockerfile",
+   "line": 17,
+   "message": "Adding files recursively might inadvertently add sensitive data to the container. Make sure it is safe here.",
+   "severity": "CRITICAL",
+   "type": "VULNERABILITY",
+   "creationDate": "2022-04-14T15:11:12+0000"
+  },
+  {
+   "key": "AaKKbLxM9O4JGqD7zecz",
+   "rule": "docker:S7029",
+   "component": "arun0786-co_httpie:extras/packaging/linux/Dockerfile",
+   "line": 17,
+   "message": "Replace this ADD instruction with a COPY instruction.",
+   "severity": "MAJOR",
+   "type": "CODE_SMELL",
+   "creationDate": "2022-04-14T15:11:12+0000"
+  },
+  {
+   "key": "AaKKbLxM9O4JGqD7zec0",
+   "rule": "docker:S8541",
+   "component": "arun0786-co_httpie:extras/packaging/linux/Dockerfile",
+   "line": 26,
+   "message": "Omitting \"--only-binary :all:\" can lead to the execution of setup scripts. Make sure it is safe here.",
+   "severity": "MAJOR",
+   "type": "VULNERABILITY",
+   "creationDate": "2022-04-14T15:11:12+0000"
+  },
+  {
+   "key": "AaKKbLxM9O4JGqD7zec1",
+   "rule": "docker:S8541",
+   "component": "arun0786-co_httpie:extras/packaging/linux/Dockerfile",
+   "line": 27,
+   "message": "Omitting \"--only-binary :all:\" can lead to the execution of setup scripts. Make sure it is safe here.",
+   "severity": "MAJOR",
+   "type": "VULNERABILITY",
+   "creationDate": "2022-04-14T15:11:12+0000"
+  },
+  {
+   "key": "AaKKbLxM9O4JGqD7zec2",
+   "rule": "docker:S8544",
+   "component": "arun0786-co_httpie:extras/packaging/linux/Dockerfile",
+   "line": 27,
+   "message": "Using dependencies without locking resolved versions is security-sensitive.",
+   "severity": "MAJOR",
+   "type": "VULNERABILITY",
+   "creationDate": "2022-04-14T15:11:12+0000"
+  },
+  {
+   "key": "AaKKbLxM9O4JGqD7zec3",
+   "rule": "docker:S8541",
+   "component": "arun0786-co_httpie:extras/packaging/linux/Dockerfile",
+   "line": 28,
+   "message": "Omitting \"--only-binary :all:\" can lead to the execution of setup scripts. Make sure it is safe here.",
+   "severity": "MAJOR",
+   "type": "VULNERABILITY",
+   "creationDate": "2022-04-14T15:11:12+0000"
+  },
+  {
+   "key": "AaKKbLxM9O4JGqD7zec4",
+   "rule": "docker:S8544",
+   "component": "arun0786-co_httpie:extras/packaging/linux/Dockerfile",
+   "line": 28,
+   "message": "Using dependencies without locking resolved versions is security-sensitive.",
+   "severity": "MAJOR",
+   "type": "VULNERABILITY",
+   "creationDate": "2022-04-14T15:11:12+0000"
+  },
+  {
+   "key": "AaKKbLxK9O4JGqD7zecs",
+   "rule": "python:S9152",
+   "component": "arun0786-co_httpie:extras/scripts/generate_man_pages.py",
+   "line": 94,
+   "message": "Cleanup after this \"yield\" may be skipped on early exit.",
+   "severity": "MAJOR",
+   "type": "CODE_SMELL",
+   "creationDate": "2022-04-14T14:43:10+0000"
+  },
+  {
+   "key": "AaKKbLxf9O4JGqD7zedB",
+   "rule": "pythonbugs:S2259",
+   "component": "arun0786-co_httpie:httpie/manager/tasks/sessions.py",
+   "line": 23,
+   "message": "Fix this call that leads to a attribute access on a value that can be 'None'.",
+   "severity": "MAJOR",
+   "type": "BUG",
+   "creationDate": "2022-04-03T13:48:31+0000"
+  },
+  {
+   "key": "AaKKbLxf9O4JGqD7zec_",
+   "rule": "pythonbugs:S2259",
+   "component": "arun0786-co_httpie:httpie/manager/tasks/sessions.py",
+   "line": 31,
+   "message": "Fix this call that leads to a attribute access on a value that can be 'None'.",
+   "severity": "MAJOR",
+   "type": "BUG",
+   "creationDate": "2022-04-03T13:48:31+0000"
+  },
+  {
+   "key": "AaKKbLxf9O4JGqD7zedA",
+   "rule": "pythonbugs:S2259",
+   "component": "arun0786-co_httpie:httpie/manager/tasks/sessions.py",
+   "line": 64,
+   "message": "Fix this call that leads to a attribute access on a value that can be 'None'.",
+   "severity": "MAJOR",
+   "type": "BUG",
+   "creationDate": "2022-04-03T13:48:31+0000"
+  },
+  {
+   "key": "AaKKbLwF9O4JGqD7zeck",
+   "rule": "githubactions:S7637",
+   "component": "arun0786-co_httpie:.github/workflows/benchmark.yml",
+   "line": 41,
+   "message": "Use full commit SHA hash for this dependency.",
+   "severity": "MAJOR",
+   "type": "VULNERABILITY",
+   "creationDate": "2022-03-22T19:50:08+0000"
+  },
+  {
+   "key": "AaKKbLwF9O4JGqD7zecj",
+   "rule": "githubactions:S7637",
+   "component": "arun0786-co_httpie:.github/workflows/benchmark.yml",
+   "line": 33,
+   "message": "Use full commit SHA hash for this dependency.",
+   "severity": "MAJOR",
+   "type": "VULNERABILITY",
+   "creationDate": "2022-03-22T19:49:25+0000"
+  },
+  {
+   "key": "AaKKbLva9O4JGqD7zecY",
+   "rule": "githubactions:S7637",
+   "component": "arun0786-co_httpie:.github/workflows/release-pypi.yml",
+   "line": 28,
+   "message": "Use full commit SHA hash for this dependency.",
+   "severity": "MAJOR",
+   "type": "VULNERABILITY",
+   "creationDate": "2022-03-09T12:26:51+0000"
+  },
+  {
+   "key": "AaKKbLxu9O4JGqD7zedF",
+   "rule": "pythonbugs:S2259",
+   "component": "arun0786-co_httpie:httpie/sessions.py",
+   "line": 120,
+   "message": "Fix this call that leads to a attribute access on a value that can be 'None'.",
+   "severity": "MAJOR",
+   "type": "BUG",
+   "creationDate": "2022-03-07T20:29:48+0000"
+  },
+  {
+   "key": "AaKKbLxx9O4JGqD7zedJ",
+   "rule": "pythonsecurity:S8707",
+   "component": "arun0786-co_httpie:httpie/ssl_.py",
+   "line": 97,
+   "message": "Path Traversal via faulty LLM-supplied CLI arguments in ssl_._is_key_file_encrypted()",
+   "severity": "MAJOR",
+   "type": "VULNERABILITY",
+   "creationDate": "2022-03-07T13:09:07+0000"
+  },
+  {
+   "key": "AaKKbLwF9O4JGqD7zech",
+   "rule": "githubactions:S8541",
+   "component": "arun0786-co_httpie:.github/workflows/benchmark.yml",
+   "line": 24,
+   "message": "Omitting \"--only-binary :all:\" can lead to the execution of setup scripts. Make sure it is safe here.",
+   "severity": "MAJOR",
+   "type": "VULNERABILITY",
+   "creationDate": "2021-12-14T15:05:25+0000"
+  },
+  {
+   "key": "AaKKbLwF9O4JGqD7zeci",
+   "rule": "githubactions:S8544",
+   "component": "arun0786-co_httpie:.github/workflows/benchmark.yml",
+   "line": 24,
+   "message": "Using dependencies without locking resolved versions is security-sensitive.",
+   "severity": "MAJOR",
+   "type": "VULNERABILITY",
+   "creationDate": "2021-12-14T15:05:25+0000"
+  },
+  {
+   "key": "AaKKbLwF9O4JGqD7zecl",
+   "rule": "githubactions:S7637",
+   "component": "arun0786-co_httpie:.github/workflows/benchmark.yml",
+   "line": 50,
+   "message": "Use full commit SHA hash for this dependency.",
+   "severity": "MAJOR",
+   "type": "VULNERABILITY",
+   "creationDate": "2021-12-14T15:05:25+0000"
+  },
+  {
+   "key": "AaKKbLxc9O4JGqD7zec-",
+   "rule": "pythonbugs:S2259",
+   "component": "arun0786-co_httpie:httpie/cli/argparser.py",
+   "line": 124,
+   "message": "Fix this attribute access on a value that can be 'None'.",
+   "severity": "MAJOR",
+   "type": "BUG",
+   "creationDate": "2021-11-30T08:12:51+0000"
+  },
+  {
+   "key": "AaKKbLxh9O4JGqD7zedC",
+   "rule": "python:S3699",
+   "component": "arun0786-co_httpie:httpie/manager/tasks/plugins.py",
+   "line": 235,
+   "message": "Remove this use of the output from \"list\"; \"list\" doesn\u2019t return anything.",
+   "severity": "MAJOR",
+   "type": "BUG",
+   "creationDate": "2021-11-30T08:12:51+0000"
+  },
+  {
+   "key": "AaKKbLt89O4JGqD7zecT",
+   "rule": "pythonsecurity:S8705",
+   "component": "arun0786-co_httpie:docs/contributors/fetch.py",
+   "line": 181,
+   "message": "Command Argument Injection via command-line argument in fetch.release_date()",
+   "severity": "MAJOR",
+   "type": "VULNERABILITY",
+   "creationDate": "2021-10-14T08:33:14+0000"
+  },
+  {
+   "key": "AaKKbLt89O4JGqD7zecS",
+   "rule": "python:S6903",
+   "component": "arun0786-co_httpie:docs/contributors/fetch.py",
+   "line": 206,
+   "message": "Don't use `datetime.datetime.utcnow` to create this datetime object.",
+   "severity": "CRITICAL",
+   "type": "CODE_SMELL",
+   "creationDate": "2021-10-14T08:33:14+0000"
+  },
+  {
+   "key": "AaKKbLwA9O4JGqD7zeca",
+   "rule": "githubactions:S7637",
+   "component": "arun0786-co_httpie:.github/workflows/release-snap.yml",
+   "line": 33,
+   "message": "Use full commit SHA hash for this dependency.",
+   "severity": "MAJOR",
+   "type": "VULNERABILITY",
+   "creationDate": "2021-10-08T09:24:24+0000"
+  },
+  {
+   "key": "AaKKbLwA9O4JGqD7zecb",
+   "rule": "githubactions:S7637",
+   "component": "arun0786-co_httpie:.github/workflows/release-snap.yml",
+   "line": 36,
+   "message": "Use full commit SHA hash for this dependency.",
+   "severity": "MAJOR",
+   "type": "VULNERABILITY",
+   "creationDate": "2021-10-08T09:24:24+0000"
+  },
+  {
+   "key": "AaKKbLwE9O4JGqD7zecg",
+   "rule": "githubactions:S7637",
+   "component": "arun0786-co_httpie:.github/workflows/test-package-linux-snap.yml",
+   "line": 17,
+   "message": "Use full commit SHA hash for this dependency.",
+   "severity": "MAJOR",
+   "type": "VULNERABILITY",
+   "creationDate": "2021-09-10T08:30:44+0000"
+  },
+  {
+   "key": "AaKKbLwC9O4JGqD7zece",
+   "rule": "githubactions:S7637",
+   "component": "arun0786-co_httpie:.github/workflows/docs-check-markdown.yml",
+   "line": 15,
+   "message": "Use full commit SHA hash for this dependency.",
+   "severity": "MAJOR",
+   "type": "VULNERABILITY",
+   "creationDate": "2021-09-09T13:52:24+0000"
+  },
+  {
+   "key": "AaKKbLvY9O4JGqD7zecU",
+   "rule": "githubactions:S8541",
+   "component": "arun0786-co_httpie:.github/workflows/tests.yml",
+   "line": 45,
+   "message": "Omitting \"--only-binary :all:\" can lead to the execution of setup scripts. Make sure it is safe here.",
+   "severity": "MAJOR",
+   "type": "VULNERABILITY",
+   "creationDate": "2021-09-08T14:41:55+0000"
+  },
+  {
+   "key": "AaKKbLvY9O4JGqD7zecV",
+   "rule": "githubactions:S8544",
+   "component": "arun0786-co_httpie:.github/workflows/tests.yml",
+   "line": 45,
+   "message": "Using dependencies without locking resolved versions is security-sensitive.",
+   "severity": "MAJOR",
+   "type": "VULNERABILITY",
+   "creationDate": "2021-09-08T14:41:55+0000"
+  },
+  {
+   "key": "AaKKbLvY9O4JGqD7zecW",
+   "rule": "githubactions:S8541",
+   "component": "arun0786-co_httpie:.github/workflows/tests.yml",
+   "line": 46,
+   "message": "Omitting \"--only-binary :all:\" can lead to the execution of setup scripts. Make sure it is safe here.",
+   "severity": "MAJOR",
+   "type": "VULNERABILITY",
+   "creationDate": "2021-09-08T14:41:55+0000"
+  },
+  {
+   "key": "AaKKbLvY9O4JGqD7zecX",
+   "rule": "githubactions:S8544",
+   "component": "arun0786-co_httpie:.github/workflows/tests.yml",
+   "line": 46,
+   "message": "Using dependencies without locking resolved versions is security-sensitive.",
+   "severity": "MAJOR",
+   "type": "VULNERABILITY",
+   "creationDate": "2021-09-08T14:41:55+0000"
+  },
+  {
+   "key": "AaKKbLxx9O4JGqD7zedG",
+   "rule": "python:S930",
+   "component": "arun0786-co_httpie:httpie/ssl_.py",
+   "line": 77,
+   "message": "Remove this unexpected named argument 'ciphers'.",
+   "severity": "BLOCKER",
+   "type": "BUG",
+   "creationDate": "2020-05-23T18:30:25+0000"
+  },
+  {
+   "key": "AaKKbLxx9O4JGqD7zedH",
+   "rule": "python:S930",
+   "component": "arun0786-co_httpie:httpie/ssl_.py",
+   "line": 78,
+   "message": "Remove this unexpected named argument 'ssl_version'.",
+   "severity": "BLOCKER",
+   "type": "BUG",
+   "creationDate": "2020-05-23T18:30:25+0000"
+  },
+  {
+   "key": "AaKKbLxx9O4JGqD7zedI",
+   "rule": "python:S930",
+   "component": "arun0786-co_httpie:httpie/ssl_.py",
+   "line": 82,
+   "message": "Remove this unexpected named argument 'cert_reqs'.",
+   "severity": "BLOCKER",
+   "type": "BUG",
+   "creationDate": "2020-05-23T18:30:25+0000"
+  },
+  {
+   "key": "AaKKbLxc9O4JGqD7zec9",
+   "rule": "python:S8786",
+   "component": "arun0786-co_httpie:httpie/cli/argparser.py",
+   "line": 216,
+   "message": "Simplify this regular expression to reduce its runtime, as it has super-linear performance due to backtracking.",
+   "severity": "MAJOR",
+   "type": "CODE_SMELL",
+   "creationDate": "2019-08-31T13:17:10+0000"
+  },
+  {
+   "key": "AaKKbLwU9O4JGqD7zecm",
+   "rule": "python:S9000",
+   "component": "arun0786-co_httpie:tests/test_cli.py",
+   "line": 28,
+   "message": "Prefer the context manager form: wrap the raising code in \"with pytest.raises(...)\".",
+   "severity": "MAJOR",
+   "type": "BUG",
+   "creationDate": "2019-08-31T13:17:10+0000"
+  },
+  {
+   "key": "AaKKbLxq9O4JGqD7zedE",
+   "rule": "python:S930",
+   "component": "arun0786-co_httpie:httpie/core.py",
+   "line": 79,
+   "message": "Remove this unexpected named argument 'env'.",
+   "severity": "BLOCKER",
+   "type": "BUG",
+   "creationDate": "2019-08-29T11:08:02+0000"
+  },
+  {
+   "key": "AaKKbLxU9O4JGqD7zec6",
+   "rule": "python:S8510",
+   "component": "arun0786-co_httpie:httpie/output/streams.py",
+   "line": 208,
+   "message": "Rename this loop variable; it shadows the outer loop variable \"line\".",
+   "severity": "CRITICAL",
+   "type": "CODE_SMELL",
+   "creationDate": "2014-05-12T17:12:39+0000"
+  },
+  {
+   "key": "AaKKbLxU9O4JGqD7zec7",
+   "rule": "python:S8510",
+   "component": "arun0786-co_httpie:httpie/output/streams.py",
+   "line": 208,
+   "message": "Rename this loop variable; it shadows the outer loop variable \"lf\".",
+   "severity": "CRITICAL",
+   "type": "CODE_SMELL",
+   "creationDate": "2014-05-12T17:12:39+0000"
+  },
+  {
+   "key": "AaKKbLxU9O4JGqD7zec5",
+   "rule": "python:S1845",
+   "component": "arun0786-co_httpie:httpie/output/streams.py",
+   "line": 96,
+   "message": "Rename field \"chunk_size\" to prevent any misunderstanding/clash with field \"CHUNK_SIZE\" defined on line 91",
+   "severity": "BLOCKER",
+   "type": "CODE_SMELL",
+   "creationDate": "2014-04-27T19:58:00+0000"
+  },
+  {
+   "key": "AaKKbLw09O4JGqD7zecn",
+   "rule": "python:S9000",
+   "component": "arun0786-co_httpie:tests/test_downloads.py",
+   "line": 38,
+   "message": "Prefer the context manager form: wrap the raising code in \"with pytest.raises(...)\".",
+   "severity": "MAJOR",
+   "type": "BUG",
+   "creationDate": "2014-04-24T17:32:55+0000"
+  },
+  {
+   "key": "AaKKbLw09O4JGqD7zeco",
+   "rule": "python:S9000",
+   "component": "arun0786-co_httpie:tests/test_downloads.py",
+   "line": 41,
+   "message": "Prefer the context manager form: wrap the raising code in \"with pytest.raises(...)\".",
+   "severity": "MAJOR",
+   "type": "BUG",
+   "creationDate": "2014-04-24T17:32:55+0000"
+  },
+  {
+   "key": "AaKKbLw09O4JGqD7zecp",
+   "rule": "python:S9000",
+   "component": "arun0786-co_httpie:tests/test_downloads.py",
+   "line": 44,
+   "message": "Prefer the context manager form: wrap the raising code in \"with pytest.raises(...)\".",
+   "severity": "MAJOR",
+   "type": "BUG",
+   "creationDate": "2014-04-24T17:32:55+0000"
+  },
+  {
+   "key": "AaKKbLw09O4JGqD7zecq",
+   "rule": "python:S9000",
+   "component": "arun0786-co_httpie:tests/test_downloads.py",
+   "line": 47,
+   "message": "Prefer the context manager form: wrap the raising code in \"with pytest.raises(...)\".",
+   "severity": "MAJOR",
+   "type": "BUG",
+   "creationDate": "2014-04-24T17:32:55+0000"
+  },
+  {
+   "key": "AaKKbLw09O4JGqD7zecr",
+   "rule": "python:S9000",
+   "component": "arun0786-co_httpie:tests/test_downloads.py",
+   "line": 50,
+   "message": "Prefer the context manager form: wrap the raising code in \"with pytest.raises(...)\".",
+   "severity": "MAJOR",
+   "type": "BUG",
+   "creationDate": "2014-04-24T17:32:55+0000"
+  }
+ ]
+}
