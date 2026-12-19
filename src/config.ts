@@ -29,7 +29,7 @@ export function loadConfig(env: NodeJS.ProcessEnv): Config {
     sonarProject: env.NK_SONAR_PROJECT ?? "arun0786-co_httpie",
     sonarToken: need("SONAR_TOKEN"),
     nvidiaKey: need("NVIDIA_API_KEY"),
-    model: env.NK_MODEL ?? "z-ai/glm-5.3-flash",
+    model: env.NK_MODEL ?? "nvidia/nemotron-3-ultra-550b-a55b",
     stateDir: env.NK_STATE ?? "state",
     workRoot: env.NK_WORK ?? join(home, "workspace", "nk-work"),
     tirion: env.NK_TIRION ?? join(home, ".local", "bin", "tirion"),

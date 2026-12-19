@@ -12,7 +12,7 @@ describe("loadConfig", () => {
       sonarProject: "arun0786-co_httpie",
       sonarToken: "s",
       nvidiaKey: "n",
-      model: "z-ai/glm-5.3-flash",
+      model: "nvidia/nemotron-3-ultra-550b-a55b",
       stateDir: "state",
       workRoot: "/h/workspace/nk-work",
       tirion: "/h/.local/bin/tirion",

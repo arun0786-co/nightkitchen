@@ -67,7 +67,9 @@ export function parseUses(fileText: string, line: number): { action: string; ref
 export type FixResult = { ok: boolean; exitCode: number; summary: string };
 
 export function fixEnv(env: NodeJS.ProcessEnv): NodeJS.ProcessEnv {
-  return { PATH: env.PATH ?? "", HOME: env.HOME ?? "", NVIDIA_API_KEY: env.NVIDIA_API_KEY ?? "" };
+  const out: NodeJS.ProcessEnv = { PATH: env.PATH ?? "", HOME: env.HOME ?? "", NVIDIA_API_KEY: env.NVIDIA_API_KEY ?? "" };
+  if (env.TIRION_BUILD_BASE_MODEL) out.TIRION_BUILD_BASE_MODEL = env.TIRION_BUILD_BASE_MODEL;
+  return out;
 }
 
 export async function runFix(exec: Exec, tirion: string, dir: string, prompt: string, resultFile: string, env: NodeJS.ProcessEnv): Promise<FixResult> {

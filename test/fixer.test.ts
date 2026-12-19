@@ -66,6 +66,10 @@ describe("runFix", () => {
     expect(fixEnv({ PATH: "/bin", HOME: "/h", NVIDIA_API_KEY: "k", SONAR_TOKEN: "s", GH_TOKEN: "g" })).toEqual({ PATH: "/bin", HOME: "/h", NVIDIA_API_KEY: "k" });
   });
 
+  it("passes the build model to tirion when it is set", () => {
+    expect(fixEnv({ PATH: "/bin", TIRION_BUILD_BASE_MODEL: "m" })).toEqual({ PATH: "/bin", HOME: "", NVIDIA_API_KEY: "", TIRION_BUILD_BASE_MODEL: "m" });
+  });
+
   it("runs tirion headless in the worktree and reads the summary", async () => {
     const dir = mkdtempSync(join(tmpdir(), "nk-fix-"));
     const resultFile = join(dir, "r.json");

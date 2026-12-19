@@ -50,7 +50,7 @@ const d: Deps = {
   workRoot: cfg.workRoot,
   tirion: cfg.tirion,
   python: cfg.python,
-  env: process.env,
+  env: { ...process.env, TIRION_BUILD_BASE_MODEL: cfg.model },
   baseline: JSON.parse(readFileSync(join(cfg.stateDir, "baseline.json"), "utf8")) as string[],
   gatePollMs: 30_000,
   gateTimeoutMs: 20 * 60_000,
