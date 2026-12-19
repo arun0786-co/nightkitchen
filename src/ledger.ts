@@ -55,6 +55,6 @@ export class Ledger {
   duplicates(): string[] {
     const counts = new Map<string, number>();
     for (const e of this.read()) if (e.kind === "merged") counts.set(e.issueKey, (counts.get(e.issueKey) ?? 0) + 1);
-    return [...counts].filter(([, n]) => n > 1).map(([k]) => k).sort();
+    return [...counts].filter(([, n]) => n > 1).map(([k]) => k).sort((a, b) => a.localeCompare(b));
   }
 }

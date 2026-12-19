@@ -8,6 +8,7 @@ const cfg = loadConfig(process.env);
 const ledger = new Ledger(join(cfg.stateDir, "events.jsonl"));
 const events = ledger.read();
 const night = process.argv[2] ?? (events[0]?.at ?? new Date().toISOString()).slice(0, 10);
+if (!/^\d{4}-\d{2}-\d{2}$/.test(night)) throw new Error(`night must be YYYY-MM-DD, got ${night}`);
 const dir = join("runs", night);
 mkdirSync(dir, { recursive: true });
 writeFileSync(join(dir, "morning-report.md"), morningReport(events, (n) => `https://github.com/${cfg.forkSlug}/pull/${n}`));

@@ -27,7 +27,7 @@ export function parsePytestFailures(out: string): string[] {
     const m = /^(FAILED|ERROR) (\S+)/.exec(line);
     if (m?.[2]) ids.add(m[2]);
   }
-  return [...ids].sort();
+  return [...ids].sort((a, b) => a.localeCompare(b));
 }
 
 export function newFailures(baseline: string[], now: string[]): string[] {

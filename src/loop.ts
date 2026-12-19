@@ -9,7 +9,7 @@ import type { SonarIssue } from "./sonar.ts";
 export function inFlight(stateDir: string, finished: Set<string>): SonarIssue | undefined {
   const dir = join(stateDir, "jobs");
   if (!existsSync(dir)) return undefined;
-  for (const name of readdirSync(dir).filter((n) => n.endsWith(".json")).sort()) {
+  for (const name of readdirSync(dir).filter((n) => n.endsWith(".json")).sort((a, b) => a.localeCompare(b))) {
     const job = JSON.parse(readFileSync(join(dir, name), "utf8")) as Job;
     if (job.rejected === undefined && !job.merged && !finished.has(job.issue.key)) return job.issue;
   }
