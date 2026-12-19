@@ -1,0 +1,7 @@
+{"at":"2026-12-19T12:29:11.848Z","kind":"boot","issueKey":"-","detail":{"pid":33795,"until":"2026-12-19T12:59:00.000Z","model":"z-ai/glm-5.3-flash"}}
+{"at":"2026-12-19T12:29:13.380Z","kind":"picked","issueKey":"AaKKbLxW9O4JGqD7zec8","detail":{"rule":"python:S8519","file":"httpie/cli/nested_json/interpret.py","line":125}}
+{"at":"2026-12-19T12:34:05.818Z","kind":"boot","issueKey":"-","detail":{"pid":40442,"until":"2026-12-19T12:59:00.000Z","model":"z-ai/glm-5.3-flash"}}
+{"at":"2026-12-19T12:39:48.842Z","kind":"boot","issueKey":"-","detail":{"pid":48204,"until":"2026-12-19T12:59:00.000Z","model":"z-ai/glm-5.3-flash"}}
+{"at":"2026-12-19T12:43:18.864Z","kind":"boot","issueKey":"-","detail":{"pid":53038,"until":"2026-12-19T12:59:00.000Z","model":"z-ai/glm-5.3-flash"}}
+{"at":"2026-12-19T12:58:20.415Z","kind":"fixed","issueKey":"AaKKbLxW9O4JGqD7zec8","detail":{"exitCode":143,"summary":"  next: retry it in the session with `tirion --resume sess_67edb6889698a038`","resultFile":"state/tirion/AaKKbLxW9O4JGqD7zec8.json"}}
+{"at":"2026-12-19T12:58:20.415Z","kind":"rejected","issueKey":"AaKKbLxW9O4JGqD7zec8","detail":{"reason":"tirion exit 143:   next: retry it in the session with `tirion --resume sess_67edb6889698a038`","pr":null}}
