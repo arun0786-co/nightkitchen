@@ -8,6 +8,7 @@ export type Config = {
   sonarToken: string;
   nvidiaKey: string;
   model: string;
+  fixModels: string[];
   stateDir: string;
   workRoot: string;
   tirion: string;
@@ -22,6 +23,7 @@ export function loadConfig(env: NodeJS.ProcessEnv): Config {
   };
   const home = need("HOME");
   const forkPath = env.NK_FORK_PATH ?? join(home, "workspace", "nk-fork");
+  const model = env.NK_MODEL ?? "nvidia/nemotron-3-ultra-550b-a55b";
   return {
     forkSlug: env.NK_FORK_SLUG ?? "arun0786-co/httpie",
     forkPath,
@@ -29,7 +31,8 @@ export function loadConfig(env: NodeJS.ProcessEnv): Config {
     sonarProject: env.NK_SONAR_PROJECT ?? "arun0786-co_httpie",
     sonarToken: need("SONAR_TOKEN"),
     nvidiaKey: need("NVIDIA_API_KEY"),
-    model: env.NK_MODEL ?? "nvidia/nemotron-3-ultra-550b-a55b",
+    model,
+    fixModels: env.NK_FIX_MODELS?.split(",") ?? [model, "poolside/laguna-xs-2.1"],
     stateDir: env.NK_STATE ?? "state",
     workRoot: env.NK_WORK ?? join(home, "workspace", "nk-work"),
     tirion: env.NK_TIRION ?? join(home, ".local", "bin", "tirion"),

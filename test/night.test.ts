@@ -12,19 +12,21 @@ type World = {
   numstat: string;
   pytest: string;
   tirionCode: number;
+  failModels: string[];
   gate: GateStatus;
   failMergeOnce: boolean;
   workflowFile: string;
   prState: string;
 };
 
-type Call = { cmd: string; args: string[] };
+type Call = { cmd: string; args: string[]; model?: string };
 
 function setup(over: Partial<World> = {}) {
   const w: World = {
     numstat: "1\t1\ttests/test_cli.py\n",
     pytest: "FAILED tests/test_cli_ui.py::test_naked[args3] - AssertionError\n1 failed, 1016 passed\n",
     tirionCode: 0,
+    failModels: [],
     gate: "OK",
     failMergeOnce: false,
     workflowFile: "",
@@ -34,8 +36,9 @@ function setup(over: Partial<World> = {}) {
   const root = mkdtempSync(join(tmpdir(), "nk-night-"));
   const calls: Call[] = [];
   const ok = (r: Partial<ExecResult> = {}): ExecResult => ({ code: 0, stdout: "", stderr: "", ...r });
-  const exec: Exec = async (cmd, args) => {
-    calls.push({ cmd, args });
+  const exec: Exec = async (cmd, args, opts) => {
+    const model = opts.env?.TIRION_BUILD_BASE_MODEL;
+    calls.push(model === undefined ? { cmd, args } : { cmd, args, model });
     const sub = args.join(" ");
     if (cmd === "git") {
       if (args[0] === "worktree" && args[1] === "add") {
@@ -53,7 +56,7 @@ function setup(over: Partial<World> = {}) {
       const resultFile = args[args.indexOf("--result-file") + 1] ?? "";
       mkdirSync(dirname(resultFile), { recursive: true });
       writeFileSync(resultFile, JSON.stringify({ final_text: "Replaced list(x)[0] with next(iter(x))." }));
-      return ok({ code: w.tirionCode });
+      return ok({ code: model !== undefined && w.failModels.includes(model) ? 1 : w.tirionCode });
     }
     if (cmd === "python") return ok({ code: 1, stdout: w.pytest });
     if (cmd === "gh") {
@@ -86,6 +89,7 @@ function setup(over: Partial<World> = {}) {
     stateDir: join(root, "state"),
     workRoot: join(root, "work"),
     tirion: "tirion",
+    fixModels: ["m1", "m2"],
     python: "python",
     env: { PATH: "/bin", HOME: "/h", NVIDIA_API_KEY: "k", SONAR_TOKEN: "secret" },
     baseline: ["tests/test_cli_ui.py::test_naked[args3]"],
@@ -129,6 +133,12 @@ describe("night workflow", () => {
   it("rejects new test failures but not the baseline ones", async () => {
     const { d } = setup({ pytest: "FAILED tests/test_cli_ui.py::test_naked[args3] - x\nFAILED tests/test_new.py::test_b - y\n" });
     expect((await runIssue(d, issue)).rejected).toBe("new test failures: tests/test_new.py::test_b");
+  });
+
+  it("tries the next model when tirion fails on one", async () => {
+    const { d, calls } = setup({ failModels: ["m1"] });
+    expect((await runIssue(d, issue)).merged).toBe(true);
+    expect(calls.filter((c) => c.cmd === "tirion").map((c) => c.model)).toEqual(["m1", "m2"]);
   });
 
   it.each([1, 75, 124, 143])("leaves the issue open when tirion exits %i", async (code) => {

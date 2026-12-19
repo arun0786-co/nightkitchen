@@ -1,5 +1,5 @@
 import { existsSync, mkdirSync, readFileSync, renameSync, writeFileSync } from "node:fs";
-import { join } from "node:path";
+import { dirname, join, resolve } from "node:path";
 import {
   AgentWorkflowRunner,
   OmegaRuntime,
@@ -14,7 +14,7 @@ import {
   type ModelProvider
 } from "@future-agi/omega-core";
 import type { Exec } from "./exec.ts";
-import { fixPrompt, parseUses, runFix } from "./fixer.ts";
+import { fixPrompt, parseUses, runFix, type FixResult } from "./fixer.ts";
 import { commitAndPush, prepareWorktree, removeWorktree, resetWorktree, stagedDiff, type Repo } from "./git.ts";
 import { actionSha, closePr, mergePr, openPr } from "./github.ts";
 import type { Ledger } from "./ledger.ts";
@@ -30,6 +30,7 @@ export type Deps = {
   stateDir: string;
   workRoot: string;
   tirion: string;
+  fixModels: string[];
   python: string;
   env: NodeJS.ProcessEnv;
   baseline: string[];
@@ -123,10 +124,17 @@ export function steps(d: Deps) {
     step("fix", "Run Tirion on the issue in its worktree.", async (job) => {
       await resetWorktree(d.exec, job.dir, d.repo.base);
       const prompt = fixPrompt(job.issue, job.actionSha === undefined ? {} : { actionSha: job.actionSha });
-      const resultFile = join(d.stateDir, "tirion", `${safe(job.issue.key)}.json`);
-      mkdirSync(join(resultFile, ".."), { recursive: true });
-      const r = await runFix(d.exec, d.tirion, job.dir, prompt, resultFile, d.env);
-      d.ledger.append("fixed", job.issue.key, { exitCode: r.exitCode, summary: r.summary, resultFile });
+      const resultFile = resolve(d.stateDir, "tirion", `${safe(job.issue.key)}.json`);
+      mkdirSync(dirname(resultFile), { recursive: true });
+      let r: FixResult = { ok: false, exitCode: 1, summary: "no fix model" };
+      let model = "";
+      for (const m of d.fixModels) {
+        model = m;
+        r = await runFix(d.exec, d.tirion, job.dir, prompt, resultFile, { ...d.env, TIRION_BUILD_BASE_MODEL: m });
+        if (r.ok) break;
+        await resetWorktree(d.exec, job.dir, d.repo.base);
+      }
+      d.ledger.append("fixed", job.issue.key, { model, exitCode: r.exitCode, summary: r.summary, resultFile });
       if (!r.ok) throw new Error(`tirion exit ${r.exitCode}: ${r.summary}; retry later`);
       job.fixSummary = r.summary;
       save(d, job);

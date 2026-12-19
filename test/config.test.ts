@@ -13,6 +13,7 @@ describe("loadConfig", () => {
       sonarToken: "s",
       nvidiaKey: "n",
       model: "nvidia/nemotron-3-ultra-550b-a55b",
+      fixModels: ["nvidia/nemotron-3-ultra-550b-a55b", "poolside/laguna-xs-2.1"],
       stateDir: "state",
       workRoot: "/h/workspace/nk-work",
       tirion: "/h/.local/bin/tirion",
@@ -23,6 +24,8 @@ describe("loadConfig", () => {
   it("takes overrides from NK_ variables", () => {
     const c = loadConfig({ ...env, NK_FORK_PATH: "/f", NK_MODEL: "m", NK_STATE: "/s" });
     expect([c.forkPath, c.python, c.model, c.stateDir]).toEqual(["/f", "/f/.venv/bin/python", "m", "/s"]);
+    expect(c.fixModels[0]).toBe("m");
+    expect(loadConfig({ ...env, NK_FIX_MODELS: "a,b" }).fixModels).toEqual(["a", "b"]);
   });
 
   it("refuses to start without a token", () => {
