@@ -6,7 +6,7 @@ set -u
 cd "${0:A:h}/.."
 mkdir -p state
 until_hhmm=${1:-06:00}
-end=$(date -j -f "%H:%M" "$until_hhmm" +%s)
+end=$(date -j -f "%H:%M:%S" "$until_hhmm:00" +%s)
 [ $end -le $(date +%s) ] && end=$(( end + 86400 ))
 pg=0
 trap '[ $pg -gt 0 ] && kill -KILL -- -$pg 2>/dev/null; exit 130' INT TERM HUP
