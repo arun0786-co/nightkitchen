@@ -14,6 +14,7 @@ describe("loadConfig", () => {
       nvidiaKey: "n",
       model: "nvidia/nemotron-3-ultra-550b-a55b",
       fixModels: ["nvidia/nemotron-3-ultra-550b-a55b", "poolside/laguna-xs-2.1"],
+      reviewModel: "poolside/laguna-xs-2.1",
       stateDir: "state",
       workRoot: "/h/workspace/nk-work",
       tirion: "/h/.local/bin/tirion",

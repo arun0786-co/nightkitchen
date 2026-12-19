@@ -9,6 +9,7 @@ export type Config = {
   nvidiaKey: string;
   model: string;
   fixModels: string[];
+  reviewModel: string;
   stateDir: string;
   workRoot: string;
   tirion: string;
@@ -33,6 +34,7 @@ export function loadConfig(env: NodeJS.ProcessEnv): Config {
     nvidiaKey: need("NVIDIA_API_KEY"),
     model,
     fixModels: env.NK_FIX_MODELS?.split(",") ?? [model, "poolside/laguna-xs-2.1"],
+    reviewModel: env.NK_REVIEW_MODEL ?? "poolside/laguna-xs-2.1",
     stateDir: env.NK_STATE ?? "state",
     workRoot: env.NK_WORK ?? join(home, "workspace", "nk-work"),
     tirion: env.NK_TIRION ?? join(home, ".local", "bin", "tirion"),

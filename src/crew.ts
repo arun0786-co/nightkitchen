@@ -45,7 +45,7 @@ const d: Deps = {
   repo: { slug: cfg.forkSlug, path: cfg.forkPath, base: cfg.base },
   ledger,
   gate: (pr) => sonar.gate(cfg.sonarProject, pr),
-  model: chatCompletionsModel({ id: "nvidia", baseUrl: "https://integrate.api.nvidia.com/v1", model: cfg.model, apiKey: cfg.nvidiaKey }),
+  model: chatCompletionsModel({ id: "nvidia", baseUrl: "https://integrate.api.nvidia.com/v1", model: cfg.reviewModel, apiKey: cfg.nvidiaKey }),
   stateDir: cfg.stateDir,
   workRoot: cfg.workRoot,
   tirion: cfg.tirion,
