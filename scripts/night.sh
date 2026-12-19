@@ -1,5 +1,6 @@
 #!/bin/zsh
 # one unattended night: keep the mac awake and restart the crew if it dies, until the deadline.
+# each crew runs in its own process group, so a killed crew never leaves tirion or pytest running.
 # usage: scripts/night.sh [HH:MM]   (default 06:00)
 set -u
 cd "${0:A:h}/.."
@@ -7,8 +8,14 @@ mkdir -p state
 until_hhmm=${1:-06:00}
 end=$(date -j -f "%H:%M" "$until_hhmm" +%s)
 [ $end -le $(date +%s) ] && end=$(( end + 86400 ))
+pg=0
+trap '[ $pg -gt 0 ] && kill -KILL -- -$pg 2>/dev/null; exit 130' INT TERM HUP
 while [ $(date +%s) -lt $end ]; do
-  caffeinate -i node src/crew.ts --until $until_hhmm >> state/crew.log 2>&1
-  echo "$(date -u +%FT%TZ) crew exited with $?" >> state/crew.log
+  perl -e 'setpgrp(0, 0); exec @ARGV' caffeinate -i node src/crew.ts --until $until_hhmm >> state/crew.log 2>&1 &
+  pg=$!
+  wait $pg
+  rc=$?
+  kill -KILL -- -$pg 2>/dev/null
+  echo "$(date -u +%FT%TZ) crew exited with $rc" >> state/crew.log
   sleep 5
 done

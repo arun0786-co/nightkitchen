@@ -131,17 +131,11 @@ describe("night workflow", () => {
     expect((await runIssue(d, issue)).rejected).toBe("new test failures: tests/test_new.py::test_b");
   });
 
-  it("rejects when tirion fails", async () => {
-    const { d, calls } = setup({ tirionCode: 1 });
-    const job = await runIssue(d, issue);
-    expect(job.rejected).toBe("tirion exit 1: Replaced list(x)[0] with next(iter(x)).");
-    expect(calls.some((c) => c.cmd === "python")).toBe(false);
-  });
-
-  it.each([75, 124])("leaves the issue open when tirion exits %i (model unreachable or timed out)", async (code) => {
-    const { d, w, ledger } = setup({ tirionCode: code });
+  it.each([1, 75, 124, 143])("leaves the issue open when tirion exits %i", async (code) => {
+    const { d, w, ledger, calls } = setup({ tirionCode: code });
     await expect(runIssue(d, issue)).rejects.toThrow("workflow failed");
     expect(ledger.finished().has(issue.key)).toBe(false);
+    expect(calls.some((c) => c.cmd === "python")).toBe(false);
     w.tirionCode = 0;
     expect((await runIssue(d, issue)).merged).toBe(true);
   });

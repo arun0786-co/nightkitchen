@@ -127,8 +127,7 @@ export function steps(d: Deps) {
       mkdirSync(join(resultFile, ".."), { recursive: true });
       const r = await runFix(d.exec, d.tirion, job.dir, prompt, resultFile, d.env);
       d.ledger.append("fixed", job.issue.key, { exitCode: r.exitCode, summary: r.summary, resultFile });
-      if (r.exitCode === 75 || r.exitCode === 124) throw new Error(`tirion could not reach the model (exit ${r.exitCode}); retry later`);
-      if (!r.ok) return reject(d, job, `tirion exit ${r.exitCode}: ${r.summary}`);
+      if (!r.ok) throw new Error(`tirion exit ${r.exitCode}: ${r.summary}; retry later`);
       job.fixSummary = r.summary;
       save(d, job);
       return "fixed";

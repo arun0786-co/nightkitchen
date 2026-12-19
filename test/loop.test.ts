@@ -55,6 +55,26 @@ describe("inFlight", () => {
 });
 
 describe("crewLoop", () => {
+  it("never sleeps past the deadline", async () => {
+    const { stateDir, ledger } = setup();
+    let t = 0;
+    const slept: number[] = [];
+    await crewLoop(
+      opts({
+        stateDir,
+        ledger,
+        until: new Date(1000),
+        now: () => new Date(t),
+        sleep: async (ms) => {
+          slept.push(ms);
+          t += ms + 1;
+        },
+        idleMs: 600_000
+      })
+    );
+    expect(slept).toEqual([1000]);
+  });
+
   it("works through the allowlisted issues until the deadline", async () => {
     const { stateDir, ledger } = setup();
     const c = clock(3);

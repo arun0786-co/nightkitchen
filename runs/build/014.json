@@ -1,0 +1,304 @@
+{
+  "schema_version": 1,
+  "session_id": "sess_bd986ab6acf96211",
+  "outcome": {
+    "status": "failed"
+  },
+  "exit_code": 75,
+  "exit_classification": "connection_lost",
+  "final_text": "All five files read. Comparing the card content against the current files, the changes are:\n\n- `scripts/night.sh`: new process-group comment, `pg=0` + `trap`, and the perl `setpgrp` loop body\n- `src/night.ts`: fix step now throws on any non-zero tirion exit (replacing the 75/124 special case + reject)\n- `src/loop.ts`: new `pause` helper, all three sleeps routed through it\n- `test/night.test.ts`: the two tirion-exit tests replaced by one `it.each([1, 75, 124, 143])`\n- `test/loop.test.ts`: new \"never sleeps past the deadline\" test\n\nApplying exactly those changes:",
+  "tools": {
+    "calls": 4,
+    "successes": 4,
+    "errors": 0,
+    "denials": 0
+  },
+  "permissions": {
+    "mode": "auto-approve-ask",
+    "auto_approved": 0,
+    "denied": 0
+  },
+  "usage": {
+    "pricing_status": [
+      {
+        "provider": "openai_compatible",
+        "provider_profile": "openai_compatible",
+        "model": "z-ai/glm-5.3-flash",
+        "pricing": {
+          "origin": "unattributed",
+          "estimate_only": false,
+          "accounting_unavailable": true
+        },
+        "unpriced_reason": "the provider returned no token counts or charged amount",
+        "accounting_available": false,
+        "pin_rate_config_path": [
+          "base_model_facts",
+          "openai_compatible:z-ai/glm-5.3-flash"
+        ]
+      }
+    ],
+    "turn": {
+      "input_tokens": 60051,
+      "output_tokens": 22297,
+      "reasoning_output_tokens": 20508,
+      "cached_input_tokens": 0,
+      "cache_write_input_tokens": null,
+      "estimated_usd_micros": null,
+      "pricing": [
+        {
+          "origin": "unattributed",
+          "estimate_only": false,
+          "accounting_unavailable": true
+        }
+      ],
+      "unpriced_provider_calls": 2,
+      "pricing_coverage_unknown": true,
+      "provider_request_attempts": 4,
+      "failed_provider_requests": 1,
+      "provider_tool_items_raw": 3,
+      "provider_tool_calls_effective": 3,
+      "provider_requests": [
+        {
+          "process_scope_id": "c0f0475de90c022a74d6ba8d15b22b95",
+          "sequence": 1,
+          "logical_request_sequence": 1,
+          "attempt": 1,
+          "lane": "task",
+          "requested_provider": "openai_compatible",
+          "provider_profile": "openai_compatible",
+          "requested_model": "z-ai/glm-5.3-flash",
+          "wire_protocol": "open_ai_chat_completions",
+          "requested_service_tier": "standard",
+          "dispatch_evidence": "transport_dispatch",
+          "failure_phase": "headers",
+          "failure_kind": "transport",
+          "failure_retryability": "terminal",
+          "settlement": "retried",
+          "usage_authority": "unavailable",
+          "usage_unavailable_reason": "attempt_not_accepted",
+          "estimated_input_tokens": 18573,
+          "gate_input_tokens": 16106,
+          "context_limit_unavailable_reason": "raw_context_window_unknown",
+          "requested_output_tokens": 32000,
+          "cost_unavailable_reason": "pricing_unavailable",
+          "service_tier": "standard",
+          "service_tier_source": "requested"
+        },
+        {
+          "process_scope_id": "c0f0475de90c022a74d6ba8d15b22b95",
+          "sequence": 2,
+          "logical_request_sequence": 1,
+          "attempt": 2,
+          "lane": "task",
+          "requested_provider": "openai_compatible",
+          "provider_profile": "openai_compatible",
+          "requested_model": "z-ai/glm-5.3-flash",
+          "wire_protocol": "open_ai_chat_completions",
+          "requested_service_tier": "standard",
+          "served_model": "z-ai/glm-5.3-flash",
+          "retry_of_sequence": 1,
+          "retry_reason": "stream_reconnect",
+          "dispatch_evidence": "transport_dispatch",
+          "response_accepted": true,
+          "settlement": "settled",
+          "usage_authority": "provider_reported",
+          "input_tokens": 19596,
+          "cached_input_tokens": 0,
+          "output_tokens": 13062,
+          "reasoning_output_tokens": 12965,
+          "estimated_input_tokens": 18573,
+          "gate_input_tokens": 16106,
+          "context_limit_unavailable_reason": "raw_context_window_unknown",
+          "requested_output_tokens": 32000,
+          "pricing": [
+            {
+              "origin": "unattributed",
+              "estimate_only": false,
+              "accounting_unavailable": true
+            }
+          ],
+          "cost_unavailable_reason": "pricing_unavailable",
+          "service_tier": "standard",
+          "service_tier_source": "requested",
+          "provider_tool_items_raw": 2,
+          "provider_tool_calls_effective": 2
+        },
+        {
+          "process_scope_id": "c0f0475de90c022a74d6ba8d15b22b95",
+          "sequence": 3,
+          "logical_request_sequence": 2,
+          "attempt": 1,
+          "lane": "task",
+          "requested_provider": "openai_compatible",
+          "provider_profile": "openai_compatible",
+          "requested_model": "z-ai/glm-5.3-flash",
+          "wire_protocol": "open_ai_chat_completions",
+          "requested_service_tier": "standard",
+          "served_model": "z-ai/glm-5.3-flash",
+          "dispatch_evidence": "transport_dispatch",
+          "response_accepted": true,
+          "settlement": "settled",
+          "usage_authority": "provider_reported",
+          "input_tokens": 40455,
+          "cached_input_tokens": 0,
+          "output_tokens": 9235,
+          "reasoning_output_tokens": 7543,
+          "estimated_input_tokens": 40343,
+          "gate_input_tokens": 39352,
+          "context_limit_unavailable_reason": "raw_context_window_unknown",
+          "requested_output_tokens": 32000,
+          "pricing": [
+            {
+              "origin": "unattributed",
+              "estimate_only": false,
+              "accounting_unavailable": true
+            }
+          ],
+          "cost_unavailable_reason": "pricing_unavailable",
+          "service_tier": "standard",
+          "service_tier_source": "requested",
+          "provider_tool_items_raw": 1,
+          "provider_tool_calls_effective": 1
+        }
+      ]
+    },
+    "session": {
+      "input_tokens": 60051,
+      "output_tokens": 22297,
+      "reasoning_output_tokens": 20508,
+      "cached_input_tokens": 0,
+      "cache_write_input_tokens": null,
+      "estimated_usd_micros": null,
+      "pricing": [
+        {
+          "origin": "unattributed",
+          "estimate_only": false,
+          "accounting_unavailable": true
+        }
+      ],
+      "unpriced_provider_calls": 2,
+      "pricing_coverage_unknown": true,
+      "provider_request_attempts": 4,
+      "failed_provider_requests": 1,
+      "provider_connect_failures": {
+        "dns": 5
+      },
+      "provider_tool_items_raw": 3,
+      "provider_tool_calls_effective": 3,
+      "provider_requests": [
+        {
+          "process_scope_id": "c0f0475de90c022a74d6ba8d15b22b95",
+          "sequence": 1,
+          "logical_request_sequence": 1,
+          "attempt": 1,
+          "lane": "task",
+          "requested_provider": "openai_compatible",
+          "provider_profile": "openai_compatible",
+          "requested_model": "z-ai/glm-5.3-flash",
+          "wire_protocol": "open_ai_chat_completions",
+          "requested_service_tier": "standard",
+          "dispatch_evidence": "transport_dispatch",
+          "failure_phase": "headers",
+          "failure_kind": "transport",
+          "failure_retryability": "terminal",
+          "settlement": "retried",
+          "usage_authority": "unavailable",
+          "usage_unavailable_reason": "attempt_not_accepted",
+          "estimated_input_tokens": 18573,
+          "gate_input_tokens": 16106,
+          "context_limit_unavailable_reason": "raw_context_window_unknown",
+          "requested_output_tokens": 32000,
+          "cost_unavailable_reason": "pricing_unavailable",
+          "service_tier": "standard",
+          "service_tier_source": "requested"
+        },
+        {
+          "process_scope_id": "c0f0475de90c022a74d6ba8d15b22b95",
+          "sequence": 2,
+          "logical_request_sequence": 1,
+          "attempt": 2,
+          "lane": "task",
+          "requested_provider": "openai_compatible",
+          "provider_profile": "openai_compatible",
+          "requested_model": "z-ai/glm-5.3-flash",
+          "wire_protocol": "open_ai_chat_completions",
+          "requested_service_tier": "standard",
+          "served_model": "z-ai/glm-5.3-flash",
+          "retry_of_sequence": 1,
+          "retry_reason": "stream_reconnect",
+          "dispatch_evidence": "transport_dispatch",
+          "response_accepted": true,
+          "settlement": "settled",
+          "usage_authority": "provider_reported",
+          "input_tokens": 19596,
+          "cached_input_tokens": 0,
+          "output_tokens": 13062,
+          "reasoning_output_tokens": 12965,
+          "estimated_input_tokens": 18573,
+          "gate_input_tokens": 16106,
+          "context_limit_unavailable_reason": "raw_context_window_unknown",
+          "requested_output_tokens": 32000,
+          "pricing": [
+            {
+              "origin": "unattributed",
+              "estimate_only": false,
+              "accounting_unavailable": true
+            }
+          ],
+          "cost_unavailable_reason": "pricing_unavailable",
+          "service_tier": "standard",
+          "service_tier_source": "requested",
+          "provider_tool_items_raw": 2,
+          "provider_tool_calls_effective": 2
+        },
+        {
+          "process_scope_id": "c0f0475de90c022a74d6ba8d15b22b95",
+          "sequence": 3,
+          "logical_request_sequence": 2,
+          "attempt": 1,
+          "lane": "task",
+          "requested_provider": "openai_compatible",
+          "provider_profile": "openai_compatible",
+          "requested_model": "z-ai/glm-5.3-flash",
+          "wire_protocol": "open_ai_chat_completions",
+          "requested_service_tier": "standard",
+          "served_model": "z-ai/glm-5.3-flash",
+          "dispatch_evidence": "transport_dispatch",
+          "response_accepted": true,
+          "settlement": "settled",
+          "usage_authority": "provider_reported",
+          "input_tokens": 40455,
+          "cached_input_tokens": 0,
+          "output_tokens": 9235,
+          "reasoning_output_tokens": 7543,
+          "estimated_input_tokens": 40343,
+          "gate_input_tokens": 39352,
+          "context_limit_unavailable_reason": "raw_context_window_unknown",
+          "requested_output_tokens": 32000,
+          "pricing": [
+            {
+              "origin": "unattributed",
+              "estimate_only": false,
+              "accounting_unavailable": true
+            }
+          ],
+          "cost_unavailable_reason": "pricing_unavailable",
+          "service_tier": "standard",
+          "service_tier_source": "requested",
+          "provider_tool_items_raw": 1,
+          "provider_tool_calls_effective": 1
+        }
+      ]
+    }
+  },
+  "provider": "openai_compatible",
+  "configured_model": "z-ai/glm-5.3-flash",
+  "memory_extraction_route": {
+    "provider": "openai_compatible",
+    "model": "z-ai/glm-5.3-flash"
+  },
+  "model_steps": 2,
+  "sandbox_degraded": false,
+  "approval_bypass": true,
+  "error": "Couldn't reach the provider after retrying: error sending request for url (https://integrate.api.nvidia.com/v1/chat/completions): dns error: failed to lookup address information: nodename nor servname provided, or not known; gave up after 7 reconnect attempts over 73s · check your connection, then try again"
+}

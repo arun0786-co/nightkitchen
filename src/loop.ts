@@ -33,6 +33,7 @@ export type LoopOptions = {
 export async function crewLoop(o: LoopOptions): Promise<{ merged: number; rejected: number }> {
   const maxFailures = o.maxFailures ?? 3;
   const failures = new Map<string, number>();
+  const pause = (ms: number) => o.sleep(Math.min(ms, Math.max(0, o.until.getTime() - o.now().getTime())));
   let merged = 0;
   let rejected = 0;
   while (o.now() < o.until) {
@@ -42,13 +43,13 @@ export async function crewLoop(o: LoopOptions): Promise<{ merged: number; reject
         issue = pick(await o.listIssues(), o.ledger.finished(), ALLOWED_RULES);
       } catch (err) {
         o.log(`sonar unavailable: ${String(err)}`);
-        await o.sleep(o.errorMs ?? 60_000);
+        await pause(o.errorMs ?? 60_000);
         continue;
       }
     }
     if (!issue) {
       o.log("no open issue on the allowlist; waiting");
-      await o.sleep(o.idleMs ?? 600_000);
+      await pause(o.idleMs ?? 600_000);
       continue;
     }
     o.log(`working on ${issue.key} (${issue.rule} ${issue.file}:${issue.line ?? "-"})`);
@@ -65,7 +66,7 @@ export async function crewLoop(o: LoopOptions): Promise<{ merged: number; reject
         o.ledger.append("rejected", issue.key, { reason: `gave up after ${n} failed attempts` });
         rejected++;
       }
-      await o.sleep(o.errorMs ?? 60_000);
+      await pause(o.errorMs ?? 60_000);
     }
   }
   return { merged, rejected };
