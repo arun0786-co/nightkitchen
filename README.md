@@ -83,10 +83,6 @@ each card is in [`runs/build/`](runs/build/). House rules for the agent are in
 - `runs/backlog-2026-12-19.json`: the fork's open SonarQube issues, taken before the crew touched it.
 - `runs/<date>/`: each night's ledger (`events.jsonl`), crew log and morning report.
 
-## other tools
-
-TODO (decide before submission): list any other AI tools used, as the hackathon rules require.
-
 ## license
 
 MIT
