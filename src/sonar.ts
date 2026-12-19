@@ -47,6 +47,13 @@ export class Sonar {
     }));
   }
 
+  async lastRevision(projectKey: string): Promise<string | null> {
+    const res = await this.get("/api/project_analyses/search", { project: projectKey, ps: "1" });
+    if (!res.ok) throw new Error(`sonar analyses: http ${res.status}`);
+    const body = (await res.json()) as { analyses: { revision?: string }[] };
+    return body.analyses[0]?.revision ?? null;
+  }
+
   async gate(projectKey: string, pullRequest: number): Promise<GateStatus> {
     const res = await this.get("/api/qualitygates/project_status", {
       projectKey,

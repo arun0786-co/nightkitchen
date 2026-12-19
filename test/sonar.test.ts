@@ -30,6 +30,25 @@ describe("Sonar.issues", () => {
   });
 });
 
+describe("Sonar.lastRevision", () => {
+  it("returns the revision of the latest analysis", async () => {
+    const seen: string[] = [];
+    const s = new Sonar({ token: "t", fetch: fakeFetch(200, { analyses: [{ revision: "abc" }] }, seen) });
+    expect(await s.lastRevision("proj")).toBe("abc");
+    expect(seen[0]).toContain("/api/project_analyses/search?project=proj&ps=1");
+  });
+
+  it("returns null when the project has no analysis", async () => {
+    const s = new Sonar({ token: "t", fetch: fakeFetch(200, { analyses: [] }) });
+    expect(await s.lastRevision("proj")).toBeNull();
+  });
+
+  it("throws on an http error", async () => {
+    const s = new Sonar({ token: "t", fetch: fakeFetch(503, {}) });
+    await expect(s.lastRevision("proj")).rejects.toThrow("sonar analyses: http 503");
+  });
+});
+
 describe("Sonar.gate", () => {
   it.each([
     ["OK", "OK"],

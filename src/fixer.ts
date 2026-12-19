@@ -46,6 +46,7 @@ export function fixPrompt(issue: SonarIssue, ctx: FixContext = {}): string {
     "",
     `issue: ${issue.rule} in ${issue.file}${issue.line === null ? "" : ` line ${issue.line}`}`,
     `sonar message: ${issue.message}`,
+    "the line number can be a few lines off if the file changed since the analysis; fix the code the message describes near that line.",
     "",
     `what to do: ${playbook(issue, ctx)}`,
     "",

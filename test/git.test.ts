@@ -3,7 +3,7 @@ import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { describe, expect, it } from "vitest";
 import type { Exec, ExecResult } from "../src/exec.ts";
-import { assertFork, commitAndPush, prepareWorktree, removeWorktree, resetWorktree, stagedDiff, type Repo } from "../src/git.ts";
+import { assertFork, commitAndPush, prepareWorktree, remoteHead, removeWorktree, resetWorktree, stagedDiff, type Repo } from "../src/git.ts";
 
 type Call = { cmd: string; args: string[]; cwd: string };
 
@@ -45,10 +45,10 @@ describe("worktrees", () => {
     expect(calls).toEqual([]);
   });
 
-  it("resets a worktree to the base", async () => {
+  it("fetches, then resets a worktree to the base", async () => {
     const { exec, calls } = fakeExec();
     await resetWorktree(exec, "/wt", "master");
-    expect(calls.map((c) => c.args.join(" "))).toEqual(["reset --hard origin/master", "clean -fd"]);
+    expect(calls.map((c) => c.args.join(" "))).toEqual(["fetch origin master", "reset --hard origin/master", "clean -fd"]);
   });
 
   it("removes only an existing worktree", async () => {
@@ -61,7 +61,15 @@ describe("worktrees", () => {
 
   it("throws with the command and stderr when git fails", async () => {
     const { exec } = fakeExec(() => ({ code: 128, stderr: "fatal: bad ref" }));
-    await expect(resetWorktree(exec, "/wt", "master")).rejects.toThrow("git reset --hard: exit 128: fatal: bad ref");
+    await expect(resetWorktree(exec, "/wt", "master")).rejects.toThrow("git fetch origin: exit 128: fatal: bad ref");
+  });
+});
+
+describe("remoteHead", () => {
+  it("reads the base branch sha from the fork", async () => {
+    const { exec, calls } = fakeExec(() => ({ stdout: "13ca267\trefs/heads/master\n" }));
+    expect(await remoteHead(exec, repo)).toBe("13ca267");
+    expect(calls[0]).toEqual({ cmd: "git", args: ["ls-remote", "origin", "refs/heads/master"], cwd: "/fork" });
   });
 });
 

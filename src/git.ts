@@ -16,6 +16,11 @@ export async function run(exec: Exec, cmd: string, args: string[], cwd: string):
   return r.stdout;
 }
 
+export async function remoteHead(exec: Exec, repo: Repo): Promise<string> {
+  const out = await run(exec, "git", ["ls-remote", "origin", `refs/heads/${repo.base}`], repo.path);
+  return out.split("\t")[0]?.trim() ?? "";
+}
+
 export async function prepareWorktree(exec: Exec, repo: Repo, dir: string, branch: string): Promise<void> {
   assertFork(repo);
   if (existsSync(dir)) return;
@@ -24,6 +29,7 @@ export async function prepareWorktree(exec: Exec, repo: Repo, dir: string, branc
 }
 
 export async function resetWorktree(exec: Exec, dir: string, base: string): Promise<void> {
+  await run(exec, "git", ["fetch", "origin", base], dir);
   await run(exec, "git", ["reset", "--hard", `origin/${base}`], dir);
   await run(exec, "git", ["clean", "-fd"], dir);
 }

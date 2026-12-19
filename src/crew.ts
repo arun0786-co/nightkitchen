@@ -6,6 +6,7 @@ import { realExec } from "./exec.ts";
 import { ALLOWED_RULES } from "./fixer.ts";
 import { Ledger } from "./ledger.ts";
 import { crewLoop } from "./loop.ts";
+import { remoteHead } from "./git.ts";
 import { runIssue, type Deps } from "./night.ts";
 import { Sonar } from "./sonar.ts";
 
@@ -61,7 +62,12 @@ const d: Deps = {
 const result = await crewLoop({
   stateDir: cfg.stateDir,
   ledger,
-  listIssues: () => sonar.issues(cfg.sonarProject, ALLOWED_RULES),
+  listIssues: async () => {
+    // after a merge, wait (up to 10 min) for sonar to analyse the new master, so line numbers are current
+    const head = await remoteHead(realExec, d.repo);
+    for (let i = 0; i < 20 && (await sonar.lastRevision(cfg.sonarProject)) !== head; i++) await sleep(30_000);
+    return sonar.issues(cfg.sonarProject, ALLOWED_RULES);
+  },
   runIssue: (issue) => runIssue(d, issue),
   until,
   now: () => new Date(),
