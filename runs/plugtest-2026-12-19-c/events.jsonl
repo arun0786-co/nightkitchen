@@ -1,0 +1,43 @@
+{"at":"2026-12-19T15:59:49.075Z","kind":"boot","issueKey":"-","detail":{"pid":62857,"until":"2026-12-19T16:39:00.000Z","model":"nvidia/nemotron-3-ultra-550b-a55b"}}
+{"at":"2026-12-19T15:59:50.142Z","kind":"picked","issueKey":"AaKKbLxW9O4JGqD7zec8","detail":{"rule":"python:S8519","file":"httpie/cli/nested_json/interpret.py","line":125}}
+{"at":"2026-12-19T16:00:43.269Z","kind":"fixed","issueKey":"AaKKbLxW9O4JGqD7zec8","detail":{"exitCode":0,"summary":"tirion: completed in 52s, 3 tool calls, 1 file, nvidia/nemotron-3-ultra-550b-a55b, 52,370 input and 457 output tokens, session sess_9f523b50773517ba","resultFile":"state/tirion/AaKKbLxW9O4JGqD7zec8.json"}}
+{"at":"2026-12-19T16:01:52.872Z","kind":"verified","issueKey":"AaKKbLxW9O4JGqD7zec8","detail":{"ok":true,"added":1,"removed":1,"newFailures":[]}}
+{"at":"2026-12-19T16:02:16.134Z","kind":"pr_opened","issueKey":"AaKKbLxW9O4JGqD7zec8","detail":{"pr":1}}
+{"at":"2026-12-19T16:03:17.768Z","kind":"gate","issueKey":"AaKKbLxW9O4JGqD7zec8","detail":{"pr":1,"status":"OK"}}
+{"at":"2026-12-19T16:03:23.740Z","kind":"merged","issueKey":"AaKKbLxW9O4JGqD7zec8","detail":{"pr":1}}
+{"at":"2026-12-19T16:03:25.687Z","kind":"picked","issueKey":"AaKKbLwU9O4JGqD7zecm","detail":{"rule":"python:S9000","file":"tests/test_cli.py","line":28}}
+{"at":"2026-12-19T16:05:31.051Z","kind":"boot","issueKey":"-","detail":{"pid":74913,"until":"2026-12-19T16:39:00.000Z","model":"nvidia/nemotron-3-ultra-550b-a55b"}}
+{"at":"2026-12-19T16:06:02.248Z","kind":"fixed","issueKey":"AaKKbLwU9O4JGqD7zecm","detail":{"exitCode":1,"summary":"  next: retry it in the session with `tirion --resume sess_3a188b3a2dec55db`","resultFile":"state/tirion/AaKKbLwU9O4JGqD7zecm.json"}}
+{"at":"2026-12-19T16:09:13.046Z","kind":"boot","issueKey":"-","detail":{"pid":82870,"until":"2026-12-19T16:39:00.000Z","model":"nvidia/nemotron-3-ultra-550b-a55b"}}
+{"at":"2026-12-19T16:09:14.485Z","kind":"fixed","issueKey":"AaKKbLwU9O4JGqD7zecm","detail":{"exitCode":1,"summary":"  next: retry it in the session with `tirion --resume sess_787edffb89a4ae58`","resultFile":"state/tirion/AaKKbLwU9O4JGqD7zecm.json"}}
+{"at":"2026-12-19T16:14:30.357Z","kind":"fixed","issueKey":"AaKKbLwU9O4JGqD7zecm","detail":{"exitCode":1,"summary":"  next: retry it in the session with `tirion --resume sess_35a9708216517c71`","resultFile":"state/tirion/AaKKbLwU9O4JGqD7zecm.json"}}
+{"at":"2026-12-19T16:19:31.466Z","kind":"fixed","issueKey":"AaKKbLwU9O4JGqD7zecm","detail":{"exitCode":1,"summary":"  next: retry it in the session with `tirion --resume sess_2dc5485b66624af1`","resultFile":"state/tirion/AaKKbLwU9O4JGqD7zecm.json"}}
+{"at":"2026-12-19T16:19:31.470Z","kind":"rejected","issueKey":"AaKKbLwU9O4JGqD7zecm","detail":{"reason":"gave up after 3 failed attempts"}}
+{"at":"2026-12-19T16:24:34.388Z","kind":"picked","issueKey":"AaKKbLw09O4JGqD7zecn","detail":{"rule":"python:S9000","file":"tests/test_downloads.py","line":38}}
+{"at":"2026-12-19T16:24:35.657Z","kind":"fixed","issueKey":"AaKKbLw09O4JGqD7zecn","detail":{"exitCode":1,"summary":"  next: retry it in the session with `tirion --resume sess_79d40fe8d497f8d0`","resultFile":"state/tirion/AaKKbLw09O4JGqD7zecn.json"}}
+{"at":"2026-12-19T16:29:37.059Z","kind":"fixed","issueKey":"AaKKbLw09O4JGqD7zecn","detail":{"exitCode":1,"summary":"  next: retry it in the session with `tirion --resume sess_ccf9a1212d556dd2`","resultFile":"state/tirion/AaKKbLw09O4JGqD7zecn.json"}}
+{"at":"2026-12-19T16:34:38.204Z","kind":"fixed","issueKey":"AaKKbLw09O4JGqD7zecn","detail":{"exitCode":1,"summary":"  next: retry it in the session with `tirion --resume sess_8a2bf46b334084d2`","resultFile":"state/tirion/AaKKbLw09O4JGqD7zecn.json"}}
+{"at":"2026-12-19T16:34:38.209Z","kind":"rejected","issueKey":"AaKKbLw09O4JGqD7zecn","detail":{"reason":"gave up after 3 failed attempts"}}
+{"at":"2026-12-19T16:39:05.867Z","kind":"boot","issueKey":"-","detail":{"pid":44483,"until":"2026-12-20T16:39:00.000Z","model":"nvidia/nemotron-3-ultra-550b-a55b"}}
+{"at":"2026-12-19T16:39:10.403Z","kind":"picked","issueKey":"AaKKbLw09O4JGqD7zeco","detail":{"rule":"python:S9000","file":"tests/test_downloads.py","line":41}}
+{"at":"2026-12-19T16:39:11.727Z","kind":"fixed","issueKey":"AaKKbLw09O4JGqD7zeco","detail":{"exitCode":1,"summary":"  next: retry it in the session with `tirion --resume sess_0fe3b7c3d82a5640`","resultFile":"state/tirion/AaKKbLw09O4JGqD7zeco.json"}}
+{"at":"2026-12-19T16:44:13.066Z","kind":"fixed","issueKey":"AaKKbLw09O4JGqD7zeco","detail":{"exitCode":1,"summary":"  next: retry it in the session with `tirion --resume sess_4cacd09a8fe1224f`","resultFile":"state/tirion/AaKKbLw09O4JGqD7zeco.json"}}
+{"at":"2026-12-19T16:49:30.645Z","kind":"fixed","issueKey":"AaKKbLw09O4JGqD7zeco","detail":{"exitCode":1,"summary":"  next: retry it in the session with `tirion --resume sess_11509d56b863c103`","resultFile":"state/tirion/AaKKbLw09O4JGqD7zeco.json"}}
+{"at":"2026-12-19T16:49:30.650Z","kind":"rejected","issueKey":"AaKKbLw09O4JGqD7zeco","detail":{"reason":"gave up after 3 failed attempts"}}
+{"at":"2026-12-19T16:54:32.536Z","kind":"picked","issueKey":"AaKKbLw09O4JGqD7zecp","detail":{"rule":"python:S9000","file":"tests/test_downloads.py","line":44}}
+{"at":"2026-12-19T16:54:46.154Z","kind":"fixed","issueKey":"AaKKbLw09O4JGqD7zecp","detail":{"exitCode":1,"summary":"  next: retry it in the session with `tirion --resume sess_eb18b15fc4438fed`","resultFile":"state/tirion/AaKKbLw09O4JGqD7zecp.json"}}
+{"at":"2026-12-19T16:59:55.044Z","kind":"fixed","issueKey":"AaKKbLw09O4JGqD7zecp","detail":{"exitCode":1,"summary":"  next: retry it in the session with `tirion --resume sess_9ef5ba43575f9ff5`","resultFile":"state/tirion/AaKKbLw09O4JGqD7zecp.json"}}
+{"at":"2026-12-19T17:05:01.266Z","kind":"fixed","issueKey":"AaKKbLw09O4JGqD7zecp","detail":{"exitCode":1,"summary":"  next: retry it in the session with `tirion --resume sess_0513f1689194f828`","resultFile":"state/tirion/AaKKbLw09O4JGqD7zecp.json"}}
+{"at":"2026-12-19T17:05:01.272Z","kind":"rejected","issueKey":"AaKKbLw09O4JGqD7zecp","detail":{"reason":"gave up after 3 failed attempts"}}
+{"at":"2026-12-19T17:10:04.020Z","kind":"picked","issueKey":"AaKKbLw09O4JGqD7zecq","detail":{"rule":"python:S9000","file":"tests/test_downloads.py","line":47}}
+{"at":"2026-12-19T17:10:11.231Z","kind":"fixed","issueKey":"AaKKbLw09O4JGqD7zecq","detail":{"exitCode":1,"summary":"  next: retry it in the session with `tirion --resume sess_9569c60185fcc0a1`","resultFile":"state/tirion/AaKKbLw09O4JGqD7zecq.json"}}
+{"at":"2026-12-19T17:15:51.237Z","kind":"fixed","issueKey":"AaKKbLw09O4JGqD7zecq","detail":{"exitCode":1,"summary":"  next: retry it in the session with `tirion --resume sess_6534fc2aab027368`","resultFile":"state/tirion/AaKKbLw09O4JGqD7zecq.json"}}
+{"at":"2026-12-19T17:21:19.989Z","kind":"fixed","issueKey":"AaKKbLw09O4JGqD7zecq","detail":{"exitCode":1,"summary":"  next: retry it in the session with `tirion --resume sess_9d8ec94830f731a9`","resultFile":"state/tirion/AaKKbLw09O4JGqD7zecq.json"}}
+{"at":"2026-12-19T17:21:19.992Z","kind":"rejected","issueKey":"AaKKbLw09O4JGqD7zecq","detail":{"reason":"gave up after 3 failed attempts"}}
+{"at":"2026-12-19T17:26:46.597Z","kind":"picked","issueKey":"AaKKbLw09O4JGqD7zecr","detail":{"rule":"python:S9000","file":"tests/test_downloads.py","line":50}}
+{"at":"2026-12-19T17:27:51.583Z","kind":"fixed","issueKey":"AaKKbLw09O4JGqD7zecr","detail":{"exitCode":1,"summary":"  next: retry it in the session with `tirion --resume sess_523b84263b0e3bcb`","resultFile":"state/tirion/AaKKbLw09O4JGqD7zecr.json"}}
+{"at":"2026-12-19T17:33:22.550Z","kind":"fixed","issueKey":"AaKKbLw09O4JGqD7zecr","detail":{"exitCode":1,"summary":"  next: retry it in the session with `tirion --resume sess_97e6c93499c2a425`","resultFile":"state/tirion/AaKKbLw09O4JGqD7zecr.json"}}
+{"at":"2026-12-19T17:38:36.182Z","kind":"fixed","issueKey":"AaKKbLw09O4JGqD7zecr","detail":{"exitCode":1,"summary":"  next: retry it in the session with `tirion --resume sess_02265182c2bf7e75`","resultFile":"state/tirion/AaKKbLw09O4JGqD7zecr.json"}}
+{"at":"2026-12-19T17:38:36.187Z","kind":"rejected","issueKey":"AaKKbLw09O4JGqD7zecr","detail":{"reason":"gave up after 3 failed attempts"}}
+{"at":"2026-12-19T17:43:37.961Z","kind":"picked","issueKey":"AaKKbLxU9O4JGqD7zec6","detail":{"rule":"python:S8510","file":"httpie/output/streams.py","line":208}}
+{"at":"2026-12-19T17:43:56.826Z","kind":"fixed","issueKey":"AaKKbLxU9O4JGqD7zec6","detail":{"exitCode":1,"summary":"  next: retry it in the session with `tirion --resume sess_c08790f683a32727`","resultFile":"state/tirion/AaKKbLxU9O4JGqD7zec6.json"}}
