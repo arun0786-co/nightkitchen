@@ -1,0 +1,7 @@
+{"at":"2026-12-19T14:19:44.714Z","kind":"boot","issueKey":"-","detail":{"pid":58593,"until":"2026-12-19T15:04:00.000Z","model":"z-ai/glm-5.3-flash"}}
+{"at":"2026-12-19T14:19:46.572Z","kind":"picked","issueKey":"AaKKbLxW9O4JGqD7zec8","detail":{"rule":"python:S8519","file":"httpie/cli/nested_json/interpret.py","line":125}}
+{"at":"2026-12-19T14:22:18.711Z","kind":"boot","issueKey":"-","detail":{"pid":62251,"until":"2026-12-19T15:04:00.000Z","model":"z-ai/glm-5.3-flash"}}
+{"at":"2026-12-19T14:24:51.766Z","kind":"boot","issueKey":"-","detail":{"pid":66324,"until":"2026-12-19T15:04:00.000Z","model":"z-ai/glm-5.3-flash"}}
+{"at":"2026-12-19T14:30:29.743Z","kind":"boot","issueKey":"-","detail":{"pid":74233,"until":"2026-12-19T15:04:00.000Z","model":"z-ai/glm-5.3-flash"}}
+{"at":"2026-12-19T14:45:31.358Z","kind":"fixed","issueKey":"AaKKbLxW9O4JGqD7zec8","detail":{"exitCode":143,"summary":"  next: continue it in the session with `tirion --resume sess_34d1a22b78fc8d8d`","resultFile":"state/tirion/AaKKbLxW9O4JGqD7zec8.json"}}
+{"at":"2026-12-19T15:05:32.955Z","kind":"fixed","issueKey":"AaKKbLxW9O4JGqD7zec8","detail":{"exitCode":143,"summary":"  next: continue it in the session with `tirion --resume sess_3e90d005200e4e7b`","resultFile":"state/tirion/AaKKbLxW9O4JGqD7zec8.json"}}
