@@ -118,9 +118,22 @@ each card is in [`runs/build/`](runs/build/). House rules for the agent are in
 ### night 1 (2026-12-19, 23:26 to 06:00 IST)
 
 [Morning report](runs/2026-12-19/morning-report.md). 21 pull requests merged on the fork, each
-through the SonarQube quality gate on the PR: GitHub Actions pinned to full commit SHAs (9),
-Dockerfile `apt-get` installs without recommended packages (4), test-code issues (4), and four
-small Python fixes in `httpie/` and `docs/`. 2 were rejected by the gate, and both rejections were right:
+through the SonarQube quality gate on the PR. Checking every merged diff the next morning showed
+that 8 of them were wrong, and the gate had passed all 8:
+
+- 7 action pins (#16, #19 to #24) put the commit SHA resolved for the flagged action on a different
+  `uses:` line, mostly `actions/checkout`. The playbook's example line named `actions/checkout`, and
+  the model followed the example. SonarQube does not flag `actions/checkout`, so the gate stayed
+  green, but none of those SHAs exist in the repo they now pointed at, and the workflows would have
+  failed. [PR #25](https://github.com/arun0786-co/httpie/pull/25) reverted them. Card 019 makes
+  verify reject a diff that does not change the flagged line, and reject a pin unless the flagged
+  line ends up as `action@sha`.
+- PR #4 was built on a stale `master`, repeated the change #3 had just merged, and merged with no
+  change at all (the stale-base bug that card 018 fixed during the night).
+
+That leaves 13 correct fixes: 4 Dockerfile `apt-get` installs without recommended packages, 3
+test-code issues, 2 action pins, and 4 small Python fixes in `httpie/` and `docs/`. 2 PRs were
+rejected by the gate, and both rejections were right:
 
 - PR #5 was built on a stale copy of `master` in a reused worktree, and the gate failed on it.
   This led to card 018: the crew now fetches before resetting a worktree and waits for SonarQube
