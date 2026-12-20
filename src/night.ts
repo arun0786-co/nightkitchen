@@ -176,7 +176,7 @@ export function steps(d: Deps) {
     }),
 
     step("publish", "Commit, push and open the pull request.", async (job, note) => {
-      const verdict = /^\s*(OK|REJECT):?\s*/i.exec(note);
+      const verdict = /^\s*(OK|REJECT)\b:?\s*/i.exec(note);
       if (verdict?.[1]?.toUpperCase() === "REJECT") return reject(d, job, `reviewer: ${note.slice(verdict[0].length)}`);
       if (verdict) note = note.slice(verdict[0].length);
       await commitAndPush(d.exec, job.dir, job.branch, `fix ${job.issue.rule} in ${job.issue.file}`);
