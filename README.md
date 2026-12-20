@@ -73,8 +73,25 @@ npm run audit               # ledger vs GitHub, duplicate merges
 ```
 
 Settings come from environment variables (`src/config.ts`): `NK_FORK_SLUG`, `NK_FORK_PATH`,
-`NK_SONAR_PROJECT`, `NK_MODEL`, `NK_FIX_MODELS` (comma-separated, default `NK_MODEL` then
+`NK_BASE` (default `master`), `NK_SONAR_PROJECT`, `NK_MODEL`, `NK_FIX_MODELS` (comma-separated, default `NK_MODEL` then
 `poolside/laguna-xs-2.1`), `NK_REVIEW_MODEL`, `NK_STATE`, `NK_WORK`, `NK_TIRION`, `NK_PYTHON`.
+
+### several forks in one night
+
+Each file in [`forks/`](forks/) holds the settings for one fork, with its own state folder. Given
+fork files, the supervisor works them in order: the crew gets `--exit-when-idle`, and when nothing
+on the allowlist is left it exits and the next fork starts. A crew that dies is restarted on the
+same fork.
+
+```sh
+zsh scripts/night.sh 06:00 forks/yarl.env forks/rich.env forks/tqdm.env
+(set -a; source forks/tqdm.env; npm run report; npm run audit)   # runs/<date>/tqdm/
+```
+
+The forks of [yarl](https://github.com/arun0786-co/yarl), [rich](https://github.com/arun0786-co/rich)
+and [tqdm](https://github.com/arun0786-co/tqdm) are analysed by SonarQube Cloud from a GitHub
+Actions workflow (`.github/workflows/sonar.yml` on each fork, the only workflow enabled there), so
+every pull request the crew opens gets its own analysis and quality gate before it can merge.
 
 Tirion talks to NVIDIA's free endpoint through an OpenAI-compatible provider profile in
 `~/.tirion/config/user-settings.toml`; the crew picks the model per run with
@@ -145,6 +162,20 @@ Open SonarQube issues on the fork went from 56 to 41. The crew was restarted onc
 (to load card 018) and resumed from its checkpoint. The audit reports 0 duplicate merges; it counts
 22 merged PRs on GitHub against 21 in the night's ledger because PR #1 is from plug test c. By 02:01
 every issue on the allowlist was done, and the crew idled until 06:00.
+
+### day runs (2026-12-20)
+
+After cards 019 to 021, a 45-minute run on httpie ([report](runs/2026-12-20-day/morning-report.md))
+merged 11 PRs (#26 to #36) with 0 rejections: the 7 pins from PR #25 again, this time each on the
+flagged line with a SHA that exists in that action's own repo (checked with the GitHub API), 2
+test fixes, and the first python:S9152 and python:S4830 fixes. The fork's open SonarQube issues
+went from 41 to 29, and none of the 29 has a mechanical fix.
+
+A second run tested several forks in one night: httpie (nothing left, the crew exited at once) and
+then tqdm, analysed from CI ([report](runs/2026-12-20-day/tqdm/morning-report.md)). 9 PRs merged
+in 28 minutes, each after SonarQube analysed that PR's head commit. 1 was rejected: the flagged
+`uses: docker/login-action@v4` on line 128 also appears on line 133, the model's edit missed line
+128, and verify found no change. Card 023 now tells the model to change only line N.
 
 ## license
 
