@@ -23,7 +23,8 @@ describe("playbook", () => {
 
   it("puts the resolved sha into the pinning playbook", () => {
     const text = playbook(issue("githubactions:S7637", 21), { pin: { action: "mislav/bump-homebrew-formula-action", ref: "v2", sha: "c".repeat(40) } });
-    expect(text).toBe(`On the \`uses:\` line for \`mislav/bump-homebrew-formula-action\` at line 21, replace \`@v2\` with \`@${"c".repeat(40)} # v2\`. Leave every other \`uses:\` line as it is.`);
+    const sha = "c".repeat(40);
+    expect(text).toBe(`On the \`uses:\` line for \`mislav/bump-homebrew-formula-action\` at line 21, replace \`@v2\` with \`@${sha} # v2\`. Other lines may hold the same text; change line 21 only, for example with \`sed -i '' '21s|@v2|@${sha} # v2|' tests/test_cli.py\`. Leave every other \`uses:\` line as it is.`);
     expect(text).not.toContain("actions/checkout");
   });
 

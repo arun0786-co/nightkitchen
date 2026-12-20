@@ -38,7 +38,8 @@ export function playbook(issue: SonarIssue, ctx: FixContext = {}): string {
     case "githubactions:S7637": {
       const p = ctx.pin;
       if (!p) throw new Error("githubactions:S7637 needs the resolved action sha");
-      return `On the \`uses:\` line for \`${p.action}\`${at}, replace \`@${p.ref}\` with \`@${p.sha} # ${p.ref}\`. Leave every other \`uses:\` line as it is.`;
+      const only = issue.line === null ? "" : ` Other lines may hold the same text; change line ${issue.line} only, for example with \`sed -i '' '${issue.line}s|@${p.ref}|@${p.sha} # ${p.ref}|' ${issue.file}\`.`;
+      return `On the \`uses:\` line for \`${p.action}\`${at}, replace \`@${p.ref}\` with \`@${p.sha} # ${p.ref}\`.${only} Leave every other \`uses:\` line as it is.`;
     }
     case "python:S9152":
       return `The generator's cleanup after \`yield\`${at} is skipped when the caller's code raises. Put the \`yield\` in a \`try:\` block and move the statements after it, in the same function, into a \`finally:\` block. Keep the statements themselves unchanged.`;
