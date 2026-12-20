@@ -29,10 +29,15 @@ SonarQube issues (fork)          one Omega workflow run per issue, checkpoint af
   worktree. Tirion gets an exact instruction for the rule (`playbook()` in `src/fixer.ts`) and an
   environment with only `PATH`, `HOME` and the model key: no GitHub or SonarQube token. For pinning
   GitHub Actions, the crew resolves the real commit SHA with the GitHub API first, so the model never
-  guesses one.
+  guesses one. The free NVIDIA models fail in different ways (one answers `400 DEGRADED` for hours,
+  others hold a request for minutes), so the fix step tries each model in `NK_FIX_MODELS` in turn,
+  resetting the worktree between tries, and logs which model made the fix.
 - **verify** rejects a change that touches another file or adds more than 19 lines, and runs the
   fork's test suite, comparing failures against the baseline taken before the night.
-- **review** is an Omega agent that writes one sentence about the diff for the PR description.
+- **review** is an Omega agent (model `NK_REVIEW_MODEL`) that writes one sentence about the diff
+  for the PR description.
+- before picking, the crew waits until SonarQube has analysed the fork's current `master`, so line
+  numbers match the code after the last merge.
 - **gate** polls `api/qualitygates/project_status?pullRequest=N`; anything but `OK` rejects.
 - **merge** squash-merges and logs it once.
 
@@ -68,7 +73,30 @@ npm run audit               # ledger vs GitHub, duplicate merges
 ```
 
 Settings come from environment variables (`src/config.ts`): `NK_FORK_SLUG`, `NK_FORK_PATH`,
-`NK_SONAR_PROJECT`, `NK_MODEL`, `NK_STATE`, `NK_WORK`, `NK_TIRION`, `NK_PYTHON`.
+`NK_SONAR_PROJECT`, `NK_MODEL`, `NK_FIX_MODELS` (comma-separated, default `NK_MODEL` then
+`poolside/laguna-xs-2.1`), `NK_REVIEW_MODEL`, `NK_STATE`, `NK_WORK`, `NK_TIRION`, `NK_PYTHON`.
+
+Tirion talks to NVIDIA's free endpoint through an OpenAI-compatible provider profile in
+`~/.tirion/config/user-settings.toml`; the crew picks the model per run with
+`TIRION_BUILD_BASE_MODEL`:
+
+```toml
+[provider_profiles.openai_compatible]
+base_url = "https://integrate.api.nvidia.com/v1"
+authentication.primary = { source = "environment", name = "NVIDIA_API_KEY" }
+
+[model_profiles.ultra]
+provider_profile = "openai_compatible"
+base_model = "nvidia/nemotron-3-ultra-550b-a55b"
+
+[model_profiles.laguna]
+provider_profile = "openai_compatible"
+base_model = "poolside/laguna-xs-2.1"
+
+[roles]
+build = "ultra"
+utility = "laguna"
+```
 
 ## how this repo was built
 
@@ -82,6 +110,28 @@ each card is in [`runs/build/`](runs/build/). House rules for the agent are in
 
 - `runs/backlog-2026-12-19.json`: the fork's open SonarQube issues, taken before the crew touched it.
 - `runs/<date>/`: each night's ledger (`events.jsonl`), crew log and morning report.
+- `runs/plugtest-2026-12-19-{a,b,c}/`: three pull-the-plug tests. Test a found real bugs: a killed
+  crew left its Tirion process running, so up to four ran at once, and a Tirion timeout rejected the
+  issue instead of retrying it. Cards 014 to 016 fixed them. Test c ran on the real fork: two
+  `kill -9`s, one PR merged through the SonarQube gate, ledger 1, GitHub 1, no duplicates.
+
+### night 1 (2026-12-19, 23:26 to 06:00 IST)
+
+[Morning report](runs/2026-12-19/morning-report.md). 21 pull requests merged on the fork, each
+through the SonarQube quality gate on the PR: GitHub Actions pinned to full commit SHAs (9),
+Dockerfile `apt-get` installs without recommended packages (4), test-code issues (4), and four
+small Python fixes in `httpie/` and `docs/`. 2 were rejected by the gate, and both rejections were right:
+
+- PR #5 was built on a stale copy of `master` in a reused worktree, and the gate failed on it.
+  This led to card 018: the crew now fetches before resetting a worktree and waits for SonarQube
+  to analyse the latest `master` before picking.
+- PR #11 changed `ADD` to `COPY .` in the Dockerfile, which SonarQube flagged as a new critical
+  issue (docker:S6470).
+
+Open SonarQube issues on the fork went from 56 to 41. The crew was restarted once during the night
+(to load card 018) and resumed from its checkpoint. The audit reports 0 duplicate merges; it counts
+22 merged PRs on GitHub against 21 in the night's ledger because PR #1 is from plug test c. By 02:01
+every issue on the allowlist was done, and the crew idled until 06:00.
 
 ## license
 
