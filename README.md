@@ -1,12 +1,13 @@
 # nightkitchen
 
-An overnight crew that pays down SonarQube debt in a real open-source codebase while you sleep.
-Each night it takes open SonarQube issues from a fork of [httpie](https://github.com/httpie/cli),
-has **Tirion** write the fix, checks it, opens a pull request, and merges only when the
-**SonarQube quality gate** on that pull request passes. The crew runs on **Omega**: every issue is
-one Omega workflow run with a checkpoint after each step, so you can `kill -9` it at any moment and
-it picks up where it stopped without doing anything twice. In the morning you get a report of what
-merged, what was rejected and why.
+An overnight crew that pays down SonarQube debt in real open-source code while you sleep. Each
+night it takes open SonarQube issues from forks of [httpie](https://github.com/httpie/cli),
+[tqdm](https://github.com/tqdm/tqdm), [yarl](https://github.com/aio-libs/yarl) and
+[rich](https://github.com/Textualize/rich), has Tirion write each fix, runs the project's tests,
+opens a pull request, and merges it only when the SonarQube quality gate on that pull request
+passes. The crew runs on Omega: every issue is one Omega workflow run with a checkpoint after each
+step, so you can `kill -9` it at any moment and it picks up where it stopped without doing anything
+twice. In the morning it leaves a report of what merged, what was rejected and why.
 
 Built for the WeMakeDevs Night Shift hackathon.
 
@@ -106,8 +107,9 @@ npm run audit               # ledger vs GitHub, duplicate merges
 ```
 
 Settings come from environment variables (`src/config.ts`): `NK_FORK_SLUG`, `NK_FORK_PATH`,
-`NK_BASE` (default `master`), `NK_SONAR_PROJECT`, `NK_SONAR_URL`, `NK_MODEL_URL`, `NK_MODEL`, `NK_FIX_MODELS` (comma-separated, default `NK_MODEL` then
-`poolside/laguna-xs-2.1`), `NK_REVIEW_MODEL`, `NK_STATE`, `NK_WORK`, `NK_TIRION`, `NK_PYTHON`.
+`NK_BASE` (default `master`), `NK_SONAR_PROJECT`, `NK_SONAR_URL`, `NK_MODEL_URL`, `NK_MODEL`,
+`NK_FIX_MODELS` (comma-separated, default `NK_MODEL` then `poolside/laguna-xs-2.1`),
+`NK_REVIEW_MODEL`, `NK_STATE`, `NK_WORK`, `NK_TIRION`, `NK_PYTHON`.
 
 ### several forks in one night
 
