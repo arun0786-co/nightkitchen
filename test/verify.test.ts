@@ -1,5 +1,26 @@
 import { describe, expect, it } from "vitest";
-import { judgeDiff, newFailures, parseNumstat, parsePytestFailures } from "../src/verify.ts";
+import { judgeDiff, newFailures, parseNumstat, parsePytestFailures, touchesLine } from "../src/verify.ts";
+
+describe("touchesLine", () => {
+  const diff = "diff --git a/x b/x\n@@ -15 +15 @@ jobs:\n-a\n+b\n@@ -40,3 +40,4 @@\n@@ -60,0 +62,2 @@\n";
+
+  it("finds a changed single line", () => {
+    expect(touchesLine(diff, 15)).toBe(true);
+  });
+
+  it("finds a line inside a changed range", () => {
+    expect(touchesLine(diff, 42)).toBe(true);
+    expect(touchesLine(diff, 43)).toBe(false);
+  });
+
+  it("counts an insertion after the line", () => {
+    expect(touchesLine(diff, 60)).toBe(true);
+  });
+
+  it("misses a line the diff does not change", () => {
+    expect(touchesLine(diff, 21)).toBe(false);
+  });
+});
 
 describe("parseNumstat", () => {
   it("sums added and removed lines over files", () => {

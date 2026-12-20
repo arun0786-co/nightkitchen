@@ -14,12 +14,12 @@ import {
   type ModelProvider
 } from "@future-agi/omega-core";
 import type { Exec } from "./exec.ts";
-import { fixPrompt, parseUses, runFix, type FixResult } from "./fixer.ts";
+import { fixPrompt, parseUses, runFix, type FixResult, type Pin } from "./fixer.ts";
 import { commitAndPush, prepareWorktree, removeWorktree, resetWorktree, stagedDiff, type Repo } from "./git.ts";
 import { actionSha, closePr, mergePr, openPr } from "./github.ts";
 import type { Ledger } from "./ledger.ts";
 import type { GateStatus, SonarIssue } from "./sonar.ts";
-import { judgeDiff, newFailures, parsePytestFailures } from "./verify.ts";
+import { judgeDiff, newFailures, parsePytestFailures, touchesLine } from "./verify.ts";
 
 export type Deps = {
   exec: Exec;
@@ -43,7 +43,7 @@ export type Job = {
   issue: SonarIssue;
   branch: string;
   dir: string;
-  actionSha?: string;
+  pin?: Pin;
   fixSummary?: string;
   diff?: string;
   pr?: number;
@@ -111,10 +111,10 @@ export function steps(d: Deps) {
   return [
     step("prepare", "Create the issue's worktree and resolve what the fix needs.", async (job) => {
       await prepareWorktree(d.exec, d.repo, job.dir, job.branch);
-      if (job.issue.rule === "githubactions:S7637" && job.actionSha === undefined) {
+      if (job.issue.rule === "githubactions:S7637" && job.pin === undefined) {
         const uses = parseUses(readFileSync(join(job.dir, job.issue.file), "utf8"), job.issue.line ?? 0);
         if (!uses) return reject(d, job, "no uses: line to pin");
-        job.actionSha = await actionSha(d.exec, d.repo, uses.action, uses.ref);
+        job.pin = { ...uses, sha: await actionSha(d.exec, d.repo, uses.action, uses.ref) };
         save(d, job);
       }
       d.ledger.append("picked", job.issue.key, { rule: job.issue.rule, file: job.issue.file, line: job.issue.line });
@@ -123,7 +123,7 @@ export function steps(d: Deps) {
 
     step("fix", "Run Tirion on the issue in its worktree.", async (job) => {
       await resetWorktree(d.exec, job.dir, d.repo.base);
-      const prompt = fixPrompt(job.issue, job.actionSha === undefined ? {} : { actionSha: job.actionSha });
+      const prompt = fixPrompt(job.issue, job.pin === undefined ? {} : { pin: job.pin });
       const resultFile = resolve(d.stateDir, "tirion", `${safe(job.issue.key)}.json`);
       mkdirSync(dirname(resultFile), { recursive: true });
       let r: FixResult = { ok: false, exitCode: 1, summary: "no fix model" };
@@ -147,6 +147,18 @@ export function steps(d: Deps) {
       if (!verdict.ok) {
         d.ledger.append("verified", job.issue.key, { ok: false, reason: verdict.reason, ...stat });
         return reject(d, job, verdict.reason);
+      }
+      const line = job.issue.line;
+      let wrong = "";
+      if (line !== null && !touchesLine((await d.exec("git", ["diff", "--cached", "-U0"], { cwd: job.dir })).stdout, line)) {
+        wrong = `the diff does not change line ${line}`;
+      } else if (job.pin !== undefined) {
+        const now = parseUses(readFileSync(join(job.dir, job.issue.file), "utf8"), line ?? 0);
+        if (now?.action !== job.pin.action || now.ref !== job.pin.sha) wrong = `line ${line} is not ${job.pin.action}@${job.pin.sha}`;
+      }
+      if (wrong !== "") {
+        d.ledger.append("verified", job.issue.key, { ok: false, reason: wrong, ...stat });
+        return reject(d, job, wrong);
       }
       const t = await d.exec(d.python, ["-m", "pytest", "-q", "-p", "no:cacheprovider"], { cwd: job.dir, timeoutMs: 600_000 });
       const fresh = newFailures(d.baseline, parsePytestFailures(t.stdout));

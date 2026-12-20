@@ -16,6 +16,8 @@ type World = {
   gate: GateStatus;
   failMergeOnce: boolean;
   workflowFile: string;
+  afterFix: string;
+  hunks: string;
   prState: string;
 };
 
@@ -30,6 +32,8 @@ function setup(over: Partial<World> = {}) {
     gate: "OK",
     failMergeOnce: false,
     workflowFile: "",
+    afterFix: "",
+    hunks: "@@ -3 +3 @@\n",
     prState: "OPEN",
     ...over
   };
@@ -48,6 +52,7 @@ function setup(over: Partial<World> = {}) {
       }
       if (args[0] === "worktree" && args[1] === "remove") rmSync(args[3] ?? "", { recursive: true, force: true });
       if (sub === "diff --cached --numstat") return ok({ stdout: w.numstat });
+      if (sub === "diff --cached -U0") return ok({ stdout: w.hunks });
       if (sub === "diff --cached --quiet") return ok({ code: 1 });
       if (sub === "diff --cached") return ok({ stdout: "-a = list(x)[0]\n+a = next(iter(x))\n" });
       return ok();
@@ -56,6 +61,7 @@ function setup(over: Partial<World> = {}) {
       const resultFile = args[args.indexOf("--result-file") + 1] ?? "";
       mkdirSync(dirname(resultFile), { recursive: true });
       writeFileSync(resultFile, JSON.stringify({ final_text: "Replaced list(x)[0] with next(iter(x))." }));
+      if (w.afterFix !== "") writeFileSync(join(args[args.indexOf("--cd") + 1] ?? "", ".github", "workflows", "tests.yml"), w.afterFix);
       return ok({ code: model !== undefined && w.failModels.includes(model) ? 1 : w.tirionCode });
     }
     if (cmd === "python") return ok({ code: 1, stdout: w.pytest });
@@ -187,11 +193,35 @@ describe("night workflow", () => {
 
   it("pins an action to the sha it resolved", async () => {
     const pin: SonarIssue = { key: "AZ-2", rule: "githubactions:S7637", file: ".github/workflows/tests.yml", line: 2, message: "pin" };
-    const { d, calls } = setup({ numstat: "1\t1\t.github/workflows/tests.yml\n", workflowFile: "steps:\n  - uses: actions/checkout@v4\n" });
+    const { d, calls } = setup({
+      numstat: "1\t1\t.github/workflows/tests.yml\n",
+      workflowFile: "steps:\n  - uses: actions/checkout@v4\n",
+      afterFix: `steps:\n  - uses: actions/checkout@${"d".repeat(40)} # v4\n`,
+      hunks: "@@ -2 +2 @@\n"
+    });
     const job = await runIssue(d, pin);
-    expect(job.actionSha).toBe("d".repeat(40));
+    expect(job.merged).toBe(true);
+    expect(job.pin).toEqual({ action: "actions/checkout", ref: "v4", sha: "d".repeat(40) });
     expect(calls.find((c) => c.cmd === "gh" && c.args[0] === "api")?.args[1]).toBe("repos/actions/checkout/commits/v4");
     const prompt = calls.find((c) => c.cmd === "tirion")?.args[1] ?? "";
     expect(prompt).toContain("d".repeat(40));
+  });
+
+  it("rejects a pin written on another uses line", async () => {
+    const pin: SonarIssue = { key: "AZ-3", rule: "githubactions:S7637", file: ".github/workflows/tests.yml", line: 3, message: "pin" };
+    const { d } = setup({
+      numstat: "1\t1\t.github/workflows/tests.yml\n",
+      workflowFile: "steps:\n  - uses: actions/checkout@v4\n  - uses: mislav/bump@v2\n",
+      afterFix: `steps:\n  - uses: actions/checkout@${"d".repeat(40)} # v2\n  - uses: mislav/bump@v2\n`,
+      hunks: "@@ -3 +3 @@\n"
+    });
+    const job = await runIssue(d, pin);
+    expect(job.rejected).toBe(`line 3 is not mislav/bump@${"d".repeat(40)}`);
+  });
+
+  it("rejects a diff that does not change the flagged line", async () => {
+    const { d } = setup({ hunks: "@@ -9 +9 @@\n" });
+    const job = await runIssue(d, issue);
+    expect(job.rejected).toBe("the diff does not change line 3");
   });
 });

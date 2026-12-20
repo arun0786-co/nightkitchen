@@ -21,6 +21,15 @@ export function judgeDiff(stat: DiffStat, issueFile: string, maxAdded = 19): { o
   return { ok: true, reason: "ok" };
 }
 
+export function touchesLine(diffU0: string, line: number): boolean {
+  for (const m of diffU0.matchAll(/^@@ -(\d+)(?:,(\d+))? /gm)) {
+    const start = Number(m[1]);
+    const count = m[2] === undefined ? 1 : Number(m[2]);
+    if (count === 0 ? start === line : line >= start && line < start + count) return true;
+  }
+  return false;
+}
+
 export function parsePytestFailures(out: string): string[] {
   const ids = new Set<string>();
   for (const line of out.split("\n")) {

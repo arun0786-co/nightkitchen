@@ -13,7 +13,9 @@ export const ALLOWED_RULES = [
   "githubactions:S7637"
 ];
 
-export type FixContext = { actionSha?: string };
+export type Pin = { action: string; ref: string; sha: string };
+
+export type FixContext = { pin?: Pin };
 
 export function playbook(issue: SonarIssue, ctx: FixContext = {}): string {
   const at = issue.line === null ? "" : ` at line ${issue.line}`;
@@ -32,9 +34,11 @@ export function playbook(issue: SonarIssue, ctx: FixContext = {}): string {
       return `Replace the \`ADD\` instruction${at} with \`COPY\`, leaving its arguments unchanged.`;
     case "docker:S6500":
       return `Add \`--no-install-recommends\` right after \`install\` in the \`apt-get install\` command${at}.`;
-    case "githubactions:S7637":
-      if (!ctx.actionSha) throw new Error("githubactions:S7637 needs the resolved action sha");
-      return `On the \`uses:\` line${at}, replace the part after \`@\` with \`${ctx.actionSha}\` and add a trailing comment with the old ref, for example \`uses: actions/checkout@${ctx.actionSha} # v4\`.`;
+    case "githubactions:S7637": {
+      const p = ctx.pin;
+      if (!p) throw new Error("githubactions:S7637 needs the resolved action sha");
+      return `On the \`uses:\` line for \`${p.action}\`${at}, replace \`@${p.ref}\` with \`@${p.sha} # ${p.ref}\`. Leave every other \`uses:\` line as it is.`;
+    }
     default:
       throw new Error(`no playbook for ${issue.rule}`);
   }

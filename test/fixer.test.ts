@@ -10,7 +10,7 @@ const issue = (rule: string, line: number | null = 12): SonarIssue => ({ key: "K
 
 describe("playbook", () => {
   it("has a playbook for every allowed rule", () => {
-    for (const rule of ALLOWED_RULES) expect(playbook(issue(rule), { actionSha: "b".repeat(40) }).length).toBeGreaterThan(20);
+    for (const rule of ALLOWED_RULES) expect(playbook(issue(rule), { pin: { action: "a/b", ref: "v1", sha: "b".repeat(40) } }).length).toBeGreaterThan(20);
   });
 
   it("names the line", () => {
@@ -22,7 +22,9 @@ describe("playbook", () => {
   });
 
   it("puts the resolved sha into the pinning playbook", () => {
-    expect(playbook(issue("githubactions:S7637"), { actionSha: "c".repeat(40) })).toContain("c".repeat(40));
+    const text = playbook(issue("githubactions:S7637", 21), { pin: { action: "mislav/bump-homebrew-formula-action", ref: "v2", sha: "c".repeat(40) } });
+    expect(text).toBe(`On the \`uses:\` line for \`mislav/bump-homebrew-formula-action\` at line 21, replace \`@v2\` with \`@${"c".repeat(40)} # v2\`. Leave every other \`uses:\` line as it is.`);
+    expect(text).not.toContain("actions/checkout");
   });
 
   it("refuses to pin without a sha", () => {
