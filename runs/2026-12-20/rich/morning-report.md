@@ -1,4 +1,4 @@
-# nightkitchen morning report, 2026-12-20
+# nightkitchen morning report, 2026-12-21
 
 Window: 2026-12-21 01:31 to 02:33 IST (63 min).
 Merged 10, rejected 0, crew starts 1, duplicate merges 0.
