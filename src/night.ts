@@ -123,6 +123,7 @@ export function steps(d: Deps) {
     }),
 
     step("fix", "Run Tirion on the issue in its worktree.", async (job) => {
+      if (job.fixSummary !== undefined) return "fixed";
       await resetWorktree(d.exec, job.dir, d.repo.base);
       const prompt = fixPrompt(job.issue, job.pin === undefined ? {} : { pin: job.pin });
       const resultFile = resolve(d.stateDir, "tirion", `${safe(job.issue.key)}.json`);
@@ -162,6 +163,10 @@ export function steps(d: Deps) {
         return reject(d, job, wrong);
       }
       const t = await d.exec(d.python, ["-m", "pytest", "-q", "-rfE", "-p", "no:cacheprovider"], { cwd: job.dir, timeoutMs: 600_000 });
+      if (t.code !== 0 && t.code !== 1) {
+        d.ledger.append("verified", job.issue.key, { ok: false, reason: `tests did not finish (exit ${t.code})`, ...stat });
+        return reject(d, job, `tests did not finish (exit ${t.code})`);
+      }
       const fresh = newFailures(d.baseline, parsePytestFailures(t.stdout));
       d.ledger.append("verified", job.issue.key, { ok: fresh.length === 0, added: stat.added, removed: stat.removed, newFailures: fresh });
       if (fresh.length > 0) return reject(d, job, `new test failures: ${fresh.join(", ")}`);
@@ -217,7 +222,7 @@ export const reviewerSpec = (model: ModelProvider) => ({
   name: "Fix reviewer",
   instructions:
     "You review one small code change made to fix a SonarQube issue. Reply with one plain sentence that says what the change does. " +
-    "If the input says the job was skipped, reply with the single word skipped.",
+    "If the input starts with skipped or rejected, reply with the single word skipped.",
   model: model.id,
   tools: []
 });
