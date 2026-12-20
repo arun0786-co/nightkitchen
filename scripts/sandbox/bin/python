@@ -1,0 +1,4 @@
+#!/bin/sh
+# stand-in for the fork's python in the sandbox run: ignores the pytest flags and runs the seed
+# project's unittest suite, which needs nothing installed. a failure prints a pytest-style FAILED line.
+python3 -m unittest discover -s tests -q || { echo "FAILED tests/unittest"; exit 1; }

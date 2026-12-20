@@ -14,6 +14,7 @@
     "crew": "node src/crew.ts",
     "night": "zsh scripts/night.sh",
     "plugtest": "zsh scripts/plugtest.sh",
+    "sandbox": "zsh scripts/sandbox/run.sh",
     "baseline": "node src/cli/baseline.ts",
     "report": "node src/cli/report.ts",
     "audit": "node src/cli/audit.ts"
