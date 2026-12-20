@@ -169,6 +169,23 @@ describe("night workflow", () => {
     expect(calls.filter((c) => c.cmd === "tirion")).toHaveLength(1);
   });
 
+  it("rejects before any pr when the reviewer says REJECT", async () => {
+    const { d, calls } = setup();
+    d.model = functionModel({ id: "reviewer-model", respond: () => "REJECT: it also changes line 9." });
+    expect((await runIssue(d, issue)).rejected).toBe("reviewer: it also changes line 9.");
+    expect(count(calls, "gh", "create")).toBe(0);
+  });
+
+  it("gives the reviewer the issue and drops OK from the pr note", async () => {
+    const { d, calls } = setup();
+    const model = functionModel({ id: "reviewer-model", respond: () => "OK: Uses next(iter(x))." });
+    d.model = model;
+    expect((await runIssue(d, issue)).merged).toBe(true);
+    expect(JSON.stringify(model.requests[0]?.messages)).toContain("SonarQube issue python:S8519 on line 3 of tests/test_cli.py: use next(iter())");
+    const create = calls.find((c) => c.cmd === "gh" && c.args[1] === "create");
+    expect(create?.args.join(" ")).toContain("Reviewer: Uses next(iter(x)).");
+  });
+
   it("tries the next model when tirion fails on one", async () => {
     const { d, calls } = setup({ failModels: ["m1"] });
     expect((await runIssue(d, issue)).merged).toBe(true);

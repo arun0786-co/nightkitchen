@@ -34,7 +34,7 @@ function reply(res: import("node:http").ServerResponse, body: object): void {
   res.end(JSON.stringify(body));
 }
 
-const NOTE = "The change removes verify=False, so the certificate is checked again.";
+const NOTE = "OK: The change removes verify=False, so the certificate is checked again.";
 
 function answer(res: import("node:http").ServerResponse, stream: boolean): void {
   const base = { id: "sandbox", created: Math.floor(Date.now() / 1000), model: "sandbox" };
