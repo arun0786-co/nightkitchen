@@ -1,0 +1,115 @@
+{"at":"2026-12-20T17:30:01.122Z","kind":"boot","issueKey":"-","detail":{"pid":93007,"until":"2026-12-21T00:30:00.000Z","model":"nvidia/nemotron-3-ultra-550b-a55b"}}
+{"at":"2026-12-20T17:30:05.527Z","kind":"picked","issueKey":"AaKR-yuBdFLeNZfj40g0","detail":{"rule":"githubactions:S7637","file":".github/workflows/aiohttp.yml","line":53}}
+{"at":"2026-12-20T17:35:02.007Z","kind":"fixed","issueKey":"AaKR-yuBdFLeNZfj40g0","detail":{"model":"poolside/laguna-xs-2.1","exitCode":0,"summary":"Changed the `astral-sh/setup-uv` action on line 53 from `@v10.4.2` to `@36300bab3f61b84e19f32b6bd26b7897f3c7e951 # v10.4.2` to use the full commit SHA hash as required by the SonarQube S7637 rule.","resultFile":"/Users/arun/workspace/nightkitchen/state/yarl/tirion/AaKR-yuBdFLeNZfj40g0.json"}}
+{"at":"2026-12-20T17:35:09.303Z","kind":"verified","issueKey":"AaKR-yuBdFLeNZfj40g0","detail":{"ok":true,"added":1,"removed":1,"newFailures":[]}}
+{"at":"2026-12-20T17:35:38.497Z","kind":"pr_opened","issueKey":"AaKR-yuBdFLeNZfj40g0","detail":{"pr":1}}
+{"at":"2026-12-20T17:36:40.606Z","kind":"gate","issueKey":"AaKR-yuBdFLeNZfj40g0","detail":{"pr":1,"status":"OK"}}
+{"at":"2026-12-20T17:36:46.647Z","kind":"merged","issueKey":"AaKR-yuBdFLeNZfj40g0","detail":{"pr":1}}
+{"at":"2026-12-20T17:37:51.534Z","kind":"picked","issueKey":"AaKR-yumdFLeNZfj40g-","detail":{"rule":"githubactions:S7637","file":".github/workflows/auto-merge.yml","line":20}}
+{"at":"2026-12-20T17:40:24.993Z","kind":"fixed","issueKey":"AaKR-yumdFLeNZfj40g-","detail":{"model":"poolside/laguna-xs-2.1","exitCode":0,"summary":"Changed the `dependabot/fetch-metadata@v3` reference on line 20 to use the full commit SHA with `# v3` comment instead of the tag.","resultFile":"/Users/arun/workspace/nightkitchen/state/yarl/tirion/AaKR-yumdFLeNZfj40g-.json"}}
+{"at":"2026-12-20T17:40:32.104Z","kind":"verified","issueKey":"AaKR-yumdFLeNZfj40g-","detail":{"ok":true,"added":1,"removed":1,"newFailures":[]}}
+{"at":"2026-12-20T17:40:49.507Z","kind":"pr_opened","issueKey":"AaKR-yumdFLeNZfj40g-","detail":{"pr":2}}
+{"at":"2026-12-20T17:41:51.335Z","kind":"gate","issueKey":"AaKR-yumdFLeNZfj40g-","detail":{"pr":2,"status":"OK"}}
+{"at":"2026-12-20T17:41:56.573Z","kind":"merged","issueKey":"AaKR-yumdFLeNZfj40g-","detail":{"pr":2}}
+{"at":"2026-12-20T17:43:02.169Z","kind":"picked","issueKey":"AaKR-yuqdFLeNZfj40hA","detail":{"rule":"githubactions:S7637","file":".github/workflows/ci-cd.yml","line":391}}
+{"at":"2026-12-20T17:51:02.148Z","kind":"fixed","issueKey":"AaKR-yuqdFLeNZfj40hA","detail":{"model":"poolside/laguna-xs-2.1","exitCode":0,"summary":"Fixed line 391 of `.github/workflows/ci-cd.yml` by replacing `@release/v2` with `@b6ab0b813de236d32c98654865a6fa415ec1ce4e # release/v2` to use the full commit SHA hash for the `re-actors/checkout-python-sdist` action dependency.","resultFile":"/Users/arun/workspace/nightkitchen/state/yarl/tirion/AaKR-yuqdFLeNZfj40hA.json"}}
+{"at":"2026-12-20T17:51:09.129Z","kind":"verified","issueKey":"AaKR-yuqdFLeNZfj40hA","detail":{"ok":true,"added":1,"removed":1,"newFailures":[]}}
+{"at":"2026-12-20T17:52:16.267Z","kind":"pr_opened","issueKey":"AaKR-yuqdFLeNZfj40hA","detail":{"pr":3}}
+{"at":"2026-12-20T17:53:28.602Z","kind":"gate","issueKey":"AaKR-yuqdFLeNZfj40hA","detail":{"pr":3,"status":"OK"}}
+{"at":"2026-12-20T17:53:34.777Z","kind":"merged","issueKey":"AaKR-yuqdFLeNZfj40hA","detail":{"pr":3}}
+{"at":"2026-12-20T17:55:10.714Z","kind":"picked","issueKey":"AaKR-yuqdFLeNZfj40hB","detail":{"rule":"githubactions:S7637","file":".github/workflows/ci-cd.yml","line":409}}
+{"at":"2026-12-20T18:01:12.675Z","kind":"fixed","issueKey":"AaKR-yuqdFLeNZfj40hB","detail":{"model":"poolside/laguna-xs-2.1","exitCode":0,"summary":"Fixed the SonarQube issue by replacing `@v10.4.2` with the full commit SHA `@36300bab3f61b84e19f32b6bd26b7897f3c7e951 # v10.4.2` on line 409 of `.github/workflows/ci-cd.yml`.","resultFile":"/Users/arun/workspace/nightkitchen/state/yarl/tirion/AaKR-yuqdFLeNZfj40hB.json"}}
+{"at":"2026-12-20T18:01:19.676Z","kind":"verified","issueKey":"AaKR-yuqdFLeNZfj40hB","detail":{"ok":true,"added":1,"removed":1,"newFailures":[]}}
+{"at":"2026-12-20T18:01:49.602Z","kind":"pr_opened","issueKey":"AaKR-yuqdFLeNZfj40hB","detail":{"pr":4}}
+{"at":"2026-12-20T18:02:52.313Z","kind":"gate","issueKey":"AaKR-yuqdFLeNZfj40hB","detail":{"pr":4,"status":"OK"}}
+{"at":"2026-12-20T18:02:58.007Z","kind":"merged","issueKey":"AaKR-yuqdFLeNZfj40hB","detail":{"pr":4}}
+{"at":"2026-12-20T18:04:37.761Z","kind":"picked","issueKey":"AaKR-yuqdFLeNZfj40hF","detail":{"rule":"githubactions:S7637","file":".github/workflows/ci-cd.yml","line":471}}
+{"at":"2026-12-20T18:07:32.586Z","kind":"fixed","issueKey":"AaKR-yuqdFLeNZfj40hF","detail":{"model":"poolside/laguna-xs-2.1","exitCode":0,"summary":"Changed line 471 in `.github/workflows/ci-cd.yml` from `uses: test-summary/action@v2.6` to `uses: test-summary/action@37b508cfee6d4d080eedd00b5bb240a6a784a6a5 # v2.6`.","resultFile":"/Users/arun/workspace/nightkitchen/state/yarl/tirion/AaKR-yuqdFLeNZfj40hF.json"}}
+{"at":"2026-12-20T18:07:39.650Z","kind":"verified","issueKey":"AaKR-yuqdFLeNZfj40hF","detail":{"ok":true,"added":1,"removed":1,"newFailures":[]}}
+{"at":"2026-12-20T18:08:16.157Z","kind":"pr_opened","issueKey":"AaKR-yuqdFLeNZfj40hF","detail":{"pr":5}}
+{"at":"2026-12-20T18:09:18.209Z","kind":"gate","issueKey":"AaKR-yuqdFLeNZfj40hF","detail":{"pr":5,"status":"OK"}}
+{"at":"2026-12-20T18:09:23.388Z","kind":"merged","issueKey":"AaKR-yuqdFLeNZfj40hF","detail":{"pr":5}}
+{"at":"2026-12-20T18:10:59.938Z","kind":"picked","issueKey":"AaKR-yuqdFLeNZfj40hG","detail":{"rule":"githubactions:S7637","file":".github/workflows/ci-cd.yml","line":521}}
+{"at":"2026-12-20T18:14:27.525Z","kind":"fixed","issueKey":"AaKR-yuqdFLeNZfj40hG","detail":{"model":"poolside/laguna-xs-2.1","exitCode":0,"summary":"Changed line 521 in `.github/workflows/ci-cd.yml` from `uses: codecov/codecov-action@v7` to `uses: codecov/codecov-action@303a32d7a59b442fa8d48b6a1cc6825c09c847a5 # v7`.","resultFile":"/Users/arun/workspace/nightkitchen/state/yarl/tirion/AaKR-yuqdFLeNZfj40hG.json"}}
+{"at":"2026-12-20T18:14:34.778Z","kind":"verified","issueKey":"AaKR-yuqdFLeNZfj40hG","detail":{"ok":true,"added":1,"removed":1,"newFailures":[]}}
+{"at":"2026-12-20T18:14:52.700Z","kind":"pr_opened","issueKey":"AaKR-yuqdFLeNZfj40hG","detail":{"pr":6}}
+{"at":"2026-12-20T18:15:54.560Z","kind":"gate","issueKey":"AaKR-yuqdFLeNZfj40hG","detail":{"pr":6,"status":"OK"}}
+{"at":"2026-12-20T18:16:00.013Z","kind":"merged","issueKey":"AaKR-yuqdFLeNZfj40hG","detail":{"pr":6}}
+{"at":"2026-12-20T18:17:05.275Z","kind":"picked","issueKey":"AaKR-yuqdFLeNZfj40hH","detail":{"rule":"githubactions:S7637","file":".github/workflows/ci-cd.yml","line":551}}
+{"at":"2026-12-20T18:20:53.940Z","kind":"fixed","issueKey":"AaKR-yuqdFLeNZfj40hH","detail":{"model":"poolside/laguna-xs-2.1","exitCode":0,"summary":"Changed line 551 in `.github/workflows/ci-cd.yml` to use the full commit SHA with `# v10.4.2` comment instead of the tag `@v10.4.2`.","resultFile":"/Users/arun/workspace/nightkitchen/state/yarl/tirion/AaKR-yuqdFLeNZfj40hH.json"}}
+{"at":"2026-12-20T18:21:01.582Z","kind":"verified","issueKey":"AaKR-yuqdFLeNZfj40hH","detail":{"ok":true,"added":1,"removed":1,"newFailures":[]}}
+{"at":"2026-12-20T18:21:47.564Z","kind":"pr_opened","issueKey":"AaKR-yuqdFLeNZfj40hH","detail":{"pr":7}}
+{"at":"2026-12-20T18:22:49.864Z","kind":"gate","issueKey":"AaKR-yuqdFLeNZfj40hH","detail":{"pr":7,"status":"OK"}}
+{"at":"2026-12-20T18:22:55.258Z","kind":"merged","issueKey":"AaKR-yuqdFLeNZfj40hH","detail":{"pr":7}}
+{"at":"2026-12-20T18:24:00.869Z","kind":"picked","issueKey":"AaKR-yuqdFLeNZfj40hL","detail":{"rule":"githubactions:S7637","file":".github/workflows/ci-cd.yml","line":623}}
+{"at":"2026-12-20T18:28:30.508Z","kind":"fixed","issueKey":"AaKR-yuqdFLeNZfj40hL","detail":{"model":"poolside/laguna-xs-2.1","exitCode":0,"summary":"Changed line 623 in `.github/workflows/ci-cd.yml` from `codecov/codecov-action@v7` to `codecov/codecov-action@303a32d7a59b442fa8d48b6a1cc6825c09c847a5 # v7`.","resultFile":"/Users/arun/workspace/nightkitchen/state/yarl/tirion/AaKR-yuqdFLeNZfj40hL.json"}}
+{"at":"2026-12-20T18:28:37.653Z","kind":"verified","issueKey":"AaKR-yuqdFLeNZfj40hL","detail":{"ok":true,"added":1,"removed":1,"newFailures":[]}}
+{"at":"2026-12-20T18:29:11.821Z","kind":"pr_opened","issueKey":"AaKR-yuqdFLeNZfj40hL","detail":{"pr":8}}
+{"at":"2026-12-20T18:30:14.143Z","kind":"gate","issueKey":"AaKR-yuqdFLeNZfj40hL","detail":{"pr":8,"status":"OK"}}
+{"at":"2026-12-20T18:30:19.308Z","kind":"merged","issueKey":"AaKR-yuqdFLeNZfj40hL","detail":{"pr":8}}
+{"at":"2026-12-20T18:31:25.097Z","kind":"picked","issueKey":"AaKR-yuqdFLeNZfj40hM","detail":{"rule":"githubactions:S7637","file":".github/workflows/ci-cd.yml","line":641}}
+{"at":"2026-12-20T18:33:52.661Z","kind":"fixed","issueKey":"AaKR-yuqdFLeNZfj40hM","detail":{"model":"poolside/laguna-xs-2.1","exitCode":0,"summary":"Changed line 641 in `.github/workflows/ci-cd.yml` to use the full commit SHA with the comment: `uses: re-actors/alls-green@b5b5b37504aa4183270bd3d855c52a67f212be35 # release/v1`.","resultFile":"/Users/arun/workspace/nightkitchen/state/yarl/tirion/AaKR-yuqdFLeNZfj40hM.json"}}
+{"at":"2026-12-20T18:33:59.925Z","kind":"verified","issueKey":"AaKR-yuqdFLeNZfj40hM","detail":{"ok":true,"added":1,"removed":1,"newFailures":[]}}
+{"at":"2026-12-20T18:34:46.889Z","kind":"pr_opened","issueKey":"AaKR-yuqdFLeNZfj40hM","detail":{"pr":9}}
+{"at":"2026-12-20T18:35:49.137Z","kind":"gate","issueKey":"AaKR-yuqdFLeNZfj40hM","detail":{"pr":9,"status":"OK"}}
+{"at":"2026-12-20T18:35:54.749Z","kind":"merged","issueKey":"AaKR-yuqdFLeNZfj40hM","detail":{"pr":9}}
+{"at":"2026-12-20T18:37:00.582Z","kind":"picked","issueKey":"AaKR-yuqdFLeNZfj40hN","detail":{"rule":"githubactions:S7637","file":".github/workflows/ci-cd.yml","line":766}}
+{"at":"2026-12-20T18:39:33.665Z","kind":"fixed","issueKey":"AaKR-yuqdFLeNZfj40hN","detail":{"model":"poolside/laguna-xs-2.1","exitCode":0,"summary":"Changed the `uses:` line for `re-actors/checkout-python-sdist` at line 766 from `@release/v2` to `@b6ab0b813de236d32c98654865a6fa415ec1ce4e # release/v2` to use the full commit SHA hash as required by the SonarQube issue.","resultFile":"/Users/arun/workspace/nightkitchen/state/yarl/tirion/AaKR-yuqdFLeNZfj40hN.json"}}
+{"at":"2026-12-20T18:39:40.792Z","kind":"verified","issueKey":"AaKR-yuqdFLeNZfj40hN","detail":{"ok":true,"added":1,"removed":1,"newFailures":[]}}
+{"at":"2026-12-20T18:40:25.864Z","kind":"pr_opened","issueKey":"AaKR-yuqdFLeNZfj40hN","detail":{"pr":10}}
+{"at":"2026-12-20T18:46:08.962Z","kind":"gate","issueKey":"AaKR-yuqdFLeNZfj40hN","detail":{"pr":10,"status":"OK"}}
+{"at":"2026-12-20T18:46:15.940Z","kind":"merged","issueKey":"AaKR-yuqdFLeNZfj40hN","detail":{"pr":10}}
+{"at":"2026-12-20T18:47:52.955Z","kind":"picked","issueKey":"AaKR-yuqdFLeNZfj40hO","detail":{"rule":"githubactions:S7637","file":".github/workflows/ci-cd.yml","line":807}}
+{"at":"2026-12-20T18:51:35.109Z","kind":"fixed","issueKey":"AaKR-yuqdFLeNZfj40hO","detail":{"model":"poolside/laguna-xs-2.1","exitCode":0,"summary":"Replaced `@v1.6.6` with the full commit SHA `@e0311ae0908bb042d8256aa766610e550dbe9aa9 # v1.6.6` on line 807 of `.github/workflows/ci-cd.yml`.","resultFile":"/Users/arun/workspace/nightkitchen/state/yarl/tirion/AaKR-yuqdFLeNZfj40hO.json"}}
+{"at":"2026-12-20T18:51:42.629Z","kind":"verified","issueKey":"AaKR-yuqdFLeNZfj40hO","detail":{"ok":true,"added":1,"removed":1,"newFailures":[]}}
+{"at":"2026-12-20T18:52:44.785Z","kind":"pr_opened","issueKey":"AaKR-yuqdFLeNZfj40hO","detail":{"pr":11}}
+{"at":"2026-12-20T18:53:53.027Z","kind":"gate","issueKey":"AaKR-yuqdFLeNZfj40hO","detail":{"pr":11,"status":"OK"}}
+{"at":"2026-12-20T18:54:04.302Z","kind":"merged","issueKey":"AaKR-yuqdFLeNZfj40hO","detail":{"pr":11}}
+{"at":"2026-12-20T18:55:22.029Z","kind":"picked","issueKey":"AaKR-yuqdFLeNZfj40hP","detail":{"rule":"githubactions:S7637","file":".github/workflows/ci-cd.yml","line":821}}
+{"at":"2026-12-20T18:57:20.542Z","kind":"fixed","issueKey":"AaKR-yuqdFLeNZfj40hP","detail":{"model":"poolside/laguna-xs-2.1","exitCode":0,"summary":"Changed `pypa/gh-action-pypi-publish@release/v1` to `pypa/gh-action-pypi-publish@7245906fb61fa33a13554f9d5fb856fe61758086 # release/v1` on line 821.","resultFile":"/Users/arun/workspace/nightkitchen/state/yarl/tirion/AaKR-yuqdFLeNZfj40hP.json"}}
+{"at":"2026-12-20T18:57:27.492Z","kind":"verified","issueKey":"AaKR-yuqdFLeNZfj40hP","detail":{"ok":true,"added":1,"removed":1,"newFailures":[]}}
+{"at":"2026-12-20T18:57:57.564Z","kind":"pr_opened","issueKey":"AaKR-yuqdFLeNZfj40hP","detail":{"pr":12}}
+{"at":"2026-12-20T19:03:43.925Z","kind":"gate","issueKey":"AaKR-yuqdFLeNZfj40hP","detail":{"pr":12,"status":"OK"}}
+{"at":"2026-12-20T19:03:54.992Z","kind":"merged","issueKey":"AaKR-yuqdFLeNZfj40hP","detail":{"pr":12}}
+{"at":"2026-12-20T19:05:15.105Z","kind":"picked","issueKey":"AaKR-yuqdFLeNZfj40hQ","detail":{"rule":"githubactions:S7637","file":".github/workflows/ci-cd.yml","line":828}}
+{"at":"2026-12-20T19:09:59.595Z","kind":"fixed","issueKey":"AaKR-yuqdFLeNZfj40hQ","detail":{"model":"poolside/laguna-xs-2.1","exitCode":0,"summary":"Changed the `uses:` line for `sigstore/gh-action-sigstore-python` at line 828 from `@v3.5.0` to `@790bc6befb9d733738f18d8f895854b453640ec9 # v3.5.0` to use the full commit SHA hash as required by the SonarQube issue.","resultFile":"/Users/arun/workspace/nightkitchen/state/yarl/tirion/AaKR-yuqdFLeNZfj40hQ.json"}}
+{"at":"2026-12-20T19:10:06.859Z","kind":"verified","issueKey":"AaKR-yuqdFLeNZfj40hQ","detail":{"ok":true,"added":1,"removed":1,"newFailures":[]}}
+{"at":"2026-12-20T19:10:46.848Z","kind":"pr_opened","issueKey":"AaKR-yuqdFLeNZfj40hQ","detail":{"pr":13}}
+{"at":"2026-12-20T19:11:53.403Z","kind":"gate","issueKey":"AaKR-yuqdFLeNZfj40hQ","detail":{"pr":13,"status":"OK"}}
+{"at":"2026-12-20T19:12:05.690Z","kind":"merged","issueKey":"AaKR-yuqdFLeNZfj40hQ","detail":{"pr":13}}
+{"at":"2026-12-20T19:13:18.336Z","kind":"picked","issueKey":"AaKR-yuqdFLeNZfj40hR","detail":{"rule":"githubactions:S7637","file":".github/workflows/ci-cd.yml","line":838}}
+{"at":"2026-12-20T19:15:46.603Z","kind":"fixed","issueKey":"AaKR-yuqdFLeNZfj40hR","detail":{"model":"poolside/laguna-xs-2.1","exitCode":0,"summary":"Changed line 838 of `.github/workflows/ci-cd.yml` to use the full commit SHA hash `b8fc24e13ab96efed5a0dd7ec0e96411a26065e3` instead of `@v3` for the `softprops/action-gh-release` action.","resultFile":"/Users/arun/workspace/nightkitchen/state/yarl/tirion/AaKR-yuqdFLeNZfj40hR.json"}}
+{"at":"2026-12-20T19:15:53.692Z","kind":"verified","issueKey":"AaKR-yuqdFLeNZfj40hR","detail":{"ok":true,"added":1,"removed":1,"newFailures":[]}}
+{"at":"2026-12-20T19:16:29.840Z","kind":"pr_opened","issueKey":"AaKR-yuqdFLeNZfj40hR","detail":{"pr":14}}
+{"at":"2026-12-20T19:17:35.891Z","kind":"gate","issueKey":"AaKR-yuqdFLeNZfj40hR","detail":{"pr":14,"status":"OK"}}
+{"at":"2026-12-20T19:17:41.209Z","kind":"merged","issueKey":"AaKR-yuqdFLeNZfj40hR","detail":{"pr":14}}
+{"at":"2026-12-20T19:18:57.678Z","kind":"picked","issueKey":"AaKR-yuPdFLeNZfj40g5","detail":{"rule":"githubactions:S7637","file":".github/workflows/reusable-cibuildwheel.yml","line":106}}
+{"at":"2026-12-20T19:26:00.445Z","kind":"fixed","issueKey":"AaKR-yuPdFLeNZfj40g5","detail":{"model":"poolside/laguna-xs-2.1","exitCode":0,"summary":"The fix has been applied. The change replaces `@v4` with `@99012661954931238ded8c8b007157a8430204e1 # v4` on the `uses:` line for `docker/setup-qemu-action`.\n\nChanged `@v4` to the full commit SHA `@99012661954931238ded8c8b007157a8430204e1 # v4` on the `docker/setup-qemu-action` line.","resultFile":"/Users/arun/workspace/nightkitchen/state/yarl/tirion/AaKR-yuPdFLeNZfj40g5.json"}}
+{"at":"2026-12-20T19:26:08.172Z","kind":"verified","issueKey":"AaKR-yuPdFLeNZfj40g5","detail":{"ok":true,"added":1,"removed":1,"newFailures":[]}}
+{"at":"2026-12-20T19:27:00.124Z","kind":"pr_opened","issueKey":"AaKR-yuPdFLeNZfj40g5","detail":{"pr":15}}
+{"at":"2026-12-20T19:32:14.730Z","kind":"gate","issueKey":"AaKR-yuPdFLeNZfj40g5","detail":{"pr":15,"status":"OK"}}
+{"at":"2026-12-20T19:32:29.265Z","kind":"merged","issueKey":"AaKR-yuPdFLeNZfj40g5","detail":{"pr":15}}
+{"at":"2026-12-20T19:34:09.161Z","kind":"picked","issueKey":"AaKR-yuPdFLeNZfj40g6","detail":{"rule":"githubactions:S7637","file":".github/workflows/reusable-cibuildwheel.yml","line":111}}
+{"at":"2026-12-20T19:39:11.067Z","kind":"fixed","issueKey":"AaKR-yuPdFLeNZfj40g6","detail":{"model":"poolside/laguna-xs-2.1","exitCode":0,"summary":"Replaced `@v4.3.5` with the full commit SHA `@f9b966cfadf4109556cadc5bb39ddb72d0ce664e # v4.3.5` on line 111 of `.github/workflows/reusable-cibuildwheel.yml` for the `pypa/cibuildwheel` action.","resultFile":"/Users/arun/workspace/nightkitchen/state/yarl/tirion/AaKR-yuPdFLeNZfj40g6.json"}}
+{"at":"2026-12-20T19:39:18.196Z","kind":"verified","issueKey":"AaKR-yuPdFLeNZfj40g6","detail":{"ok":true,"added":1,"removed":1,"newFailures":[]}}
+{"at":"2026-12-20T19:39:33.590Z","kind":"pr_opened","issueKey":"AaKR-yuPdFLeNZfj40g6","detail":{"pr":16}}
+{"at":"2026-12-20T19:40:37.256Z","kind":"gate","issueKey":"AaKR-yuPdFLeNZfj40g6","detail":{"pr":16,"status":"OK"}}
+{"at":"2026-12-20T19:40:43.766Z","kind":"merged","issueKey":"AaKR-yuPdFLeNZfj40g6","detail":{"pr":16}}
+{"at":"2026-12-20T19:41:51.188Z","kind":"picked","issueKey":"AaKR-yuRdFLeNZfj40g7","detail":{"rule":"githubactions:S7637","file":".github/workflows/reusable-codspeed.yml","line":84}}
+{"at":"2026-12-20T19:46:02.476Z","kind":"fixed","issueKey":"AaKR-yuRdFLeNZfj40g7","detail":{"model":"poolside/laguna-xs-2.1","exitCode":0,"summary":"The change has been applied successfully: I replaced `@release/v2` with `@b6ab0b813de236d32c98654865a6fa415ec1ce4e # release/v2` on line 84 in `.github/workflows/reusable-codspeed.yml`.","resultFile":"/Users/arun/workspace/nightkitchen/state/yarl/tirion/AaKR-yuRdFLeNZfj40g7.json"}}
+{"at":"2026-12-20T19:46:09.475Z","kind":"verified","issueKey":"AaKR-yuRdFLeNZfj40g7","detail":{"ok":true,"added":1,"removed":1,"newFailures":[]}}
+{"at":"2026-12-20T19:46:53.459Z","kind":"pr_opened","issueKey":"AaKR-yuRdFLeNZfj40g7","detail":{"pr":17}}
+{"at":"2026-12-20T19:47:55.565Z","kind":"gate","issueKey":"AaKR-yuRdFLeNZfj40g7","detail":{"pr":17,"status":"OK"}}
+{"at":"2026-12-20T19:48:00.761Z","kind":"merged","issueKey":"AaKR-yuRdFLeNZfj40g7","detail":{"pr":17}}
+{"at":"2026-12-20T19:49:06.755Z","kind":"picked","issueKey":"AaKR-yuRdFLeNZfj40g8","detail":{"rule":"githubactions:S7637","file":".github/workflows/reusable-codspeed.yml","line":109}}
+{"at":"2026-12-20T19:52:14.471Z","kind":"fixed","issueKey":"AaKR-yuRdFLeNZfj40g8","detail":{"model":"poolside/laguna-xs-2.1","exitCode":0,"summary":"Replaced `@release/v1` with `@cb5e4347cdcefa232fd1cc80cd4a0865d9d100da # release/v1` on the `uses:` line for `re-actors/cache-python-deps` at line 109 in `.github/workflows/reusable-codspeed.yml`.","resultFile":"/Users/arun/workspace/nightkitchen/state/yarl/tirion/AaKR-yuRdFLeNZfj40g8.json"}}
+{"at":"2026-12-20T19:52:21.492Z","kind":"verified","issueKey":"AaKR-yuRdFLeNZfj40g8","detail":{"ok":true,"added":1,"removed":1,"newFailures":[]}}
+{"at":"2026-12-20T19:52:47.952Z","kind":"pr_opened","issueKey":"AaKR-yuRdFLeNZfj40g8","detail":{"pr":18}}
+{"at":"2026-12-20T19:54:22.277Z","kind":"gate","issueKey":"AaKR-yuRdFLeNZfj40g8","detail":{"pr":18,"status":"OK"}}
+{"at":"2026-12-20T19:54:29.829Z","kind":"merged","issueKey":"AaKR-yuRdFLeNZfj40g8","detail":{"pr":18}}
+{"at":"2026-12-20T19:55:45.397Z","kind":"picked","issueKey":"AaKR-yuRdFLeNZfj40g9","detail":{"rule":"githubactions:S7637","file":".github/workflows/reusable-codspeed.yml","line":170}}
+{"at":"2026-12-20T19:58:00.287Z","kind":"fixed","issueKey":"AaKR-yuRdFLeNZfj40g9","detail":{"model":"poolside/laguna-xs-2.1","exitCode":0,"summary":"Changed line 170 in `.github/workflows/reusable-codspeed.yml` to use the full commit SHA `@ca909ca8b60401c041f627a1d9117aa90dce9524` instead of the version tag `@v5.8.1` for the `CodSpeedHQ/action` dependency.","resultFile":"/Users/arun/workspace/nightkitchen/state/yarl/tirion/AaKR-yuRdFLeNZfj40g9.json"}}
+{"at":"2026-12-20T19:58:07.290Z","kind":"verified","issueKey":"AaKR-yuRdFLeNZfj40g9","detail":{"ok":true,"added":1,"removed":1,"newFailures":[]}}
+{"at":"2026-12-20T19:58:39.032Z","kind":"pr_opened","issueKey":"AaKR-yuRdFLeNZfj40g9","detail":{"pr":19}}
+{"at":"2026-12-20T19:59:43.725Z","kind":"gate","issueKey":"AaKR-yuRdFLeNZfj40g9","detail":{"pr":19,"status":"OK"}}
+{"at":"2026-12-20T19:59:51.609Z","kind":"merged","issueKey":"AaKR-yuRdFLeNZfj40g9","detail":{"pr":19}}

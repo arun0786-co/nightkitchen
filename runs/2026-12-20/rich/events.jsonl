@@ -1,0 +1,61 @@
+{"at":"2026-12-20T20:01:01.535Z","kind":"boot","issueKey":"-","detail":{"pid":7547,"until":"2026-12-21T00:30:00.000Z","model":"nvidia/nemotron-3-ultra-550b-a55b"}}
+{"at":"2026-12-20T20:01:08.530Z","kind":"picked","issueKey":"AaKSAHBSd-j9UU8pdtE-","detail":{"rule":"python:S8519","file":"rich/live.py","line":386}}
+{"at":"2026-12-20T20:04:43.285Z","kind":"fixed","issueKey":"AaKSAHBSd-j9UU8pdtE-","detail":{"model":"poolside/laguna-xs-2.1","exitCode":0,"summary":"Changed `list(exchange_rate_dict.keys())[0]` to `next(iter(exchange_rate_dict.keys()))` at line 386 to avoid materializing the entire iterable.","resultFile":"/Users/arun/workspace/nightkitchen/state/rich/tirion/AaKSAHBSd-j9UU8pdtE-.json"}}
+{"at":"2026-12-20T20:04:47.432Z","kind":"verified","issueKey":"AaKSAHBSd-j9UU8pdtE-","detail":{"ok":true,"added":1,"removed":1,"newFailures":[]}}
+{"at":"2026-12-20T20:05:01.896Z","kind":"pr_opened","issueKey":"AaKSAHBSd-j9UU8pdtE-","detail":{"pr":1}}
+{"at":"2026-12-20T20:06:37.670Z","kind":"gate","issueKey":"AaKSAHBSd-j9UU8pdtE-","detail":{"pr":1,"status":"OK"}}
+{"at":"2026-12-20T20:06:45.581Z","kind":"merged","issueKey":"AaKSAHBSd-j9UU8pdtE-","detail":{"pr":1}}
+{"at":"2026-12-20T20:08:22.730Z","kind":"picked","issueKey":"AaKSAHCmd-j9UU8pdtFK","detail":{"rule":"python:S8510","file":"rich/_ratio.py","line":67}}
+{"at":"2026-12-20T20:14:17.322Z","kind":"fixed","issueKey":"AaKSAHCmd-j9UU8pdtFK","detail":{"model":"poolside/laguna-xs-2.1","exitCode":0,"summary":"The fix is complete. I renamed the inner loop variable `index` to `i` on line 67 and updated its usage on line 69 from `sizes[index]` to `sizes[i]`, resolving the variable shadowing issue.","resultFile":"/Users/arun/workspace/nightkitchen/state/rich/tirion/AaKSAHCmd-j9UU8pdtFK.json"}}
+{"at":"2026-12-20T20:14:21.451Z","kind":"verified","issueKey":"AaKSAHCmd-j9UU8pdtFK","detail":{"ok":true,"added":2,"removed":2,"newFailures":[]}}
+{"at":"2026-12-20T20:14:47.767Z","kind":"pr_opened","issueKey":"AaKSAHCmd-j9UU8pdtFK","detail":{"pr":2}}
+{"at":"2026-12-20T20:15:52.554Z","kind":"gate","issueKey":"AaKSAHCmd-j9UU8pdtFK","detail":{"pr":2,"status":"OK"}}
+{"at":"2026-12-20T20:16:00.572Z","kind":"merged","issueKey":"AaKSAHCmd-j9UU8pdtFK","detail":{"pr":2}}
+{"at":"2026-12-20T20:17:41.796Z","kind":"picked","issueKey":"AaKSAHCmd-j9UU8pdtFL","detail":{"rule":"python:S8510","file":"rich/_ratio.py","line":67}}
+{"at":"2026-12-20T20:21:36.865Z","kind":"fixed","issueKey":"AaKSAHCmd-j9UU8pdtFL","detail":{"model":"poolside/laguna-xs-2.1","exitCode":0,"summary":"The patch was applied successfully. I changed the inner loop variable `edge` to `edge_inner` on lines 63-65, which fixes the shadowing issue where the inner loop's `edge` variable was shadowing the outer loop's `edge` variable.","resultFile":"/Users/arun/workspace/nightkitchen/state/rich/tirion/AaKSAHCmd-j9UU8pdtFL.json"}}
+{"at":"2026-12-20T20:21:40.998Z","kind":"verified","issueKey":"AaKSAHCmd-j9UU8pdtFL","detail":{"ok":true,"added":2,"removed":2,"newFailures":[]}}
+{"at":"2026-12-20T20:21:54.942Z","kind":"pr_opened","issueKey":"AaKSAHCmd-j9UU8pdtFL","detail":{"pr":3}}
+{"at":"2026-12-20T20:22:57.082Z","kind":"gate","issueKey":"AaKSAHCmd-j9UU8pdtFL","detail":{"pr":3,"status":"OK"}}
+{"at":"2026-12-20T20:23:03.131Z","kind":"merged","issueKey":"AaKSAHCmd-j9UU8pdtFL","detail":{"pr":3}}
+{"at":"2026-12-20T20:24:38.369Z","kind":"picked","issueKey":"AaKSAHB3d-j9UU8pdtFB","detail":{"rule":"python:S8510","file":"rich/text.py","line":1225}}
+{"at":"2026-12-20T20:28:56.629Z","kind":"fixed","issueKey":"AaKSAHB3d-j9UU8pdtFB","detail":{"model":"poolside/laguna-xs-2.1","exitCode":0,"summary":"I've renamed the inner loop variable at line 1225 from `line` to `new_line` to fix the shadowing issue with the outer loop variable `line`.","resultFile":"/Users/arun/workspace/nightkitchen/state/rich/tirion/AaKSAHB3d-j9UU8pdtFB.json"}}
+{"at":"2026-12-20T20:29:00.774Z","kind":"verified","issueKey":"AaKSAHB3d-j9UU8pdtFB","detail":{"ok":true,"added":2,"removed":2,"newFailures":[]}}
+{"at":"2026-12-20T20:29:35.977Z","kind":"pr_opened","issueKey":"AaKSAHB3d-j9UU8pdtFB","detail":{"pr":4}}
+{"at":"2026-12-20T20:31:10.522Z","kind":"gate","issueKey":"AaKSAHB3d-j9UU8pdtFB","detail":{"pr":4,"status":"OK"}}
+{"at":"2026-12-20T20:31:19.827Z","kind":"merged","issueKey":"AaKSAHB3d-j9UU8pdtFB","detail":{"pr":4}}
+{"at":"2026-12-20T20:32:30.445Z","kind":"picked","issueKey":"AaKSAHB3d-j9UU8pdtFC","detail":{"rule":"python:S8510","file":"rich/text.py","line":1231}}
+{"at":"2026-12-20T20:37:07.217Z","kind":"fixed","issueKey":"AaKSAHB3d-j9UU8pdtFC","detail":{"model":"poolside/laguna-xs-2.1","exitCode":0,"summary":"The fix has been applied. The inner loop variable `line` at line 1231 has been renamed to `ln`, and its usage in `ln.truncate(width, overflow=wrap_overflow)` was also updated.","resultFile":"/Users/arun/workspace/nightkitchen/state/rich/tirion/AaKSAHB3d-j9UU8pdtFC.json"}}
+{"at":"2026-12-20T20:37:11.285Z","kind":"verified","issueKey":"AaKSAHB3d-j9UU8pdtFC","detail":{"ok":true,"added":2,"removed":2,"newFailures":[]}}
+{"at":"2026-12-20T20:37:35.464Z","kind":"pr_opened","issueKey":"AaKSAHB3d-j9UU8pdtFC","detail":{"pr":5}}
+{"at":"2026-12-20T20:39:09.541Z","kind":"gate","issueKey":"AaKSAHB3d-j9UU8pdtFC","detail":{"pr":5,"status":"OK"}}
+{"at":"2026-12-20T20:39:14.886Z","kind":"merged","issueKey":"AaKSAHB3d-j9UU8pdtFC","detail":{"pr":5}}
+{"at":"2026-12-20T20:40:25.626Z","kind":"picked","issueKey":"AaKSAHE8d-j9UU8pdtFl","detail":{"rule":"githubactions:S7637","file":".github/workflows/newissue.yml","line":22}}
+{"at":"2026-12-20T20:43:08.882Z","kind":"fixed","issueKey":"AaKSAHE8d-j9UU8pdtFl","detail":{"model":"poolside/laguna-xs-2.1","exitCode":0,"summary":"Fixed the SonarQube issue by replacing `@v1` with `@271ff311a4947af354c6abcd696a306553b9ec18 # v1` on the `uses:` line for `juliangruber/read-file-action` in `.github/workflows/newissue.yml`.","resultFile":"/Users/arun/workspace/nightkitchen/state/rich/tirion/AaKSAHE8d-j9UU8pdtFl.json"}}
+{"at":"2026-12-20T20:43:13.004Z","kind":"verified","issueKey":"AaKSAHE8d-j9UU8pdtFl","detail":{"ok":true,"added":1,"removed":1,"newFailures":[]}}
+{"at":"2026-12-20T20:43:39.556Z","kind":"pr_opened","issueKey":"AaKSAHE8d-j9UU8pdtFl","detail":{"pr":6}}
+{"at":"2026-12-20T20:44:45.810Z","kind":"gate","issueKey":"AaKSAHE8d-j9UU8pdtFl","detail":{"pr":6,"status":"OK"}}
+{"at":"2026-12-20T20:44:54.608Z","kind":"merged","issueKey":"AaKSAHE8d-j9UU8pdtFl","detail":{"pr":6}}
+{"at":"2026-12-20T20:46:38.741Z","kind":"picked","issueKey":"AaKSAHEwd-j9UU8pdtFe","detail":{"rule":"githubactions:S7637","file":".github/workflows/pythonpackage.yml","line":21}}
+{"at":"2026-12-20T20:48:36.354Z","kind":"fixed","issueKey":"AaKSAHEwd-j9UU8pdtFe","detail":{"model":"poolside/laguna-xs-2.1","exitCode":0,"summary":"Changed the `astral-sh/setup-uv@v7` reference on line 21 to use the full commit SHA with `# v7` comment.","resultFile":"/Users/arun/workspace/nightkitchen/state/rich/tirion/AaKSAHEwd-j9UU8pdtFe.json"}}
+{"at":"2026-12-20T20:48:40.502Z","kind":"verified","issueKey":"AaKSAHEwd-j9UU8pdtFe","detail":{"ok":true,"added":1,"removed":1,"newFailures":[]}}
+{"at":"2026-12-20T20:48:54.473Z","kind":"pr_opened","issueKey":"AaKSAHEwd-j9UU8pdtFe","detail":{"pr":7}}
+{"at":"2026-12-20T20:49:59.414Z","kind":"gate","issueKey":"AaKSAHEwd-j9UU8pdtFe","detail":{"pr":7,"status":"OK"}}
+{"at":"2026-12-20T20:50:06.628Z","kind":"merged","issueKey":"AaKSAHEwd-j9UU8pdtFe","detail":{"pr":7}}
+{"at":"2026-12-20T20:51:14.975Z","kind":"picked","issueKey":"AaKSAHEwd-j9UU8pdtFi","detail":{"rule":"githubactions:S7637","file":".github/workflows/pythonpackage.yml","line":34}}
+{"at":"2026-12-20T20:53:24.142Z","kind":"fixed","issueKey":"AaKSAHEwd-j9UU8pdtFi","detail":{"model":"poolside/laguna-xs-2.1","exitCode":0,"summary":"Changed line 34 in `.github/workflows/pythonpackage.yml` to use the full commit SHA `@b9fd7d16f6d7d1b5d2bec1a2887e65ceed900238 # v4` instead of the `@v4` tag for `codecov/codecov-action`.","resultFile":"/Users/arun/workspace/nightkitchen/state/rich/tirion/AaKSAHEwd-j9UU8pdtFi.json"}}
+{"at":"2026-12-20T20:53:28.278Z","kind":"verified","issueKey":"AaKSAHEwd-j9UU8pdtFi","detail":{"ok":true,"added":1,"removed":1,"newFailures":[]}}
+{"at":"2026-12-20T20:53:43.671Z","kind":"pr_opened","issueKey":"AaKSAHEwd-j9UU8pdtFi","detail":{"pr":8}}
+{"at":"2026-12-20T20:54:48.674Z","kind":"gate","issueKey":"AaKSAHEwd-j9UU8pdtFi","detail":{"pr":8,"status":"OK"}}
+{"at":"2026-12-20T20:54:53.855Z","kind":"merged","issueKey":"AaKSAHEwd-j9UU8pdtFi","detail":{"pr":8}}
+{"at":"2026-12-20T20:56:35.014Z","kind":"picked","issueKey":"AaKSAHDmd-j9UU8pdtFY","detail":{"rule":"python:S9152","file":"examples/table_movie.py","line":65}}
+{"at":"2026-12-20T20:57:32.678Z","kind":"fixed","issueKey":"AaKSAHDmd-j9UU8pdtFY","detail":{"model":"poolside/laguna-xs-2.1","exitCode":0,"summary":"Changed the `beat` function to wrap `yield` in a `try` block with the `time.sleep` call moved to a `finally` block, ensuring cleanup always runs even if the caller's code raises an exception.","resultFile":"/Users/arun/workspace/nightkitchen/state/rich/tirion/AaKSAHDmd-j9UU8pdtFY.json"}}
+{"at":"2026-12-20T20:57:36.813Z","kind":"verified","issueKey":"AaKSAHDmd-j9UU8pdtFY","detail":{"ok":true,"added":4,"removed":2,"newFailures":[]}}
+{"at":"2026-12-20T20:57:44.216Z","kind":"pr_opened","issueKey":"AaKSAHDmd-j9UU8pdtFY","detail":{"pr":9}}
+{"at":"2026-12-20T20:58:48.403Z","kind":"gate","issueKey":"AaKSAHDmd-j9UU8pdtFY","detail":{"pr":9,"status":"OK"}}
+{"at":"2026-12-20T20:58:57.209Z","kind":"merged","issueKey":"AaKSAHDmd-j9UU8pdtFY","detail":{"pr":9}}
+{"at":"2026-12-20T21:00:10.367Z","kind":"picked","issueKey":"AaKSAHCud-j9UU8pdtFO","detail":{"rule":"python:S9152","file":"rich/_timer.py","line":16}}
+{"at":"2026-12-20T21:02:21.301Z","kind":"fixed","issueKey":"AaKSAHCud-j9UU8pdtFO","detail":{"model":"poolside/laguna-xs-2.1","exitCode":0,"summary":"The file has been updated. The fix wraps the `yield` in a `try:` block and moves the elapsed time calculation and print statement into a `finally:` block to ensure cleanup happens even when the caller's code raises an exception.","resultFile":"/Users/arun/workspace/nightkitchen/state/rich/tirion/AaKSAHCud-j9UU8pdtFO.json"}}
+{"at":"2026-12-20T21:02:25.405Z","kind":"verified","issueKey":"AaKSAHCud-j9UU8pdtFO","detail":{"ok":true,"added":6,"removed":4,"newFailures":[]}}
+{"at":"2026-12-20T21:02:40.600Z","kind":"pr_opened","issueKey":"AaKSAHCud-j9UU8pdtFO","detail":{"pr":10}}
+{"at":"2026-12-20T21:03:45.356Z","kind":"gate","issueKey":"AaKSAHCud-j9UU8pdtFO","detail":{"pr":10,"status":"OK"}}
+{"at":"2026-12-20T21:03:50.449Z","kind":"merged","issueKey":"AaKSAHCud-j9UU8pdtFO","detail":{"pr":10}}
