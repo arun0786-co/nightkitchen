@@ -5,7 +5,7 @@ import { functionModel } from "@future-agi/omega-core/testing";
 import { describe, expect, it } from "vitest";
 import type { Exec, ExecResult } from "../src/exec.ts";
 import { Ledger } from "../src/ledger.ts";
-import { checkpointPath, runIssue, steps, type Deps } from "../src/night.ts";
+import { checkpointPath, newJob, runIssue, steps, type Deps } from "../src/night.ts";
 import type { GateStatus, SonarIssue } from "../src/sonar.ts";
 
 type World = {
@@ -19,8 +19,8 @@ type World = {
   afterFix: string;
   hunks: string;
   prState: string;
+  pytestCode: number;
 };
-
 type Call = { cmd: string; args: string[]; model?: string };
 
 function setup(over: Partial<World> = {}) {
@@ -35,6 +35,7 @@ function setup(over: Partial<World> = {}) {
     afterFix: "",
     hunks: "@@ -3 +3 @@\n",
     prState: "OPEN",
+    pytestCode: 1,
     ...over
   };
   const root = mkdtempSync(join(tmpdir(), "nk-night-"));
@@ -64,7 +65,7 @@ function setup(over: Partial<World> = {}) {
       if (w.afterFix !== "") writeFileSync(join(args[args.indexOf("--cd") + 1] ?? "", ".github", "workflows", "tests.yml"), w.afterFix);
       return ok({ code: model !== undefined && w.failModels.includes(model) ? 1 : w.tirionCode });
     }
-    if (cmd === "python") return ok({ code: 1, stdout: w.pytest });
+    if (cmd === "python") return ok({ code: w.pytestCode, stdout: w.pytest });
     if (cmd === "gh") {
       if (args[1] === "list") return ok({ stdout: "[]" });
       if (args[1] === "create") return ok({ stdout: "https://github.com/arun0786-co/httpie/pull/5\n" });
@@ -150,6 +151,22 @@ describe("night workflow", () => {
   it("rejects new test failures but not the baseline ones", async () => {
     const { d } = setup({ pytest: "FAILED tests/test_cli_ui.py::test_naked[args3] - x\nFAILED tests/test_new.py::test_b - y\n" });
     expect((await runIssue(d, issue)).rejected).toBe("new test failures: tests/test_new.py::test_b");
+  });
+
+  it.each([2, 124])("rejects when the test run exits %i", async (code) => {
+    const { d, calls } = setup({ pytestCode: code, pytest: "" });
+    expect((await runIssue(d, issue)).rejected).toBe(`tests did not finish (exit ${code})`);
+    expect(count(calls, "gh", "create")).toBe(0);
+  });
+
+  it("does not run tirion again when the fix step reruns after a kill", async () => {
+    const { d, calls } = setup();
+    newJob(d, issue);
+    const [prepare, fix] = steps(d);
+    await prepare?.execute({ key: issue.key, note: "" }, {} as never);
+    await fix?.execute({ key: issue.key, note: "" }, {} as never);
+    expect(await fix?.execute({ key: issue.key, note: "" }, {} as never)).toBe("fixed");
+    expect(calls.filter((c) => c.cmd === "tirion")).toHaveLength(1);
   });
 
   it("tries the next model when tirion fails on one", async () => {
