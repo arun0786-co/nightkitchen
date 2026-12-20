@@ -172,10 +172,13 @@ export function steps(d: Deps) {
       if (fresh.length > 0) return reject(d, job, `new test failures: ${fresh.join(", ")}`);
       job.diff = (await d.exec("git", ["diff", "--cached"], { cwd: job.dir })).stdout.slice(0, 4000);
       save(d, job);
-      return job.diff;
+      return `SonarQube issue ${job.issue.rule} on line ${line ?? "?"} of ${job.issue.file}: ${job.issue.message}\n\n${job.diff}`;
     }),
 
     step("publish", "Commit, push and open the pull request.", async (job, note) => {
+      const verdict = /^\s*(OK|REJECT):?\s*/i.exec(note);
+      if (verdict?.[1]?.toUpperCase() === "REJECT") return reject(d, job, `reviewer: ${note.slice(verdict[0].length)}`);
+      if (verdict) note = note.slice(verdict[0].length);
       await commitAndPush(d.exec, job.dir, job.branch, `fix ${job.issue.rule} in ${job.issue.file}`);
       const body = [
         `Fixes SonarQube issue \`${job.issue.key}\` (${job.issue.rule}): ${job.issue.message}`,
@@ -221,7 +224,9 @@ export const reviewerSpec = (model: ModelProvider) => ({
   id: "reviewer",
   name: "Fix reviewer",
   instructions:
-    "You review one small code change made to fix a SonarQube issue. Reply with one plain sentence that says what the change does. " +
+    "You review one small code change made to fix the SonarQube issue named at the top of the input. " +
+    "If the change fixes that issue and changes nothing else, reply OK: and one plain sentence that says what the change does. " +
+    "If it does not fix the issue, or also changes something else, reply REJECT: and one plain sentence that says why. " +
     "If the input starts with skipped or rejected, reply with the single word skipped.",
   model: model.id,
   tools: []
