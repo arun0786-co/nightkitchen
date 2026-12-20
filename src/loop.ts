@@ -66,6 +66,7 @@ export async function crewLoop(o: LoopOptions): Promise<{ merged: number; reject
     } catch (err) {
       const n = (failures.get(issue.key) ?? 0) + 1;
       failures.set(issue.key, n);
+      o.ledger.append("failed", issue.key, { attempt: n, error: String(err).slice(0, 200) });
       o.log(`${issue.key}: attempt ${n} failed: ${String(err)}`);
       if (n >= maxFailures) {
         o.ledger.append("rejected", issue.key, { reason: `gave up after ${n} failed attempts` });

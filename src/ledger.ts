@@ -9,7 +9,8 @@ export type EventKind =
   | "pr_opened"
   | "gate"
   | "merged"
-  | "rejected";
+  | "rejected"
+  | "failed";
 
 export type LedgerEvent = {
   at: string;

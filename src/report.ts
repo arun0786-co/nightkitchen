@@ -53,7 +53,7 @@ export function morningReport(events: LedgerEvent[], prUrl: (n: number) => strin
   const dups = [...counts].filter(([, n]) => n > 1).length;
 
   const lines = [
-    `# nightkitchen morning report, ${first.slice(0, 10)}`,
+    `# nightkitchen morning report, ${ist(first).slice(0, 10)}`,
     "",
     `Window: ${ist(first)} to ${ist(last).slice(11)} IST (${minutes(first, last)} min).`,
     `Merged ${merged.length}, rejected ${rejected.length}, crew starts ${boots}, duplicate merges ${dups}.`,
@@ -98,6 +98,9 @@ export function morningReport(events: LedgerEvent[], prUrl: (n: number) => strin
     failed.set(m, (failed.get(m) ?? 0) + 1);
   }
   for (const [m, n] of failed) wrong.push(`Tirion with ${m} failed ${n} times; each time the issue was retried later.`);
+  for (const e of events) {
+    if (e.kind === "failed") wrong.push(`Attempt ${str(e.detail.attempt)} on ${where(e.issueKey)} failed: ${str(e.detail.error)}.`);
+  }
   if (wrong.length === 0) wrong.push("Nothing.");
   for (const w of wrong) lines.push(`- ${w}`);
 
