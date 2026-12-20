@@ -5,7 +5,7 @@ server for the SonarQube and model APIs, a `gh` that keeps pull requests in a JS
 into a local bare repo, a `tirion` that removes `verify=False` from the flagged line, and a `python`
 that runs the seed project's unittest suite. The seed project has six `verify=False` calls (python:S4830).
 Then it runs `scripts/plugtest.sh` with three kills about 30 s apart. `tsconfig.json` now also
-type-checks `scripts/`.
+type-checks `scripts/`, and `npm run sandbox` starts it.
 
 Write each file below with exactly the content of its block (this card writes whole files, so
 `write_file` is right here). Indent with 2 spaces where the block does. Files under `scripts/sandbox/bin/`
@@ -20,6 +20,7 @@ and `.sh` files must be executable (`chmod +x`).
 - scripts/sandbox/bin/python
 - scripts/sandbox/run.sh
 - tsconfig.json
+- package.json
 
 ### file: scripts/sandbox/server.ts
 ```ts
@@ -298,5 +299,40 @@ exit $rc
     "types": ["node"]
   },
   "include": ["src", "test", "scripts", "vitest.config.ts"]
+}
+```
+
+### file: package.json
+```json
+{
+  "name": "nightkitchen",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "license": "MIT",
+  "engines": {
+    "node": ">=22.18.0"
+  },
+  "scripts": {
+    "test": "vitest run",
+    "test:cov": "vitest run --coverage",
+    "typecheck": "tsc --noEmit",
+    "crew": "node src/crew.ts",
+    "night": "zsh scripts/night.sh",
+    "plugtest": "zsh scripts/plugtest.sh",
+    "sandbox": "zsh scripts/sandbox/run.sh",
+    "baseline": "node src/cli/baseline.ts",
+    "report": "node src/cli/report.ts",
+    "audit": "node src/cli/audit.ts"
+  },
+  "dependencies": {
+    "@future-agi/omega-core": "1.5.0"
+  },
+  "devDependencies": {
+    "@types/node": "^22.18.0",
+    "@vitest/coverage-v8": "^3.2.4",
+    "typescript": "^5.9.3",
+    "vitest": "^3.2.4"
+  }
 }
 ```
