@@ -43,6 +43,9 @@ SonarQube issues (fork)          one Omega workflow run per issue, checkpoint af
 
 Every step reads the job record first and is safe to run twice: a PR is reused if it exists, a
 merged PR is not merged again, and a merge or rejection is written to the ledger only once.
+The step tools tell Omega so (`annotations: { idempotent: true }`), and the runner turns Omega's tool
+journal off on purpose (`journal: false`): a journal replays a finished step but refuses to resume
+one that was killed halfway, and the plug test kills the crew halfway.
 
 ## pull the plug yourself
 
@@ -63,9 +66,9 @@ a fake `tirion` removes `verify=False` from the flagged line. The seed project h
 The plug test then `kill -9`s the crew three times at random moments. Expected end of the output:
 
 ```
-15:20:10 kill -9 crew 59361 (1/3)
-15:20:30 kill -9 crew 61852 (2/3)
-15:21:07 kill -9 crew 62669 (3/3)
+15:34:13 kill -9 crew 881 (1/3)
+15:34:47 kill -9 crew 3099 (2/3)
+15:35:26 kill -9 crew 5027 (3/3)
 after:
 ledger merged 6, github merged 6, duplicate merges 0, ledger duplicates 0
 ```
@@ -152,6 +155,13 @@ code and tests, and the acceptance commands; the result was checked against the 
 (`scripts/card-check.py`), typechecked and tested before its commit, and Tirion's result file for
 each card is in [`runs/build/`](runs/build/). House rules for the agent are in
 [`AGENTS.md`](AGENTS.md).
+
+Tirion's output was committed as it came, except for these changes, each named in its commit or
+here: a missing final newline was added by hand after cards 022d, 026a and 026b; in card 024a
+Tirion also edited a test file the card did not list, so that edit was reverted and card 024b made
+it; in cards 024b and 027 one blank line between two tests is missing compared with the card, and
+was left as Tirion wrote it. Card 019 failed twice as one big card (the model copied `read_slice`'s
+tab into the code as indentation and dropped test assertions) and was split into 019a to 019d.
 
 ## evidence
 

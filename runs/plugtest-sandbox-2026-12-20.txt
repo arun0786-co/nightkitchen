@@ -1,20 +1,16 @@
-
-> nightkitchen@0.1.0 sandbox
-> zsh scripts/sandbox/run.sh
-
 sandbox server on 127.0.0.1:8765
 before:
 ledger merged 0, github merged 0, duplicate merges 0, ledger duplicates 0
-15:20:10 kill -9 crew 59361 (1/3)
-15:20:30 kill -9 crew 61852 (2/3)
-15:21:07 kill -9 crew 62669 (3/3)
+15:34:13 kill -9 crew 881 (1/3)
+15:34:47 kill -9 crew 3099 (2/3)
+15:35:26 kill -9 crew 5027 (3/3)
 after:
 ledger merged 6, github merged 6, duplicate merges 0, ledger duplicates 0
 sandbox origin main now:
-0996f57 fix python:S4830 in demo/weather.py
-66af527 fix python:S4830 in demo/weather.py
-1f36093 fix python:S4830 in demo/weather.py
-762961c fix python:S4830 in demo/news.py
-136052e fix python:S4830 in demo/news.py
-dae2a0a fix python:S4830 in demo/news.py
-f77bff6 seed
+46e1668 fix python:S4830 in demo/weather.py
+0b032f4 fix python:S4830 in demo/weather.py
+757f960 fix python:S4830 in demo/weather.py
+8b21293 fix python:S4830 in demo/news.py
+8ac99ce fix python:S4830 in demo/news.py
+8ee76df fix python:S4830 in demo/news.py
+fc4bb6a seed
