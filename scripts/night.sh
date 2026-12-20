@@ -4,12 +4,13 @@
 # usage: scripts/night.sh [HH:MM] [forks/a.env forks/b.env ...]   (default 06:00, current settings)
 # with fork files, the forks are worked in order: a crew that exits cleanly with nothing left on the
 # allowlist hands over to the next fork; a crew that dies is restarted on the same fork.
+# when a fork is done, its morning report goes to runs/<date>/.
 set -u
 cd "${0:A:h}/.."
 until_hhmm=${1:-06:00}
 [ $# -gt 0 ] && shift
-end=$(date -j -f "%H:%M:%S" "$until_hhmm:00" +%s)
-[ $end -le $(date +%s) ] && end=$(( end + 86400 ))
+end=$(node -e 'const [h, m] = process.argv[1].split(":").map(Number); const d = new Date(); d.setHours(h, m, 0, 0); if (d <= new Date()) d.setDate(d.getDate() + 1); console.log(Math.floor(d / 1000))' $until_hhmm)
+awake=$(command -v caffeinate >/dev/null && echo "caffeinate -i")
 pg=0
 trap '[ $pg -gt 0 ] && kill -KILL -- -$pg 2>/dev/null; exit 130' INT TERM HUP
 for fork in ${@:-none}; do
@@ -21,7 +22,7 @@ for fork in ${@:-none}; do
   state=${NK_STATE:-state}
   mkdir -p $state
   while [ $(date +%s) -lt $end ]; do
-    perl -e 'setpgrp(0, 0); exec @ARGV' caffeinate -i node src/crew.ts --until $until_hhmm $flag >> $state/crew.log 2>&1 &
+    perl -e 'setpgrp(0, 0); exec @ARGV' ${=awake} node src/crew.ts --until $until_hhmm $flag >> $state/crew.log 2>&1 &
     pg=$!
     wait $pg
     rc=$?
@@ -30,4 +31,5 @@ for fork in ${@:-none}; do
     [ -n "$flag" ] && [ $rc -eq 0 ] && break
     sleep 5
   done
+  node src/cli/report.ts >> $state/crew.log 2>&1
 done
