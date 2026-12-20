@@ -200,7 +200,7 @@ set -u
 cd "${0:A:h}/../.."
 export NK_SANDBOX=${NK_SANDBOX:-$PWD/state/sandbox}
 rm -rf $NK_SANDBOX
-mkdir -p $NK_SANDBOX/seed/demo $NK_SANDBOX/seed/tests $NK_SANDBOX/state
+mkdir -p $NK_SANDBOX/seed/demo $NK_SANDBOX/seed/tests $NK_SANDBOX/sandbox
 
 # a small python project with six calls that turn off certificate checks
 for name in weather news; do
@@ -263,7 +263,7 @@ NK_FORK_SLUG=sandbox/demo
 NK_FORK_PATH=$NK_SANDBOX/fork
 NK_BASE=main
 NK_SONAR_PROJECT=sandbox
-NK_STATE=$NK_SANDBOX/state
+NK_STATE=$NK_SANDBOX/sandbox
 NK_WORK=$NK_SANDBOX/work
 NK_TIRION=$PWD/scripts/sandbox/bin/tirion
 NK_PYTHON=$PWD/scripts/sandbox/bin/python

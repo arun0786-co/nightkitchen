@@ -3,7 +3,8 @@
 Judges run `scripts/plugtest.sh` on their own machines, maybe on Linux. `date -j` and `date -v` are BSD only,
 so both scripts compute times with node; `caffeinate` is used only where it exists. The plug test takes
 `GAP` (mean seconds between kills, default 240), `FORKS` (fork settings files passed to night.sh) and
-reads the crew pid from `$NK_STATE`, so the sandbox run (card 026b) can drive it.
+reads the crew pid from `$NK_STATE`, so the sandbox run (card 026b) can drive it. When a fork is done,
+night.sh writes its morning report, so nobody has to run `npm run report` in the morning.
 
 Write each file below with exactly the content of its block (this card writes whole files, so
 `write_file` is right here). Indent with 2 spaces where the block does. Files under `scripts/sandbox/bin/`
@@ -21,6 +22,7 @@ and `.sh` files must be executable (`chmod +x`).
 # usage: scripts/night.sh [HH:MM] [forks/a.env forks/b.env ...]   (default 06:00, current settings)
 # with fork files, the forks are worked in order: a crew that exits cleanly with nothing left on the
 # allowlist hands over to the next fork; a crew that dies is restarted on the same fork.
+# when a fork is done, its morning report goes to runs/<date>/.
 set -u
 cd "${0:A:h}/.."
 until_hhmm=${1:-06:00}
@@ -47,6 +49,7 @@ for fork in ${@:-none}; do
     [ -n "$flag" ] && [ $rc -eq 0 ] && break
     sleep 5
   done
+  node src/cli/report.ts >> $state/crew.log 2>&1
 done
 ```
 
