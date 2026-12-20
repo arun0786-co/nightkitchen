@@ -46,6 +46,36 @@ merged PR is not merged again, and a merge or rejection is written to the ledger
 
 ## pull the plug yourself
 
+### in 3 minutes, with no accounts
+
+Needs Node 22.18+, git, Python 3, zsh and perl (all preinstalled on macOS).
+
+```sh
+git clone https://github.com/arun0786-co/nightkitchen && cd nightkitchen
+npm install
+npm run sandbox
+```
+
+The sandbox runs the real crew, the real Omega workflow and its checkpoints, but replaces the
+outside services with local stand-ins in `scripts/sandbox/`: a small server answers the SonarQube
+and model APIs, a fake `gh` keeps pull requests in a JSON file and merges into a local git repo, and
+a fake `tirion` removes `verify=False` from the flagged line. The seed project has six such calls.
+The plug test then `kill -9`s the crew three times at random moments. Expected end of the output:
+
+```
+15:20:10 kill -9 crew 59361 (1/3)
+15:20:30 kill -9 crew 61852 (2/3)
+15:21:07 kill -9 crew 62669 (3/3)
+after:
+ledger merged 6, github merged 6, duplicate merges 0, ledger duplicates 0
+```
+
+and `git -C state/sandbox/origin.git log --oneline main` shows six fix commits on top of the seed,
+one per issue. The morning report of the run is in `runs/<date>/sandbox/morning-report.md`. Our own
+run is in [runs/plugtest-sandbox-2026-12-20.txt](runs/plugtest-sandbox-2026-12-20.txt).
+
+### against the real services
+
 ```sh
 KILLS=3 MINUTES=30 npm run plugtest
 ```
@@ -73,7 +103,7 @@ npm run audit               # ledger vs GitHub, duplicate merges
 ```
 
 Settings come from environment variables (`src/config.ts`): `NK_FORK_SLUG`, `NK_FORK_PATH`,
-`NK_BASE` (default `master`), `NK_SONAR_PROJECT`, `NK_MODEL`, `NK_FIX_MODELS` (comma-separated, default `NK_MODEL` then
+`NK_BASE` (default `master`), `NK_SONAR_PROJECT`, `NK_SONAR_URL`, `NK_MODEL_URL`, `NK_MODEL`, `NK_FIX_MODELS` (comma-separated, default `NK_MODEL` then
 `poolside/laguna-xs-2.1`), `NK_REVIEW_MODEL`, `NK_STATE`, `NK_WORK`, `NK_TIRION`, `NK_PYTHON`.
 
 ### several forks in one night
