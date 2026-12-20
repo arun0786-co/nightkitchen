@@ -253,8 +253,8 @@ reviewer said OK, as it did for all 30; it was first under "check these first" i
 
 On yarl three workflows failed once (two while waiting for the gate, one at the merge) and merged
 on the next attempt, resumed from the checkpoint with no second fix and no second PR. These are in
-the [crew log](runs/2026-12-20/yarl/crew.log) but not in the report, because the ledger records only
-finished steps. With several forks the crew exits when the last one has no work left, so this night
+the [crew log](runs/2026-12-20/yarl/crew.log) but not in the report, because the ledger recorded only
+finished steps. Card 030 now writes each failed attempt to the ledger, and the report lists it. With several forks the crew exits when the last one has no work left, so this night
 ran 3 hours 42 minutes; night 1 is the run that stayed up for 6.5 hours.
 
 ## license
