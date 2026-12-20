@@ -1,0 +1,142 @@
+# 024a morning report: timeline, fix model, failed fixes, what to check
+
+The morning report is the first thing a person reads after a night. It now shows the night as a
+mermaid gantt chart (GitHub draws it): one bar per issue, green when merged, red when rejected, and a
+marker at every crew restart. Times are in IST. Each merge names the model that made the fix,
+"what went wrong" counts failed Tirion runs per model, and a last section points at the merged PRs
+that changed more than two lines, because night 1 showed the crew's checks can be wrong.
+
+Make exactly the edits below, in order. Each "find" block occurs exactly once in its file; replace it
+with the "replace" block. Change nothing else.
+
+The files are indented with 2 spaces. `read_slice` shows a tab after each line number; that tab is
+not part of the file. Use `apply_patch` or a find-and-replace for each edit; never `write_file`.
+
+## files allowed
+- src/report.ts
+
+### edit 1: src/report.ts
+find:
+```ts
+  return Math.round((Date.parse(to) - Date.parse(from)) / 60_000);
+}
+```
+replace:
+```ts
+  return Math.round((Date.parse(to) - Date.parse(from)) / 60_000);
+}
+
+// "2026-12-20 23:05" in IST (UTC+5:30), the crew's home time zone
+export function ist(at: string, plusMin = 0): string {
+  return new Date(Date.parse(at) + (330 + plusMin) * 60_000).toISOString().slice(0, 16).replace("T", " ");
+}
+
+// a mermaid gantt chart with one bar per issue and a marker at every crew restart
+export function timeline(events: LedgerEvent[]): string[] {
+  const start = new Map<string, string>();
+  const names = new Map<string, string>();
+  const rows: string[] = [];
+  const label = (key: string) => (names.get(key) ?? key).replace(/[:#;]/g, " ");
+  for (const e of events) {
+    if (e.kind === "picked" && !start.has(e.issueKey)) {
+      start.set(e.issueKey, e.at);
+      const line = e.detail.line ? ` line ${str(e.detail.line)}` : "";
+      names.set(e.issueKey, `${str(e.detail.file).split("/").pop()}${line} (${str(e.detail.rule).split(":").pop()})`);
+    }
+    if (e.kind === "boot" && e !== events[0]) rows.push(`  crew restart :milestone, ${ist(e.at)}, 0m`);
+    if (e.kind !== "merged" && e.kind !== "rejected") continue;
+    const from = start.get(e.issueKey) ?? e.at;
+    const tag = e.kind === "merged" ? `done` : `crit`;
+    const span = Math.max(1, minutes(from, e.at));
+    rows.push(`  ${label(e.issueKey)} :${tag}, ${ist(from)}, ${span}m`);
+  }
+  return ["```mermaid", "gantt", "  dateFormat YYYY-MM-DD HH:mm", "  axisFormat %H:%M", ...rows, "```"];
+}
+```
+
+### edit 2: src/report.ts
+find:
+```ts
+    "",
+    `Window: ${first} to ${last} (${minutes(first, last)} min).`,
+    `Merged ${merged.length}, rejected ${rejected.length}, crew starts ${boots}, duplicate merges ${dups}.`,
+    "",
+```
+replace:
+```ts
+    "",
+    `Window: ${ist(first)} to ${ist(last).slice(11)} IST (${minutes(first, last)} min).`,
+    `Merged ${merged.length}, rejected ${rejected.length}, crew starts ${boots}, duplicate merges ${dups}.`,
+    "",
+    "## the night at a glance",
+    "",
+    "Green bars merged, red bars were rejected, diamonds are crew restarts.",
+    "",
+    ...timeline(events),
+    "",
+```
+
+### edit 3: src/report.ts
+find:
+```ts
+  ];
+  if (merged.length === 0) lines.push("None.");
+```
+replace:
+```ts
+  ];
+  const fix = new Map<string, Detail>();
+  const verified = new Map<string, Detail>();
+  for (const e of events) if (e.kind === "fixed" && e.detail.exitCode === 0) fix.set(e.issueKey, e.detail);
+  for (const e of events) if (e.kind === "verified" && e.detail.ok === true) verified.set(e.issueKey, e.detail);
+  if (merged.length === 0) lines.push("None.");
+```
+
+### edit 4: src/report.ts
+find:
+```ts
+    const pr = Number(e.detail.pr);
+    lines.push(`- ${where(e.issueKey)}: [PR #${pr}](${prUrl(pr)})`);
+  }
+```
+replace:
+```ts
+    const pr = Number(e.detail.pr);
+    const model = str(fix.get(e.issueKey)?.model).split("/").pop();
+    lines.push(`- ${where(e.issueKey)}: [PR #${pr}](${prUrl(pr)})${model ? `, fixed by ${model}` : ""}`);
+  }
+```
+
+### edit 5: src/report.ts
+find:
+```ts
+  if (dups > 0) wrong.push(`${dups} issues were merged more than once.`);
+  if (wrong.length === 0) wrong.push("Nothing.");
+  for (const w of wrong) lines.push(`- ${w}`);
+  return lines.join("\n") + "\n";
+```
+replace:
+```ts
+  if (dups > 0) wrong.push(`${dups} issues were merged more than once.`);
+  const failed = new Map<string, number>();
+  for (const e of events) {
+    if (e.kind !== "fixed" || e.detail.exitCode === 0) continue;
+    const m = str(e.detail.model).split("/").pop() ?? "";
+    failed.set(m, (failed.get(m) ?? 0) + 1);
+  }
+  for (const [m, n] of failed) wrong.push(`Tirion with ${m} failed ${n} times; each time the issue was retried later.`);
+  if (wrong.length === 0) wrong.push("Nothing.");
+  for (const w of wrong) lines.push(`- ${w}`);
+
+  const big = merged
+    .map((e) => ({ pr: Number(e.detail.pr), d: verified.get(e.issueKey) }))
+    .filter((x) => Number(x.d?.added) + Number(x.d?.removed) > 2)
+    .sort((a, b) => Number(b.d?.added) + Number(b.d?.removed) - Number(a.d?.added) - Number(a.d?.removed))
+    .slice(0, 3);
+  if (big.length > 0) {
+    lines.push("", "## check these first", "", "The crew's checks can be wrong. These merged PRs changed more than two lines:", "");
+    for (const x of big) lines.push(`- [PR #${x.pr}](${prUrl(x.pr)}): +${str(x.d?.added)} -${str(x.d?.removed)}`);
+  }
+  return lines.join("\n") + "\n";
+```
+
