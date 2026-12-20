@@ -230,6 +230,33 @@ in 28 minutes, each after SonarQube analysed that PR's head commit. 1 was reject
 `uses: docker/login-action@v4` on line 128 also appears on line 133, the model's edit missed line
 128, and verify found no change. Card 023 now tells the model to change only line N.
 
+### night 2 (2026-12-20, 23:00 to 02:42 IST)
+
+The code after cards 028 and 029 (the reviewer can now reject) ran on three forks in one launch:
+yarl, then rich, then tqdm. 30 pull requests merged, 0 were rejected, and the audit found 0
+duplicate merges on each fork.
+
+- yarl ([report](runs/2026-12-20/yarl/morning-report.md)): 19 action pins in 150 minutes. Open
+  SonarQube issues went from 51 to 32.
+- rich ([report](runs/2026-12-20/rich/morning-report.md)): 10 in 63 minutes: 4 loop variables that
+  shadowed an outer one renamed, 2 cleanups after `yield` moved into `finally`, 1
+  `next(iter(...))`, 3 action pins. Open issues went from 42 to 32.
+- tqdm ([report](runs/2026-12-20/tqdm/morning-report.md)): 1, the `docker/login-action` pin on
+  line 128 that was rejected on Dec 20. This time the model changed line 128 (card 023).
+  Open issues went from 29 to 28.
+
+Every merged diff was read the next morning. 29 of 30 are right; each of the 23 pins is the commit
+its old tag points to, checked with the GitHub API. rich PR #10 fixed the issue but also changed a
+printed time from `.1f` to `.2f` and dropped the file's final newline. Verify passed it and the
+reviewer said OK, as it did for all 30; it was first under "check these first" in the rich report.
+[PR #11](https://github.com/arun0786-co/rich/pull/11) put both back by hand.
+
+On yarl three workflows failed once (two while waiting for the gate, one at the merge) and merged
+on the next attempt, resumed from the checkpoint with no second fix and no second PR. These are in
+the [crew log](runs/2026-12-20/yarl/crew.log) but not in the report, because the ledger records only
+finished steps. With several forks the crew exits when the last one has no work left, so this night
+ran 3 hours 42 minutes; night 1 is the run that stayed up for 6.5 hours.
+
 ## license
 
 MIT
