@@ -138,6 +138,15 @@ describe("crewLoop", () => {
     expect(logs).toEqual(["no open issue on the allowlist; waiting"]);
   });
 
+  it("exits when nothing is left and exitWhenIdle is set", async () => {
+    const { stateDir, ledger } = setup();
+    const logs: string[] = [];
+    let slept = 0;
+    await crewLoop(opts({ stateDir, ledger, log: (m) => logs.push(m), sleep: async () => { slept++; }, exitWhenIdle: true }));
+    expect(logs).toEqual(["no open issue on the allowlist; done"]);
+    expect(slept).toBe(0);
+  });
+
   it("gives up on an issue after three failed attempts", async () => {
     const { stateDir, ledger } = setup();
     const c = clock(5);

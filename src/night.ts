@@ -160,7 +160,7 @@ export function steps(d: Deps) {
         d.ledger.append("verified", job.issue.key, { ok: false, reason: wrong, ...stat });
         return reject(d, job, wrong);
       }
-      const t = await d.exec(d.python, ["-m", "pytest", "-q", "-p", "no:cacheprovider"], { cwd: job.dir, timeoutMs: 600_000 });
+      const t = await d.exec(d.python, ["-m", "pytest", "-q", "-rfE", "-p", "no:cacheprovider"], { cwd: job.dir, timeoutMs: 600_000 });
       const fresh = newFailures(d.baseline, parsePytestFailures(t.stdout));
       d.ledger.append("verified", job.issue.key, { ok: fresh.length === 0, added: stat.added, removed: stat.removed, newFailures: fresh });
       if (fresh.length > 0) return reject(d, job, `new test failures: ${fresh.join(", ")}`);

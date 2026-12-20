@@ -73,7 +73,8 @@ const result = await crewLoop({
   now: () => new Date(),
   sleep,
   log,
-  errorMs: 300_000
+  errorMs: 300_000,
+  exitWhenIdle: process.argv.includes("--exit-when-idle")
 });
 clearInterval(heartbeat);
 rmSync(pidFile, { force: true });

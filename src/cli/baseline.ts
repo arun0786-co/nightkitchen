@@ -5,7 +5,7 @@ import { realExec } from "../exec.ts";
 import { parsePytestFailures } from "../verify.ts";
 
 const cfg = loadConfig(process.env);
-const r = await realExec(cfg.python, ["-m", "pytest", "-q", "-p", "no:cacheprovider"], { cwd: cfg.forkPath, timeoutMs: 900_000 });
+const r = await realExec(cfg.python, ["-m", "pytest", "-q", "-rfE", "-p", "no:cacheprovider"], { cwd: cfg.forkPath, timeoutMs: 900_000 });
 const failures = parsePytestFailures(r.stdout);
 mkdirSync(cfg.stateDir, { recursive: true });
 writeFileSync(join(cfg.stateDir, "baseline.json"), JSON.stringify(failures, null, 2) + "\n");

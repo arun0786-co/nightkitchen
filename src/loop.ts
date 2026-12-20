@@ -27,6 +27,7 @@ export type LoopOptions = {
   log: (msg: string) => void;
   maxFailures?: number;
   idleMs?: number;
+  exitWhenIdle?: boolean;
   errorMs?: number;
 };
 
@@ -46,6 +47,10 @@ export async function crewLoop(o: LoopOptions): Promise<{ merged: number; reject
         await pause(o.errorMs ?? 60_000);
         continue;
       }
+    }
+    if (!issue && o.exitWhenIdle) {
+      o.log("no open issue on the allowlist; done");
+      break;
     }
     if (!issue) {
       o.log("no open issue on the allowlist; waiting");
