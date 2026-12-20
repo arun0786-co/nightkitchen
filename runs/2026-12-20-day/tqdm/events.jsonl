@@ -1,0 +1,59 @@
+{"at":"2026-12-20T05:52:21.361Z","kind":"boot","issueKey":"-","detail":{"pid":59662,"until":"2026-12-20T06:22:00.000Z","model":"nvidia/nemotron-3-ultra-550b-a55b"}}
+{"at":"2026-12-20T05:52:24.756Z","kind":"picked","issueKey":"AaKR-2QegDY9FuzkZ0kH","detail":{"rule":"githubactions:S7637","file":".github/workflows/comment-bot.yml","line":16}}
+{"at":"2026-12-20T05:52:41.597Z","kind":"fixed","issueKey":"AaKR-2QegDY9FuzkZ0kH","detail":{"model":"poolside/laguna-xs-2.1","exitCode":0,"summary":"Replaced `@v1` with the full commit SHA `@1a83263fd5e2fc7a1676f2dffc1feeec6e96e1fd # v1` on the `uses:` line for `casperdcl/comment-bot` in `.github/workflows/comment-bot.yml` to fix the SonarQube issue S7637.","resultFile":"/Users/arun/workspace/nightkitchen/state/tqdm/tirion/AaKR-2QegDY9FuzkZ0kH.json"}}
+{"at":"2026-12-20T05:52:53.007Z","kind":"verified","issueKey":"AaKR-2QegDY9FuzkZ0kH","detail":{"ok":true,"added":1,"removed":1,"newFailures":[]}}
+{"at":"2026-12-20T05:53:00.125Z","kind":"pr_opened","issueKey":"AaKR-2QegDY9FuzkZ0kH","detail":{"pr":1}}
+{"at":"2026-12-20T05:54:02.234Z","kind":"gate","issueKey":"AaKR-2QegDY9FuzkZ0kH","detail":{"pr":1,"status":"OK"}}
+{"at":"2026-12-20T05:54:07.428Z","kind":"merged","issueKey":"AaKR-2QegDY9FuzkZ0kH","detail":{"pr":1}}
+{"at":"2026-12-20T05:55:12.484Z","kind":"picked","issueKey":"AaKR-2PJgDY9FuzkZ0j3","detail":{"rule":"githubactions:S7637","file":".github/workflows/post-release.yml","line":43}}
+{"at":"2026-12-20T05:55:33.157Z","kind":"fixed","issueKey":"AaKR-2PJgDY9FuzkZ0j3","detail":{"model":"poolside/laguna-xs-2.1","exitCode":0,"summary":"Replaced `@v1` with the full commit SHA `@e351785b3b8a4e27e0aa9cb9bbc9d32a74de036c # v1` on the `uses:` line for `casperdcl/push-dir` at line 43 in `.github/workflows/post-release.yml`.","resultFile":"/Users/arun/workspace/nightkitchen/state/tqdm/tirion/AaKR-2PJgDY9FuzkZ0j3.json"}}
+{"at":"2026-12-20T05:55:44.869Z","kind":"verified","issueKey":"AaKR-2PJgDY9FuzkZ0j3","detail":{"ok":true,"added":1,"removed":1,"newFailures":[]}}
+{"at":"2026-12-20T05:55:54.289Z","kind":"pr_opened","issueKey":"AaKR-2PJgDY9FuzkZ0j3","detail":{"pr":2}}
+{"at":"2026-12-20T05:56:56.407Z","kind":"gate","issueKey":"AaKR-2PJgDY9FuzkZ0j3","detail":{"pr":2,"status":"OK"}}
+{"at":"2026-12-20T05:57:01.695Z","kind":"merged","issueKey":"AaKR-2PJgDY9FuzkZ0j3","detail":{"pr":2}}
+{"at":"2026-12-20T05:58:07.412Z","kind":"picked","issueKey":"AaKR-2QEgDY9FuzkZ0j4","detail":{"rule":"githubactions:S7637","file":".github/workflows/scorecard.yml","line":13}}
+{"at":"2026-12-20T05:58:33.462Z","kind":"fixed","issueKey":"AaKR-2QEgDY9FuzkZ0j4","detail":{"model":"poolside/laguna-xs-2.1","exitCode":0,"summary":"Replaced `@v2.6.0` with the full commit SHA `@23f22cd43608bae7a1f1fa2603d7314dee9538a5 # v2.6.0` on the `ossf/scorecard-action` uses line.","resultFile":"/Users/arun/workspace/nightkitchen/state/tqdm/tirion/AaKR-2QEgDY9FuzkZ0j4.json"}}
+{"at":"2026-12-20T05:58:45.221Z","kind":"verified","issueKey":"AaKR-2QEgDY9FuzkZ0j4","detail":{"ok":true,"added":1,"removed":1,"newFailures":[]}}
+{"at":"2026-12-20T05:58:51.482Z","kind":"pr_opened","issueKey":"AaKR-2QEgDY9FuzkZ0j4","detail":{"pr":3}}
+{"at":"2026-12-20T05:59:53.894Z","kind":"gate","issueKey":"AaKR-2QEgDY9FuzkZ0j4","detail":{"pr":3,"status":"OK"}}
+{"at":"2026-12-20T05:59:59.407Z","kind":"merged","issueKey":"AaKR-2QEgDY9FuzkZ0j4","detail":{"pr":3}}
+{"at":"2026-12-20T06:01:34.420Z","kind":"picked","issueKey":"AaKR-2QFgDY9FuzkZ0kB","detail":{"rule":"githubactions:S7637","file":".github/workflows/test.yml","line":86}}
+{"at":"2026-12-20T06:01:50.585Z","kind":"fixed","issueKey":"AaKR-2QFgDY9FuzkZ0kB","detail":{"model":"poolside/laguna-xs-2.1","exitCode":0,"summary":"Changed the `uses: casperdcl/deploy-pypi@v3` line (line 86) to use the full commit SHA with comment: `uses: casperdcl/deploy-pypi@8f3dcf77ac6edd4cb41852ac4f79ebe4af772d59 # v3`.","resultFile":"/Users/arun/workspace/nightkitchen/state/tqdm/tirion/AaKR-2QFgDY9FuzkZ0kB.json"}}
+{"at":"2026-12-20T06:02:02.560Z","kind":"verified","issueKey":"AaKR-2QFgDY9FuzkZ0kB","detail":{"ok":true,"added":1,"removed":1,"newFailures":[]}}
+{"at":"2026-12-20T06:02:09.273Z","kind":"pr_opened","issueKey":"AaKR-2QFgDY9FuzkZ0kB","detail":{"pr":4}}
+{"at":"2026-12-20T06:03:11.631Z","kind":"gate","issueKey":"AaKR-2QFgDY9FuzkZ0kB","detail":{"pr":4,"status":"OK"}}
+{"at":"2026-12-20T06:03:16.634Z","kind":"merged","issueKey":"AaKR-2QFgDY9FuzkZ0kB","detail":{"pr":4}}
+{"at":"2026-12-20T06:04:22.093Z","kind":"picked","issueKey":"AaKR-2QFgDY9FuzkZ0kC","detail":{"rule":"githubactions:S7637","file":".github/workflows/test.yml","line":118}}
+{"at":"2026-12-20T06:04:49.351Z","kind":"fixed","issueKey":"AaKR-2QFgDY9FuzkZ0kC","detail":{"model":"poolside/laguna-xs-2.1","exitCode":0,"summary":"Changed line 118 in `.github/workflows/test.yml` from `snapcore/action-build@v1` to `snapcore/action-build@3bdaa03e1ba6bf59a65f84a751d943d549a54e79 # v1` to use the full commit SHA as required by SonarQube issue S7637.","resultFile":"/Users/arun/workspace/nightkitchen/state/tqdm/tirion/AaKR-2QFgDY9FuzkZ0kC.json"}}
+{"at":"2026-12-20T06:05:00.945Z","kind":"verified","issueKey":"AaKR-2QFgDY9FuzkZ0kC","detail":{"ok":true,"added":1,"removed":1,"newFailures":[]}}
+{"at":"2026-12-20T06:05:07.353Z","kind":"pr_opened","issueKey":"AaKR-2QFgDY9FuzkZ0kC","detail":{"pr":5}}
+{"at":"2026-12-20T06:06:09.502Z","kind":"gate","issueKey":"AaKR-2QFgDY9FuzkZ0kC","detail":{"pr":5,"status":"OK"}}
+{"at":"2026-12-20T06:06:14.721Z","kind":"merged","issueKey":"AaKR-2QFgDY9FuzkZ0kC","detail":{"pr":5}}
+{"at":"2026-12-20T06:07:20.284Z","kind":"picked","issueKey":"AaKR-2QFgDY9FuzkZ0kD","detail":{"rule":"githubactions:S7637","file":".github/workflows/test.yml","line":121}}
+{"at":"2026-12-20T06:07:56.694Z","kind":"fixed","issueKey":"AaKR-2QFgDY9FuzkZ0kD","detail":{"model":"poolside/laguna-xs-2.1","exitCode":0,"summary":"Changed `snapcore/action-publish@v1` to `snapcore/action-publish@214b86e5ca036ead1668c79afb81e550e6c54d40 # v1` on line 121 of .github/workflows/test.yml.","resultFile":"/Users/arun/workspace/nightkitchen/state/tqdm/tirion/AaKR-2QFgDY9FuzkZ0kD.json"}}
+{"at":"2026-12-20T06:08:08.569Z","kind":"verified","issueKey":"AaKR-2QFgDY9FuzkZ0kD","detail":{"ok":true,"added":1,"removed":1,"newFailures":[]}}
+{"at":"2026-12-20T06:08:14.862Z","kind":"pr_opened","issueKey":"AaKR-2QFgDY9FuzkZ0kD","detail":{"pr":6}}
+{"at":"2026-12-20T06:09:17.066Z","kind":"gate","issueKey":"AaKR-2QFgDY9FuzkZ0kD","detail":{"pr":6,"status":"OK"}}
+{"at":"2026-12-20T06:09:22.415Z","kind":"merged","issueKey":"AaKR-2QFgDY9FuzkZ0kD","detail":{"pr":6}}
+{"at":"2026-12-20T06:10:27.803Z","kind":"picked","issueKey":"AaKR-2QFgDY9FuzkZ0kE","detail":{"rule":"githubactions:S7637","file":".github/workflows/test.yml","line":128}}
+{"at":"2026-12-20T06:10:43.640Z","kind":"fixed","issueKey":"AaKR-2QFgDY9FuzkZ0kE","detail":{"model":"poolside/laguna-xs-2.1","exitCode":0,"summary":"Based on the output, line 128 shows:\n```\n128|◊|      uses: docker/login-action@v4\n```\n\nLet me apply the fix to the first occurrence (line 128) only:<tool_call>apply_patch<arg_key>operations</arg_key><arg[{\"kind\": \"search_replace\", \"path\": \".github/workflows/test.yml\", \"search\": \"- if: steps.collect_assets.outputs.docker_tags != ''\\n      uses: docker/login-action@v4\", \"replace\": \"- if: steps.collect_assets.outputs.docker_tags != ''\\n      uses: docker/login-action@8aa5831fb8d48d8f76594c7ddde61ae58019f550 # v4\", \"allow_multiple\": false, \"start_line\": null, \"contents\": null, \"expected_absent\": null}]</arg_value><arg_key>then_run</arg_key><arg_value></arg_value></tool_call>","resultFile":"/Users/arun/workspace/nightkitchen/state/tqdm/tirion/AaKR-2QFgDY9FuzkZ0kE.json"}}
+{"at":"2026-12-20T06:10:43.654Z","kind":"verified","issueKey":"AaKR-2QFgDY9FuzkZ0kE","detail":{"ok":false,"reason":"no change","files":[],"added":0,"removed":0}}
+{"at":"2026-12-20T06:10:43.654Z","kind":"rejected","issueKey":"AaKR-2QFgDY9FuzkZ0kE","detail":{"reason":"no change","pr":null}}
+{"at":"2026-12-20T06:10:47.640Z","kind":"picked","issueKey":"AaKR-2QFgDY9FuzkZ0kF","detail":{"rule":"githubactions:S7637","file":".github/workflows/test.yml","line":133}}
+{"at":"2026-12-20T06:12:14.792Z","kind":"fixed","issueKey":"AaKR-2QFgDY9FuzkZ0kF","detail":{"model":"poolside/laguna-xs-2.1","exitCode":0,"summary":"Changed the `docker/login-action@v4` reference at line 133 to use the full commit SHA `@8aa5831fb8d48d8f76594c7ddde61ae58019f550 # v4` while leaving the other `uses:` lines untouched.","resultFile":"/Users/arun/workspace/nightkitchen/state/tqdm/tirion/AaKR-2QFgDY9FuzkZ0kF.json"}}
+{"at":"2026-12-20T06:12:26.310Z","kind":"verified","issueKey":"AaKR-2QFgDY9FuzkZ0kF","detail":{"ok":true,"added":1,"removed":1,"newFailures":[]}}
+{"at":"2026-12-20T06:12:32.631Z","kind":"pr_opened","issueKey":"AaKR-2QFgDY9FuzkZ0kF","detail":{"pr":7}}
+{"at":"2026-12-20T06:13:34.718Z","kind":"gate","issueKey":"AaKR-2QFgDY9FuzkZ0kF","detail":{"pr":7,"status":"OK"}}
+{"at":"2026-12-20T06:13:40.115Z","kind":"merged","issueKey":"AaKR-2QFgDY9FuzkZ0kF","detail":{"pr":7}}
+{"at":"2026-12-20T06:14:45.402Z","kind":"picked","issueKey":"AaKR-2QFgDY9FuzkZ0kG","detail":{"rule":"githubactions:S7637","file":".github/workflows/test.yml","line":139}}
+{"at":"2026-12-20T06:15:15.249Z","kind":"fixed","issueKey":"AaKR-2QFgDY9FuzkZ0kG","detail":{"model":"poolside/laguna-xs-2.1","exitCode":0,"summary":"Changed `docker/build-push-action@v7` to `docker/build-push-action@c3c9e263c25d99ce0380d002d59b67737d91b0dc # v7` at line 139 in `.github/workflows/test.yml`.","resultFile":"/Users/arun/workspace/nightkitchen/state/tqdm/tirion/AaKR-2QFgDY9FuzkZ0kG.json"}}
+{"at":"2026-12-20T06:15:27.402Z","kind":"verified","issueKey":"AaKR-2QFgDY9FuzkZ0kG","detail":{"ok":true,"added":1,"removed":1,"newFailures":[]}}
+{"at":"2026-12-20T06:15:34.547Z","kind":"pr_opened","issueKey":"AaKR-2QFgDY9FuzkZ0kG","detail":{"pr":8}}
+{"at":"2026-12-20T06:16:36.729Z","kind":"gate","issueKey":"AaKR-2QFgDY9FuzkZ0kG","detail":{"pr":8,"status":"OK"}}
+{"at":"2026-12-20T06:16:42.010Z","kind":"merged","issueKey":"AaKR-2QFgDY9FuzkZ0kG","detail":{"pr":8}}
+{"at":"2026-12-20T06:17:47.114Z","kind":"picked","issueKey":"AaKR-2OagDY9FuzkZ0jw","detail":{"rule":"python:S9152","file":"tqdm/contrib/concurrent.py","line":79}}
+{"at":"2026-12-20T06:18:41.368Z","kind":"fixed","issueKey":"AaKR-2OagDY9FuzkZ0jw","detail":{"model":"poolside/laguna-xs-2.1","exitCode":0,"summary":"The patch was applied successfully. I wrapped the `yield lock` in a `try:` block and moved the cleanup statements into a `finally:` block to ensure cleanup happens even when the caller's code raises an exception.","resultFile":"/Users/arun/workspace/nightkitchen/state/tqdm/tirion/AaKR-2OagDY9FuzkZ0jw.json"}}
+{"at":"2026-12-20T06:18:52.912Z","kind":"verified","issueKey":"AaKR-2OagDY9FuzkZ0jw","detail":{"ok":true,"added":7,"removed":5,"newFailures":[]}}
+{"at":"2026-12-20T06:18:59.658Z","kind":"pr_opened","issueKey":"AaKR-2OagDY9FuzkZ0jw","detail":{"pr":9}}
+{"at":"2026-12-20T06:20:02.125Z","kind":"gate","issueKey":"AaKR-2OagDY9FuzkZ0jw","detail":{"pr":9,"status":"OK"}}
+{"at":"2026-12-20T06:20:07.326Z","kind":"merged","issueKey":"AaKR-2OagDY9FuzkZ0jw","detail":{"pr":9}}
