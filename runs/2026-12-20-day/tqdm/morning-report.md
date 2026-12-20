@@ -5,7 +5,7 @@ Merged 9, rejected 1, crew starts 1, duplicate merges 0.
 
 ## the night at a glance
 
-Green bars merged, red bars were rejected, diamonds are crew restarts.
+Grey bars merged, red bars were rejected, diamonds are crew restarts.
 
 ```mermaid
 gantt

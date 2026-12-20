@@ -37,8 +37,9 @@ SonarQube issues (fork)          one Omega workflow run per issue, checkpoint af
   guesses one. The free NVIDIA models fail in different ways (one answers `400 DEGRADED` for hours,
   others hold a request for minutes), so the fix step tries each model in `NK_FIX_MODELS` in turn,
   resetting the worktree between tries, and logs which model made the fix.
-- **verify** rejects a change that touches another file or adds more than 19 lines, and runs the
-  fork's test suite, comparing failures against the baseline taken before the night.
+- **verify** rejects a change that touches another file or adds or removes more than 19 lines, and
+  runs the fork's test suite, comparing failures against the baseline taken before the night. A
+  test run that times out or stops early (any exit code but 0 or 1) is a rejection.
 - **review** is an Omega agent (model `NK_REVIEW_MODEL`) that writes one sentence about the diff
   for the PR description.
 - before picking, the crew waits until SonarQube has analysed the fork's current `master`, so line
@@ -166,7 +167,7 @@ each card is in [`runs/build/`](runs/build/). House rules for the agent are in
 Tirion's output was committed as it came, except for these changes, each named in its commit or
 here: a missing final newline was added by hand after cards 022d, 026a and 026b; in card 024a
 Tirion also edited a test file the card did not list, so that edit was reverted and card 024b made
-it; in cards 024b and 027 one blank line between two tests is missing compared with the card, and
+it; in cards 024b, 027 and 028b one blank line is missing compared with the card, and
 was left as Tirion wrote it. Card 019 failed twice as one big card (the model copied `read_slice`'s
 tab into the code as indentation and dropped test assertions) and was split into 019a to 019d.
 
