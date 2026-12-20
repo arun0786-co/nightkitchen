@@ -100,6 +100,7 @@ export function steps(d: Deps) {
       name,
       description,
       inputSchema: { key: "string", note: "string" },
+      annotations: { idempotent: true },
       execute: async ({ key, note }: { key: string; note?: string }): Promise<string> => {
         const job = loadJob(d.stateDir, key);
         if (job.rejected !== undefined) return `skipped: ${job.rejected}`;
@@ -247,6 +248,9 @@ export function runner(d: Deps, key: string): AgentWorkflowRunner {
   return new AgentWorkflowRunner({
     runtime,
     agents: [reviewerSpec(d.model)],
+    // no tool journal: a journal refuses to resume a step that was killed halfway, and the crew is
+    // killed halfway on purpose. Each step reads the job record first and skips work already done.
+    journal: false,
     onEvent: (event) => {
       if (event.kind === "workflow.checkpointed") writeAtomic(checkpointPath(d.stateDir, key), event.checkpoint);
     }
