@@ -1,0 +1,67 @@
+{"at":"2026-12-20T02:46:26.770Z","kind":"boot","issueKey":"-","detail":{"pid":79073,"until":"2026-12-20T03:31:00.000Z","model":"nvidia/nemotron-3-ultra-550b-a55b"}}
+{"at":"2026-12-20T02:46:30.055Z","kind":"picked","issueKey":"AaKKbLw09O4JGqD7zecn","detail":{"rule":"python:S9000","file":"tests/test_downloads.py","line":38}}
+{"at":"2026-12-20T02:46:49.945Z","kind":"fixed","issueKey":"AaKKbLw09O4JGqD7zecn","detail":{"model":"poolside/laguna-xs-2.1","exitCode":0,"summary":"Changed the `pytest.raises(ContentRangeError, parse, None, 100)` call at line 38 into the context manager form: `with pytest.raises(ContentRangeError): parse(None, 100)`.","resultFile":"/Users/arun/workspace/nightkitchen/state/tirion/AaKKbLw09O4JGqD7zecn.json"}}
+{"at":"2026-12-20T02:47:57.928Z","kind":"verified","issueKey":"AaKKbLw09O4JGqD7zecn","detail":{"ok":true,"added":2,"removed":1,"newFailures":[]}}
+{"at":"2026-12-20T02:48:04.472Z","kind":"pr_opened","issueKey":"AaKKbLw09O4JGqD7zecn","detail":{"pr":26}}
+{"at":"2026-12-20T02:48:36.132Z","kind":"gate","issueKey":"AaKKbLw09O4JGqD7zecn","detail":{"pr":26,"status":"OK"}}
+{"at":"2026-12-20T02:48:41.803Z","kind":"merged","issueKey":"AaKKbLw09O4JGqD7zecn","detail":{"pr":26}}
+{"at":"2026-12-20T02:49:16.146Z","kind":"picked","issueKey":"AaKKbLw09O4JGqD7zecp","detail":{"rule":"python:S9000","file":"tests/test_downloads.py","line":46}}
+{"at":"2026-12-20T02:49:32.523Z","kind":"fixed","issueKey":"AaKKbLw09O4JGqD7zecp","detail":{"model":"poolside/laguna-xs-2.1","exitCode":0,"summary":"The fix has been applied. I changed the two `pytest.raises` calls at lines 46-47 and 49-50 from the call form `pytest.raises(ContentRangeError, parse, ...)` to the context manager form with `with pytest.raises(ContentRangeError):` followed by the `parse(...)` call on a separate indented line.","resultFile":"/Users/arun/workspace/nightkitchen/state/tirion/AaKKbLw09O4JGqD7zecp.json"}}
+{"at":"2026-12-20T02:50:38.790Z","kind":"verified","issueKey":"AaKKbLw09O4JGqD7zecp","detail":{"ok":true,"added":4,"removed":2,"newFailures":[]}}
+{"at":"2026-12-20T02:50:45.605Z","kind":"pr_opened","issueKey":"AaKKbLw09O4JGqD7zecp","detail":{"pr":27}}
+{"at":"2026-12-20T02:51:17.109Z","kind":"gate","issueKey":"AaKKbLw09O4JGqD7zecp","detail":{"pr":27,"status":"OK"}}
+{"at":"2026-12-20T02:51:22.250Z","kind":"merged","issueKey":"AaKKbLw09O4JGqD7zecp","detail":{"pr":27}}
+{"at":"2026-12-20T02:52:27.835Z","kind":"picked","issueKey":"AaKKbLwF9O4JGqD7zecj","detail":{"rule":"githubactions:S7637","file":".github/workflows/benchmark.yml","line":33}}
+{"at":"2026-12-20T02:52:57.502Z","kind":"fixed","issueKey":"AaKKbLwF9O4JGqD7zecj","detail":{"model":"poolside/laguna-xs-2.1","exitCode":0,"summary":"Replaced `@v2` with the full commit SHA `@a54c31d7fa095754bfef525c0c8e5e5674c4b4b1 # v2` on the `uses:` line for `peter-evans/find-comment`.","resultFile":"/Users/arun/workspace/nightkitchen/state/tirion/AaKKbLwF9O4JGqD7zecj.json"}}
+{"at":"2026-12-20T02:54:04.103Z","kind":"verified","issueKey":"AaKKbLwF9O4JGqD7zecj","detail":{"ok":true,"added":1,"removed":1,"newFailures":[]}}
+{"at":"2026-12-20T02:54:10.922Z","kind":"pr_opened","issueKey":"AaKKbLwF9O4JGqD7zecj","detail":{"pr":28}}
+{"at":"2026-12-20T02:54:42.570Z","kind":"gate","issueKey":"AaKKbLwF9O4JGqD7zecj","detail":{"pr":28,"status":"OK"}}
+{"at":"2026-12-20T02:54:47.990Z","kind":"merged","issueKey":"AaKKbLwF9O4JGqD7zecj","detail":{"pr":28}}
+{"at":"2026-12-20T02:55:55.063Z","kind":"picked","issueKey":"AaKKbLwC9O4JGqD7zece","detail":{"rule":"githubactions:S7637","file":".github/workflows/docs-check-markdown.yml","line":15}}
+{"at":"2026-12-20T02:56:17.461Z","kind":"fixed","issueKey":"AaKKbLwC9O4JGqD7zece","detail":{"model":"poolside/laguna-xs-2.1","exitCode":0,"summary":"Changed the `ruby/setup-ruby@v1` action reference on line 15 to use the full commit SHA with the comment `# v1`.","resultFile":"/Users/arun/workspace/nightkitchen/state/tirion/AaKKbLwC9O4JGqD7zece.json"}}
+{"at":"2026-12-20T02:57:24.248Z","kind":"verified","issueKey":"AaKKbLwC9O4JGqD7zece","detail":{"ok":true,"added":1,"removed":1,"newFailures":[]}}
+{"at":"2026-12-20T02:57:30.906Z","kind":"pr_opened","issueKey":"AaKKbLwC9O4JGqD7zece","detail":{"pr":29}}
+{"at":"2026-12-20T02:58:02.746Z","kind":"gate","issueKey":"AaKKbLwC9O4JGqD7zece","detail":{"pr":29,"status":"OK"}}
+{"at":"2026-12-20T02:58:08.489Z","kind":"merged","issueKey":"AaKKbLwC9O4JGqD7zece","detail":{"pr":29}}
+{"at":"2026-12-20T02:58:43.409Z","kind":"picked","issueKey":"AaKKbLwD9O4JGqD7zecf","detail":{"rule":"githubactions:S7637","file":".github/workflows/release-brew.yml","line":21}}
+{"at":"2026-12-20T02:58:58.113Z","kind":"fixed","issueKey":"AaKKbLwD9O4JGqD7zecf","detail":{"model":"poolside/laguna-xs-2.1","exitCode":0,"summary":"Replaced `@v2` with the full commit SHA `@9d4d820e1d00b99927bd36e67d41fff1cfc8bd07 # v2` on the `uses:` line for `mislav/bump-homebrew-formula-action`.","resultFile":"/Users/arun/workspace/nightkitchen/state/tirion/AaKKbLwD9O4JGqD7zecf.json"}}
+{"at":"2026-12-20T03:00:05.553Z","kind":"verified","issueKey":"AaKKbLwD9O4JGqD7zecf","detail":{"ok":true,"added":1,"removed":1,"newFailures":[]}}
+{"at":"2026-12-20T03:00:12.289Z","kind":"pr_opened","issueKey":"AaKKbLwD9O4JGqD7zecf","detail":{"pr":30}}
+{"at":"2026-12-20T03:00:43.853Z","kind":"gate","issueKey":"AaKKbLwD9O4JGqD7zecf","detail":{"pr":30,"status":"OK"}}
+{"at":"2026-12-20T03:00:49.436Z","kind":"merged","issueKey":"AaKKbLwD9O4JGqD7zecf","detail":{"pr":30}}
+{"at":"2026-12-20T03:01:55.938Z","kind":"picked","issueKey":"AaKKbLva9O4JGqD7zecY","detail":{"rule":"githubactions:S7637","file":".github/workflows/release-pypi.yml","line":28}}
+{"at":"2026-12-20T03:02:21.855Z","kind":"fixed","issueKey":"AaKKbLva9O4JGqD7zecY","detail":{"model":"poolside/laguna-xs-2.1","exitCode":0,"summary":"Changed the `uses: pypa/gh-action-pypi-publish@master` line to use the full commit SHA with `@c1b34028248d0c9f7d90fe29fef2122e2276ff6f # master`.","resultFile":"/Users/arun/workspace/nightkitchen/state/tirion/AaKKbLva9O4JGqD7zecY.json"}}
+{"at":"2026-12-20T03:03:28.048Z","kind":"verified","issueKey":"AaKKbLva9O4JGqD7zecY","detail":{"ok":true,"added":1,"removed":1,"newFailures":[]}}
+{"at":"2026-12-20T03:03:35.233Z","kind":"pr_opened","issueKey":"AaKKbLva9O4JGqD7zecY","detail":{"pr":31}}
+{"at":"2026-12-20T03:04:07.528Z","kind":"gate","issueKey":"AaKKbLva9O4JGqD7zecY","detail":{"pr":31,"status":"OK"}}
+{"at":"2026-12-20T03:04:14.012Z","kind":"merged","issueKey":"AaKKbLva9O4JGqD7zecY","detail":{"pr":31}}
+{"at":"2026-12-20T03:05:19.080Z","kind":"picked","issueKey":"AaKKbLwA9O4JGqD7zeca","detail":{"rule":"githubactions:S7637","file":".github/workflows/release-snap.yml","line":33}}
+{"at":"2026-12-20T03:05:36.686Z","kind":"fixed","issueKey":"AaKKbLwA9O4JGqD7zeca","detail":{"model":"poolside/laguna-xs-2.1","exitCode":0,"summary":"Changed the `snapcore/action-build` action reference from `@v1` to the full commit SHA `@3bdaa03e1ba6bf59a65f84a751d943d549a54e79 # v1` per SonarQube issue S7637.","resultFile":"/Users/arun/workspace/nightkitchen/state/tirion/AaKKbLwA9O4JGqD7zeca.json"}}
+{"at":"2026-12-20T03:06:44.040Z","kind":"verified","issueKey":"AaKKbLwA9O4JGqD7zeca","detail":{"ok":true,"added":1,"removed":1,"newFailures":[]}}
+{"at":"2026-12-20T03:06:50.623Z","kind":"pr_opened","issueKey":"AaKKbLwA9O4JGqD7zeca","detail":{"pr":32}}
+{"at":"2026-12-20T03:07:22.822Z","kind":"gate","issueKey":"AaKKbLwA9O4JGqD7zeca","detail":{"pr":32,"status":"OK"}}
+{"at":"2026-12-20T03:07:28.081Z","kind":"merged","issueKey":"AaKKbLwA9O4JGqD7zeca","detail":{"pr":32}}
+{"at":"2026-12-20T03:08:33.670Z","kind":"picked","issueKey":"AaKKbLwA9O4JGqD7zecb","detail":{"rule":"githubactions:S7637","file":".github/workflows/release-snap.yml","line":36}}
+{"at":"2026-12-20T03:08:58.364Z","kind":"fixed","issueKey":"AaKKbLwA9O4JGqD7zecb","detail":{"model":"poolside/laguna-xs-2.1","exitCode":0,"summary":"Changed the `uses: snapcore/action-publish@v1` line at line 36 to use the full commit SHA with the comment `# v1` appended.","resultFile":"/Users/arun/workspace/nightkitchen/state/tirion/AaKKbLwA9O4JGqD7zecb.json"}}
+{"at":"2026-12-20T03:10:04.539Z","kind":"verified","issueKey":"AaKKbLwA9O4JGqD7zecb","detail":{"ok":true,"added":1,"removed":1,"newFailures":[]}}
+{"at":"2026-12-20T03:10:11.210Z","kind":"pr_opened","issueKey":"AaKKbLwA9O4JGqD7zecb","detail":{"pr":33}}
+{"at":"2026-12-20T03:10:42.865Z","kind":"gate","issueKey":"AaKKbLwA9O4JGqD7zecb","detail":{"pr":33,"status":"OK"}}
+{"at":"2026-12-20T03:10:48.633Z","kind":"merged","issueKey":"AaKKbLwA9O4JGqD7zecb","detail":{"pr":33}}
+{"at":"2026-12-20T03:11:53.870Z","kind":"picked","issueKey":"AaKKbLwE9O4JGqD7zecg","detail":{"rule":"githubactions:S7637","file":".github/workflows/test-package-linux-snap.yml","line":17}}
+{"at":"2026-12-20T03:12:17.814Z","kind":"fixed","issueKey":"AaKKbLwE9O4JGqD7zecg","detail":{"model":"poolside/laguna-xs-2.1","exitCode":0,"summary":"Changed the `snapcore/action-build` action from `@v1` to `@3bdaa03e1ba6bf59a65f84a751d943d549a54e79 # v1` with the full commit SHA.","resultFile":"/Users/arun/workspace/nightkitchen/state/tirion/AaKKbLwE9O4JGqD7zecg.json"}}
+{"at":"2026-12-20T03:13:24.158Z","kind":"verified","issueKey":"AaKKbLwE9O4JGqD7zecg","detail":{"ok":true,"added":1,"removed":1,"newFailures":[]}}
+{"at":"2026-12-20T03:13:30.910Z","kind":"pr_opened","issueKey":"AaKKbLwE9O4JGqD7zecg","detail":{"pr":34}}
+{"at":"2026-12-20T03:14:02.385Z","kind":"gate","issueKey":"AaKKbLwE9O4JGqD7zecg","detail":{"pr":34,"status":"OK"}}
+{"at":"2026-12-20T03:14:07.868Z","kind":"merged","issueKey":"AaKKbLwE9O4JGqD7zecg","detail":{"pr":34}}
+{"at":"2026-12-20T03:15:12.740Z","kind":"picked","issueKey":"AaKKbLxK9O4JGqD7zecs","detail":{"rule":"python:S9152","file":"extras/scripts/generate_man_pages.py","line":94}}
+{"at":"2026-12-20T03:15:30.887Z","kind":"fixed","issueKey":"AaKKbLxK9O4JGqD7zecs","detail":{"model":"poolside/laguna-xs-2.1","exitCode":0,"summary":"Fixed it. I wrapped the `yield` in a `try:` block and moved `self.in_section = False` into a `finally:` block to ensure cleanup happens even when the caller's code raises an exception.","resultFile":"/Users/arun/workspace/nightkitchen/state/tirion/AaKKbLxK9O4JGqD7zecs.json"}}
+{"at":"2026-12-20T03:16:36.916Z","kind":"verified","issueKey":"AaKKbLxK9O4JGqD7zecs","detail":{"ok":true,"added":4,"removed":2,"newFailures":[]}}
+{"at":"2026-12-20T03:16:43.524Z","kind":"pr_opened","issueKey":"AaKKbLxK9O4JGqD7zecs","detail":{"pr":35}}
+{"at":"2026-12-20T03:17:45.892Z","kind":"gate","issueKey":"AaKKbLxK9O4JGqD7zecs","detail":{"pr":35,"status":"OK"}}
+{"at":"2026-12-20T03:17:51.221Z","kind":"merged","issueKey":"AaKKbLxK9O4JGqD7zecs","detail":{"pr":35}}
+{"at":"2026-12-20T03:18:57.040Z","kind":"picked","issueKey":"AaKKbLxo9O4JGqD7zedD","detail":{"rule":"python:S4830","file":"httpie/internal/update_warnings.py","line":44}}
+{"at":"2026-12-20T03:19:18.285Z","kind":"fixed","issueKey":"AaKKbLxo9O4JGqD7zedD","detail":{"model":"poolside/laguna-xs-2.1","exitCode":0,"summary":"Removed the `verify=False` argument from the `requests.get()` call on line 44 to enable SSL/TLS certificate validation.","resultFile":"/Users/arun/workspace/nightkitchen/state/tirion/AaKKbLxo9O4JGqD7zedD.json"}}
+{"at":"2026-12-20T03:20:24.731Z","kind":"verified","issueKey":"AaKKbLxo9O4JGqD7zedD","detail":{"ok":true,"added":1,"removed":1,"newFailures":[]}}
+{"at":"2026-12-20T03:20:32.081Z","kind":"pr_opened","issueKey":"AaKKbLxo9O4JGqD7zedD","detail":{"pr":36}}
+{"at":"2026-12-20T03:21:03.662Z","kind":"gate","issueKey":"AaKKbLxo9O4JGqD7zedD","detail":{"pr":36,"status":"OK"}}
+{"at":"2026-12-20T03:21:09.034Z","kind":"merged","issueKey":"AaKKbLxo9O4JGqD7zedD","detail":{"pr":36}}
