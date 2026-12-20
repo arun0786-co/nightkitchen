@@ -86,7 +86,7 @@ describe("crewLoop", () => {
         until: c.until,
         now: c.now,
         sleep: c.sleep,
-        listIssues: async () => [issue("B"), issue("X", "python:S4830"), issue("A")],
+        listIssues: async () => [issue("B"), issue("X", "python:S930"), issue("A")],
         runIssue: async (i) => {
           ran.push(i.key);
           ledger.append("merged", i.key, { pr: 1 });

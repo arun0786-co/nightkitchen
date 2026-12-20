@@ -8,9 +8,10 @@ export const ALLOWED_RULES = [
   "python:S8510",
   "python:S3699",
   "python:S6903",
-  "docker:S7029",
   "docker:S6500",
-  "githubactions:S7637"
+  "githubactions:S7637",
+  "python:S9152",
+  "python:S4830"
 ];
 
 export type Pin = { action: string; ref: string; sha: string };
@@ -39,6 +40,10 @@ export function playbook(issue: SonarIssue, ctx: FixContext = {}): string {
       if (!p) throw new Error("githubactions:S7637 needs the resolved action sha");
       return `On the \`uses:\` line for \`${p.action}\`${at}, replace \`@${p.ref}\` with \`@${p.sha} # ${p.ref}\`. Leave every other \`uses:\` line as it is.`;
     }
+    case "python:S9152":
+      return `The generator's cleanup after \`yield\`${at} is skipped when the caller's code raises. Put the \`yield\` in a \`try:\` block and move the statements after it, in the same function, into a \`finally:\` block. Keep the statements themselves unchanged.`;
+    case "python:S4830":
+      return `Remove the \`verify=False\` argument from the call${at}, so the default certificate check is used. Change nothing else on the line.`;
     default:
       throw new Error(`no playbook for ${issue.rule}`);
   }

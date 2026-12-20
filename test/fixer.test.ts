@@ -31,8 +31,12 @@ describe("playbook", () => {
     expect(() => playbook(issue("githubactions:S7637"))).toThrow("needs the resolved action sha");
   });
 
+  it("tells the model to drop verify=False", () => {
+    expect(playbook(issue("python:S4830", 44))).toBe("Remove the `verify=False` argument from the call at line 44, so the default certificate check is used. Change nothing else on the line.");
+  });
+
   it("refuses an unknown rule", () => {
-    expect(() => playbook(issue("python:S4830"))).toThrow("no playbook for python:S4830");
+    expect(() => playbook(issue("python:S930"))).toThrow("no playbook for python:S930");
   });
 });
 
