@@ -1,5 +1,7 @@
 # nightkitchen
 
+[![Quality gate](https://sonarcloud.io/api/project_badges/measure?project=arun0786-co_nightkitchen&metric=alert_status)](https://sonarcloud.io/project/overview?id=arun0786-co_nightkitchen)
+
 An overnight crew that pays down SonarQube debt in real open-source code while you sleep. Each
 night it takes open SonarQube issues from forks of [httpie](https://github.com/httpie/cli),
 [tqdm](https://github.com/tqdm/tqdm), [yarl](https://github.com/aio-libs/yarl) and
@@ -9,7 +11,9 @@ passes. The crew runs on Omega: every issue is one Omega workflow run with a che
 step, so you can `kill -9` it at any moment and it picks up where it stopped without doing anything
 twice. In the morning it leaves a report of what merged, what was rejected and why.
 
-Built for the WeMakeDevs Night Shift hackathon.
+Built for the WeMakeDevs Night Shift hackathon. This repo is on SonarQube Cloud too
+([arun0786-co_nightkitchen](https://sonarcloud.io/project/overview?id=arun0786-co_nightkitchen)),
+analysed by CI on every push, and its quality gate on `main` passes.
 
 ## how one issue goes through the night
 
@@ -64,7 +68,8 @@ The sandbox runs the real crew, the real Omega workflow and its checkpoints, but
 outside services with local stand-ins in `scripts/sandbox/`: a small server answers the SonarQube
 and model APIs, a fake `gh` keeps pull requests in a JSON file and merges into a local git repo, and
 a fake `tirion` removes `verify=False` from the flagged line. The seed project has six such calls.
-The plug test then `kill -9`s the crew three times at random moments. Expected end of the output:
+The plug test then `kill -9`s the crew three times at random moments. The end of the output from
+one of our runs (times and process ids change every run; the last line should not):
 
 ```
 15:34:13 kill -9 crew 881 (1/3)
@@ -168,7 +173,7 @@ tab into the code as indentation and dropped test assertions) and was split into
 ## evidence
 
 - `runs/backlog-2026-12-19.json`: the fork's open SonarQube issues, taken before the crew touched it.
-- `runs/<date>/`: each night's ledger (`events.jsonl`), crew log and morning report.
+- `runs/<date>/`: each night's ledger (`events.jsonl`), crew log (`crew.log`) and morning report.
 - `runs/plugtest-2026-12-19-{a,b,c}/`: three pull-the-plug tests. Test a found real bugs: a killed
   crew left its Tirion process running, so up to four ran at once, and a Tirion timeout rejected the
   issue instead of retrying it. Cards 014 to 016 fixed them. Test c ran on the real fork: two
@@ -200,18 +205,21 @@ rejected by the gate, and both rejections were right:
 - PR #11 changed `ADD` to `COPY .` in the Dockerfile, which SonarQube flagged as a new critical
   issue (docker:S6470).
 
-Open SonarQube issues on the fork went from 56 to 41. The crew was restarted once during the night
+Open SonarQube issues on the fork went from 56 to 41: SonarQube lists 14 issues closed during the
+night and 1 closed earlier that day by PR #1 from plug test c. The crew was restarted once during the night
 (to load card 018) and resumed from its checkpoint. The audit reports 0 duplicate merges; it counts
 22 merged PRs on GitHub against 21 in the night's ledger because PR #1 is from plug test c. By 02:01
-every issue on the allowlist was done, and the crew idled until 06:00.
+every issue on the allowlist was done, and the crew idled until 06:00. Its
+[crew log](runs/2026-12-19/crew.log) shows it checking for new issues every 10 minutes until it
+exited at 06:00 with code 0.
 
 ### day runs (2026-12-20)
 
-After cards 019 to 021, a 45-minute run on httpie ([report](runs/2026-12-20-day/morning-report.md))
+After cards 019 to 021, a 45-minute run on httpie (35 minutes from first to last event) ([report](runs/2026-12-20-day/morning-report.md))
 merged 11 PRs (#26 to #36) with 0 rejections: the 7 pins from PR #25 again, this time each on the
 flagged line with a SHA that exists in that action's own repo (checked with the GitHub API), 2
 test fixes, and the first python:S9152 and python:S4830 fixes. The fork's open SonarQube issues
-went from 41 to 29, and none of the 29 has a mechanical fix.
+went from 41 to 29 (one PR closed two issues). We think none of the 29 has a mechanical fix.
 
 A second run tested several forks in one night: httpie (nothing left, the crew exited at once) and
 then tqdm, analysed from CI ([report](runs/2026-12-20-day/tqdm/morning-report.md)). 9 PRs merged
