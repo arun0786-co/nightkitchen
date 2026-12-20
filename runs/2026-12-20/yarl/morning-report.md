@@ -64,8 +64,8 @@ None.
 
 ## what the crew log shows (added by hand, 2026-12-21)
 
-The ledger only records finished steps, so this report misses two failed attempts that are in
-`crew.log`. PR #12's workflow failed while waiting for the SonarQube gate, and PR #15's failed at the
-merge. Both times the crew resumed from the checkpoint, with no new fix and no
+The ledger only records finished steps, so this report misses three failed attempts that are in
+`crew.log`. The workflows for PR #10 and PR #12 failed while waiting for the SonarQube gate, and PR
+#15's failed at the merge. Each time the crew resumed from the checkpoint, with no new fix and no
 second PR, and merged on the second attempt. Every merged diff was read the next morning: each one
 changes only the flagged `uses:` line, to the commit the old tag points to.
