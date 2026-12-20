@@ -168,5 +168,6 @@ describe("crewLoop", () => {
     expect(calls).toBe(3);
     expect(r.rejected).toBe(1);
     expect(ledger.read().at(-1)?.detail).toEqual({ reason: "gave up after 3 failed attempts" });
+    expect(ledger.read().filter((e) => e.kind === "failed").map((e) => e.detail)).toEqual([1, 2, 3].map((attempt) => ({ attempt, error: "Error: model 503" })));
   });
 });

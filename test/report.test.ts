@@ -81,6 +81,17 @@ describe("morningReport", () => {
     expect(r).toContain("## check these first\n\nThe crew's checks can be wrong. These merged PRs changed more than two lines:\n\n- [PR #9](https://github.com/arun0786-co/httpie/pull/9): +7 -5\n");
   });
 
+  it("lists failed attempts and dates the report in IST", () => {
+    const events = [
+      ev("2026-12-20T19:00:00.000Z", "picked", "A", { rule: "python:S9152", file: "a.py", line: 9 }),
+      ev("2026-12-20T19:05:00.000Z", "failed", "A", { attempt: 1, error: "Error: workflow failed for A" }),
+      ev("2026-12-20T19:10:00.000Z", "merged", "A", { pr: 3 })
+    ];
+    const r = morningReport(events, url);
+    expect(r).toContain("# nightkitchen morning report, 2026-12-21\n");
+    expect(r).toContain("- Attempt 1 on python:S9152 in `a.py`:9 failed: Error: workflow failed for A.\n");
+  });
+
   it("says nothing went wrong on a clean night", () => {
     const r = morningReport([ev("2026-12-20T18:00:00.000Z", "boot", "-")], url);
     expect(r).toContain("## merged\n\nNone.");
