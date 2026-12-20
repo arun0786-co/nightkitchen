@@ -5,7 +5,9 @@ export type Config = {
   forkPath: string;
   base: string;
   sonarProject: string;
+  sonarUrl: string;
   sonarToken: string;
+  modelUrl: string;
   nvidiaKey: string;
   model: string;
   fixModels: string[];
@@ -30,7 +32,9 @@ export function loadConfig(env: NodeJS.ProcessEnv): Config {
     forkPath,
     base: env.NK_BASE ?? "master",
     sonarProject: env.NK_SONAR_PROJECT ?? "arun0786-co_httpie",
+    sonarUrl: env.NK_SONAR_URL ?? "https://sonarcloud.io",
     sonarToken: need("SONAR_TOKEN"),
+    modelUrl: env.NK_MODEL_URL ?? "https://integrate.api.nvidia.com/v1",
     nvidiaKey: need("NVIDIA_API_KEY"),
     model,
     fixModels: env.NK_FIX_MODELS?.split(",") ?? [model, "poolside/laguna-xs-2.1"],

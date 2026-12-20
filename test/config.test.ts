@@ -10,7 +10,9 @@ describe("loadConfig", () => {
       forkPath: "/h/workspace/nk-fork",
       base: "master",
       sonarProject: "arun0786-co_httpie",
+      sonarUrl: "https://sonarcloud.io",
       sonarToken: "s",
+      modelUrl: "https://integrate.api.nvidia.com/v1",
       nvidiaKey: "n",
       model: "nvidia/nemotron-3-ultra-550b-a55b",
       fixModels: ["nvidia/nemotron-3-ultra-550b-a55b", "poolside/laguna-xs-2.1"],
@@ -27,6 +29,8 @@ describe("loadConfig", () => {
     expect([c.forkPath, c.python, c.model, c.stateDir]).toEqual(["/f", "/f/.venv/bin/python", "m", "/s"]);
     expect(c.fixModels[0]).toBe("m");
     expect(loadConfig({ ...env, NK_FIX_MODELS: "a,b" }).fixModels).toEqual(["a", "b"]);
+    const u = loadConfig({ ...env, NK_SONAR_URL: "http://127.0.0.1:1", NK_MODEL_URL: "http://127.0.0.1:1/v1" });
+    expect([u.sonarUrl, u.modelUrl]).toEqual(["http://127.0.0.1:1", "http://127.0.0.1:1/v1"]);
   });
 
   it("refuses to start without a token", () => {

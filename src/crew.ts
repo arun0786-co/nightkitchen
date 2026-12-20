@@ -40,13 +40,13 @@ const beat = () => writeFileSync(join(cfg.stateDir, "heartbeat.json"), JSON.stri
 beat();
 const heartbeat = setInterval(beat, 15_000);
 
-const sonar = new Sonar({ token: cfg.sonarToken });
+const sonar = new Sonar({ token: cfg.sonarToken, base: cfg.sonarUrl });
 const d: Deps = {
   exec: realExec,
   repo: { slug: cfg.forkSlug, path: cfg.forkPath, base: cfg.base },
   ledger,
   gate: (pr) => sonar.gate(cfg.sonarProject, pr),
-  model: chatCompletionsModel({ id: "nvidia", baseUrl: "https://integrate.api.nvidia.com/v1", model: cfg.reviewModel, apiKey: cfg.nvidiaKey }),
+  model: chatCompletionsModel({ id: "nvidia", baseUrl: cfg.modelUrl, model: cfg.reviewModel, apiKey: cfg.nvidiaKey }),
   stateDir: cfg.stateDir,
   workRoot: cfg.workRoot,
   tirion: cfg.tirion,
