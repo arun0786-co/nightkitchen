@@ -60,7 +60,7 @@ export function morningReport(events: LedgerEvent[], prUrl: (n: number) => strin
     "",
     "## the night at a glance",
     "",
-    "Green bars merged, red bars were rejected, diamonds are crew restarts.",
+    "Grey bars merged, red bars were rejected, diamonds are crew restarts.",
     "",
     ...timeline(events),
     "",

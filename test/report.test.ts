@@ -29,7 +29,7 @@ describe("morningReport", () => {
         "",
         "## the night at a glance",
         "",
-        "Green bars merged, red bars were rejected, diamonds are crew restarts.",
+        "Grey bars merged, red bars were rejected, diamonds are crew restarts.",
         "",
         "```mermaid",
         "gantt",

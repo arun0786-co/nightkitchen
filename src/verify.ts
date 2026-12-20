@@ -18,6 +18,7 @@ export function judgeDiff(stat: DiffStat, issueFile: string, maxAdded = 19): { o
   if (stat.files.length === 0) return { ok: false, reason: "no change" };
   if (stat.files.length > 1 || stat.files[0] !== issueFile) return { ok: false, reason: `touched ${stat.files.join(", ")}, only ${issueFile} allowed` };
   if (stat.added > maxAdded) return { ok: false, reason: `${stat.added} added lines, limit ${maxAdded}` };
+  if (stat.removed > maxAdded) return { ok: false, reason: `${stat.removed} removed lines, limit ${maxAdded}` };
   return { ok: true, reason: "ok" };
 }
 

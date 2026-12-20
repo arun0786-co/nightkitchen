@@ -52,6 +52,10 @@ describe("judgeDiff", () => {
   it("rejects more than 19 added lines", () => {
     expect(judgeDiff({ files: ["a.py"], added: 20, removed: 0 }, "a.py").reason).toBe("20 added lines, limit 19");
   });
+
+  it("rejects more than 19 removed lines", () => {
+    expect(judgeDiff({ files: ["a.py"], added: 0, removed: 20 }, "a.py").reason).toBe("20 removed lines, limit 19");
+  });
 });
 
 describe("pytest failures", () => {
