@@ -4,3 +4,4 @@ state/
 worktrees/
 *.log
 .env
+runs/*/sandbox/
