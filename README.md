@@ -40,10 +40,11 @@ SonarQube issues (fork)          one Omega workflow run per issue, checkpoint af
 - **verify** rejects a change that touches another file or adds or removes more than 19 lines, and
   runs the fork's test suite, comparing failures against the baseline taken before the night. A
   test run that times out or stops early (any exit code but 0 or 1) is a rejection.
-- **review** is an Omega agent (model `NK_REVIEW_MODEL`) that writes one sentence about the diff
-  for the PR description.
-- before picking, the crew waits until SonarQube has analysed the fork's current `master`, so line
-  numbers match the code after the last merge.
+- **review** is an Omega agent (model `NK_REVIEW_MODEL`) that reads the SonarQube issue and the
+  diff and answers `OK:` or `REJECT:` with one sentence. A `REJECT` stops the job before anything is
+  pushed; the `OK` sentence goes into the PR description. Before turning this on we gave laguna 8
+  earlier PRs. It said OK to the 6 correct ones, and also to two of night 1's wrong pins (#19, #20),
+  which verify now rejects. Verify stays the main check, and the reviewer is a second one.
 - **gate** polls `api/qualitygates/project_status?pullRequest=N`; anything but `OK` rejects.
 - **merge** squash-merges and logs it once.
 
@@ -165,7 +166,8 @@ each card is in [`runs/build/`](runs/build/). House rules for the agent are in
 [`AGENTS.md`](AGENTS.md).
 
 Tirion's output was committed as it came, except for these changes, each named in its commit or
-here: a missing final newline was added by hand after cards 022d, 026a and 026b; in card 024a
+here: a missing final newline was added by hand after cards 022d, 026a and 026b; in card 029a Tirion
+dropped a `\b` from the verdict regex, which was put back by hand; in card 024a
 Tirion also edited a test file the card did not list, so that edit was reverted and card 024b made
 it; in cards 024b, 027 and 028b one blank line is missing compared with the card, and
 was left as Tirion wrote it. Card 019 failed twice as one big card (the model copied `read_slice`'s
