@@ -257,6 +257,16 @@ the [crew log](runs/2026-12-20/yarl/crew.log) but not in the report, because the
 finished steps. Card 030 now writes each failed attempt to the ledger, and the report lists it. With several forks the crew exits when the last one has no work left, so this night
 ran 3 hours 42 minutes; night 1 is the run that stayed up for 6.5 hours.
 
+### day 3 (2026-12-21, 09:10 to 15:30 IST, idle run on the final code)
+
+The code after card 030 ran on yarl for 6 hours 20 minutes, with night 2's ledger kept. Nothing on
+the allowlist was left, so the crew checked SonarQube every 10 minutes and fixed nothing. A script
+sent `kill -9` to the crew's process group at 11:30 and 13:45; each time a new crew was up within
+6 seconds and redid none of night 2's 19 merges. SonarQube or GitHub could not be reached twice
+(10:00 and 15:25, network errors); the crew logged it and tried again on the next check. The
+[crew log](runs/2026-12-21/yarl/crew.log) covers the whole run. The report's window ends at 13:45
+because waiting writes nothing to the ledger.
+
 ## license
 
 MIT
