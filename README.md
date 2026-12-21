@@ -26,6 +26,7 @@ SonarQube issues (fork)          one Omega workflow run per issue, checkpoint af
                                           pytest vs                               the PR)
                                           baseline)
         any step can reject: the PR is closed, the worktree removed, the reason logged
+        an issue whose run fails 3 times is rejected the same way (card 032)
 ```
 
 - **picker** takes only rules on an allowlist where a fix is a few mechanical lines
@@ -173,7 +174,10 @@ it; in cards 024b, 027 and 028b one blank line is missing compared with the card
 was left as Tirion wrote it. Card 019 failed twice as one big card (the model copied `read_slice`'s
 tab into the code as indentation and dropped test assertions) and was split into 019a to 019d. In card
 031b Tirion went past the card in a useful way: it gave the new test placeholder `SONAR_TOKEN` and
-`NVIDIA_API_KEY` values, which the config needs to load and the CI test step does not have.
+`NVIDIA_API_KEY` values, which the config needs to load and the CI test step does not have. In card
+032a Tirion committed on its own, also edited a test file the card did not list, and made
+`giveUp` optional; its commit was redone as card 032a without the test edit, and `giveUp` was made
+required by hand, as the card says.
 
 ## evidence
 
