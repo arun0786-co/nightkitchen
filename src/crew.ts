@@ -7,7 +7,7 @@ import { ALLOWED_RULES } from "./fixer.ts";
 import { Ledger } from "./ledger.ts";
 import { crewLoop } from "./loop.ts";
 import { remoteHead } from "./git.ts";
-import { runIssue, type Deps } from "./night.ts";
+import { giveUp, runIssue, type Deps } from "./night.ts";
 import { Sonar } from "./sonar.ts";
 
 function deadline(argv: string[]): Date {
@@ -69,6 +69,7 @@ const result = await crewLoop({
     return sonar.issues(cfg.sonarProject, ALLOWED_RULES);
   },
   runIssue: (issue) => runIssue(d, issue),
+  giveUp: (issue, reason) => giveUp(d, issue, reason),
   until,
   now: () => new Date(),
   sleep,

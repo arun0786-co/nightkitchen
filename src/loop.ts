@@ -21,6 +21,7 @@ export type LoopOptions = {
   ledger: Ledger;
   listIssues: () => Promise<SonarIssue[]>;
   runIssue: (issue: SonarIssue) => Promise<Job>;
+  giveUp?: (issue: SonarIssue, reason: string) => Promise<void>;
   until: Date;
   now: () => Date;
   sleep: (ms: number) => Promise<void>;
@@ -69,7 +70,9 @@ export async function crewLoop(o: LoopOptions): Promise<{ merged: number; reject
       o.ledger.append("failed", issue.key, { attempt: n, error: String(err).slice(0, 200) });
       o.log(`${issue.key}: attempt ${n} failed: ${String(err)}`);
       if (n >= maxFailures) {
-        o.ledger.append("rejected", issue.key, { reason: `gave up after ${n} failed attempts` });
+        const reason = `gave up after ${n} failed attempts`;
+        await o.giveUp?.(issue, reason).catch((e) => o.log(`${issue.key}: could not close the rejected job: ${String(e)}`));
+        if (!o.ledger.finished().has(issue.key)) o.ledger.append("rejected", issue.key, { reason });
         rejected++;
       }
       await pause(o.errorMs ?? 60_000);

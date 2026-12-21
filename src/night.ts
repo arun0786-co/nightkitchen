@@ -278,3 +278,8 @@ export async function runIssue(d: Deps, issue: SonarIssue): Promise<Job> {
   if (result.status !== "succeeded") throw new Error(`workflow ${result.status} for ${issue.key}`);
   return loadJob(d.stateDir, issue.key);
 }
+
+export async function giveUp(d: Deps, issue: SonarIssue, reason: string): Promise<void> {
+  if (!existsSync(jobPath(d.stateDir, issue.key))) newJob(d, issue);
+  await reject(d, loadJob(d.stateDir, issue.key), reason);
+}
