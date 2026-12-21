@@ -5,7 +5,7 @@ import { functionModel } from "@future-agi/omega-core/testing";
 import { describe, expect, it } from "vitest";
 import type { Exec, ExecResult } from "../src/exec.ts";
 import { Ledger } from "../src/ledger.ts";
-import { checkpointPath, newJob, runIssue, steps, type Deps } from "../src/night.ts";
+import { checkpointPath, giveUp, loadJob, newJob, runIssue, steps, type Deps } from "../src/night.ts";
 import type { GateStatus, SonarIssue } from "../src/sonar.ts";
 
 type World = {
@@ -199,6 +199,16 @@ describe("night workflow", () => {
     expect(calls.some((c) => c.cmd === "python")).toBe(false);
     w.tirionCode = 0;
     expect((await runIssue(d, issue)).merged).toBe(true);
+  });
+
+  it("closes the pr and removes the worktree when the crew gives up", async () => {
+    const { d, calls, ledger } = setup({ failMergeOnce: true });
+    await expect(runIssue(d, issue)).rejects.toThrow();
+    await giveUp(d, issue, "gave up after 3 failed attempts");
+    expect(count(calls, "gh", "close")).toBe(1);
+    expect(loadJob(d.stateDir, issue.key).rejected).toBe("gave up after 3 failed attempts");
+    expect(existsSync(loadJob(d.stateDir, issue.key).dir)).toBe(false);
+    expect(ledger.read().filter((e) => e.kind === "rejected").map((e) => e.detail)).toEqual([{ reason: "gave up after 3 failed attempts", pr: 5 }]);
   });
 
   it("closes the pr when the gate fails", async () => {

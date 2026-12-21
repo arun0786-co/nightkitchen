@@ -21,6 +21,7 @@ function opts(over: Partial<LoopOptions> & { stateDir: string; ledger: Ledger })
     runIssue: async () => {
       throw new Error("not set");
     },
+    giveUp: async () => {},
     until: c.until,
     now: c.now,
     sleep: c.sleep,
@@ -151,6 +152,7 @@ describe("crewLoop", () => {
     const { stateDir, ledger } = setup();
     const c = clock(5);
     let calls = 0;
+    const gaveUp: string[] = [];
     const r = await crewLoop(
       opts({
         stateDir,
@@ -162,10 +164,12 @@ describe("crewLoop", () => {
         runIssue: async () => {
           calls++;
           throw new Error("model 503");
-        }
+        },
+        giveUp: async (i, reason) => void gaveUp.push(`${i.key}: ${reason}`)
       })
     );
     expect(calls).toBe(3);
+    expect(gaveUp).toEqual(["A: gave up after 3 failed attempts"]);
     expect(r.rejected).toBe(1);
     expect(ledger.read().at(-1)?.detail).toEqual({ reason: "gave up after 3 failed attempts" });
     expect(ledger.read().filter((e) => e.kind === "failed").map((e) => e.detail)).toEqual([1, 2, 3].map((attempt) => ({ attempt, error: "Error: model 503" })));
