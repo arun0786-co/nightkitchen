@@ -171,7 +171,9 @@ dropped a `\b` from the verdict regex, which was put back by hand; in card 024a
 Tirion also edited a test file the card did not list, so that edit was reverted and card 024b made
 it; in cards 024b, 027 and 028b one blank line is missing compared with the card, and
 was left as Tirion wrote it. Card 019 failed twice as one big card (the model copied `read_slice`'s
-tab into the code as indentation and dropped test assertions) and was split into 019a to 019d.
+tab into the code as indentation and dropped test assertions) and was split into 019a to 019d. In card
+031b Tirion went past the card in a useful way: it gave the new test placeholder `SONAR_TOKEN` and
+`NVIDIA_API_KEY` values, which the config needs to load and the CI test step does not have.
 
 ## evidence
 
@@ -265,7 +267,10 @@ sent `kill -9` to the crew's process group at 11:30 and 13:45; each time a new c
 6 seconds and redid none of night 2's 19 merges. SonarQube or GitHub could not be reached twice
 (10:00 and 15:25, network errors); the crew logged it and tried again on the next check. The
 [crew log](runs/2026-12-21/yarl/crew.log) covers the whole run. The report's window ends at 13:45
-because waiting writes nothing to the ledger.
+because waiting writes nothing to the ledger. When it ended, the report command wrote into night 2's folder,
+because it named the folder after the first event in the reused ledger; night 2's files were put
+back from git. Card 031 fixed it: `night.sh` now passes the launch date and start time, and the
+report, ledger copy and crew log copy keep only that launch.
 
 ## license
 
