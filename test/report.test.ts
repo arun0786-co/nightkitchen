@@ -1,3 +1,7 @@
+import { execFileSync } from "node:child_process";
+import { mkdirSync, mkdtempSync, readFileSync, writeFileSync } from "node:fs";
+import { tmpdir } from "node:os";
+import { join, resolve } from "node:path";
 import { describe, expect, it } from "vitest";
 import type { LedgerEvent } from "../src/ledger.ts";
 import { morningReport } from "../src/report.ts";
@@ -96,5 +100,24 @@ describe("morningReport", () => {
     const r = morningReport([ev("2026-12-20T18:00:00.000Z", "boot", "-")], url);
     expect(r).toContain("## merged\n\nNone.");
     expect(r).toContain("## what went wrong\n\n- Nothing.\n");
+  });
+});
+
+const cli = resolve("src/cli/report.ts");
+
+describe("report cli", () => {
+  it("writes only this launch's events and log lines to the launch date", () => {
+    const cwd = mkdtempSync(join(tmpdir(), "nk-report-"));
+    const state = join(cwd, "state", "yarl");
+    mkdirSync(state, { recursive: true });
+    const old = { at: "2026-12-20T17:30:00.000Z", kind: "merged", issueKey: "A", detail: { pr: 1 } };
+    const now = { at: "2026-12-21T03:40:25.387Z", kind: "boot", issueKey: "-", detail: {} };
+    writeFileSync(join(state, "events.jsonl"), [old, now].map((e) => JSON.stringify(e) + "\n").join(""));
+    writeFileSync(join(state, "crew.log"), "2026-12-20T17:30:00Z merged pr 1\nwrote runs/2026-12-20/yarl/morning-report.md\n2026-12-21T03:40:25.387Z crew 1 up\n");
+    execFileSync(process.execPath, [cli, "2026-12-21", "2026-12-21T03:40:24Z"], { cwd, env: { ...process.env, NK_STATE: state, SONAR_TOKEN: "s", NVIDIA_API_KEY: "k" } });
+    const dir = join(cwd, "runs", "2026-12-21", "yarl");
+    expect(readFileSync(join(dir, "events.jsonl"), "utf8")).toBe(JSON.stringify(now) + "\n");
+    expect(readFileSync(join(dir, "crew.log"), "utf8")).toBe("2026-12-21T03:40:25.387Z crew 1 up\n");
+    expect(readFileSync(join(dir, "morning-report.md"), "utf8")).toContain("Merged 0, rejected 0, crew starts 1");
   });
 });
