@@ -18,15 +18,26 @@ analysed by CI on every push, and its quality gate on `main` passes.
 ## how one issue goes through the night
 
 ```
-SonarQube issues (fork)          one Omega workflow run per issue, checkpoint after every step
-        |
-     picker  -->  prepare  -->  fix  -->  verify  -->  review  -->  publish  -->  gate  -->  merge
-  (allowlist,     (git         (Tirion,   (one file,   (Omega      (commit,      (SonarQube   (squash
-   rule order)    worktree)    headless)  <=19 lines,   agent)      push, PR)     gate on      merge)
-                                          pytest vs                               the PR)
-                                          baseline)
-        any step can reject: the PR is closed, the worktree removed, the reason logged
-        an issue whose run fails 3 times is rejected the same way, restarts included (cards 032, 034c)
+one SonarQube issue = one Omega workflow run, checkpoint after every step
+
+  picker    allowlisted rules only, fixed order
+    |
+  prepare   a fresh git worktree
+    |
+  fix       Tirion, headless
+    |
+  verify    one file, <=19 lines, pytest against the baseline
+    |
+  review    an Omega agent answers OK or REJECT
+    |
+  publish   commit, push, open the PR
+    |
+  gate      wait for the SonarQube gate on that PR
+    |
+  merge     squash merge
+
+any step can reject: the PR is closed, the worktree removed, the reason logged.
+an issue whose run fails 3 times is rejected too, restarts included (cards 032, 034c).
 ```
 
 - **picker** takes only rules on an allowlist where a fix is a few mechanical lines
