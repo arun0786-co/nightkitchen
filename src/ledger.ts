@@ -6,6 +6,7 @@ export type EventKind =
   | "picked"
   | "fixed"
   | "verified"
+  | "sent_back"
   | "pr_opened"
   | "gate"
   | "merged"

@@ -16,7 +16,7 @@ export const ALLOWED_RULES = [
 
 export type Pin = { action: string; ref: string; sha: string };
 
-export type FixContext = { pin?: Pin };
+export type FixContext = { pin?: Pin; feedback?: string };
 
 export function playbook(issue: SonarIssue, ctx: FixContext = {}): string {
   const at = issue.line === null ? "" : ` at line ${issue.line}`;
@@ -60,6 +60,7 @@ export function fixPrompt(issue: SonarIssue, ctx: FixContext = {}): string {
     "",
     `what to do: ${playbook(issue, ctx)}`,
     "",
+    ...(ctx.feedback === undefined ? [] : [`your last fix for this issue was sent back: ${ctx.feedback.slice(0, 300)}. do not repeat that.`, ""]),
     "rules:",
     `- edit only ${issue.file}. do not create, delete or rename files.`,
     "- change at most 19 lines.",
