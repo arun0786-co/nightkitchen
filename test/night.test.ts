@@ -92,7 +92,7 @@ function setup(over: Partial<World> = {}) {
     repo: { slug: "arun0786-co/httpie", path: join(root, "fork"), base: "master" },
     ledger,
     gate: async () => w.gate,
-    model: functionModel({ id: "reviewer-model", respond: () => "Replaces list(x)[0] with next(iter(x))." }),
+    model: functionModel({ id: "reviewer-model", respond: () => "OK: Replaces list(x)[0] with next(iter(x))." }),
     stateDir: join(root, "state"),
     workRoot: join(root, "work"),
     tirion: "tirion",
@@ -167,6 +167,13 @@ describe("night workflow", () => {
     await fix?.execute({ key: issue.key, note: "" }, {} as never);
     expect(await fix?.execute({ key: issue.key, note: "" }, {} as never)).toBe("fixed");
     expect(calls.filter((c) => c.cmd === "tirion")).toHaveLength(1);
+  });
+
+  it("rejects before any pr when the reviewer gives no verdict", async () => {
+    const { d, calls } = setup();
+    d.model = functionModel({ id: "reviewer-model", respond: () => "Looks good to me." });
+    expect((await runIssue(d, issue)).rejected).toBe("the reviewer gave no verdict");
+    expect(count(calls, "gh", "create")).toBe(0);
   });
 
   it("rejects before any pr when the reviewer says REJECT", async () => {
