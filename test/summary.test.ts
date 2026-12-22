@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import type { LedgerEvent } from "../src/ledger.ts";
-import { nightSummary } from "../src/summary.ts";
+import { nightFacts, nightSummary } from "../src/summary.ts";
 
 const ev = (at: string, kind: LedgerEvent["kind"], issueKey: string, detail: Record<string, unknown> = {}): LedgerEvent => ({ at, kind, issueKey, detail });
 
@@ -34,5 +34,12 @@ describe("nightSummary", () => {
   it("asks for a spot check when nothing stands out", () => {
     const events = [ev("2026-12-22T17:30:00.000Z", "merged", "C", { pr: 2 })];
     expect(nightSummary("2026-12-22", [{ name: "rich", slug: "me/rich", events }])).toContain("Spot-check a few anyway");
+  });
+
+  it("gives the editor its facts and quotes its note", () => {
+    const forks = [{ name: "rich", slug: "me/rich", events: [ev("2026-12-22T17:30:00.000Z", "rejected", "C", { reason: "gate" })] }];
+    expect(nightFacts(forks)).toEqual({ merged: "0", rejected: "1", sent_back: "0", retries: "0", projects: "rich", first_look: "the 1 item listed under needs you" });
+    expect(nightFacts([]).first_look).toBe("a few merges picked at random");
+    expect(nightSummary("2026-12-22", forks, "Start here.")).toContain("> Start here.\n>\n> *The editor agent wrote this note.");
   });
 });
