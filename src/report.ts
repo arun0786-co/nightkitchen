@@ -109,10 +109,10 @@ export function morningReport(events: LedgerEvent[], prUrl: (n: number) => strin
 
   const big = merged
     .map((e) => ({ pr: Number(e.detail.pr), d: verified.get(e.issueKey) }))
-    .filter((x) => Number(x.d?.added) + Number(x.d?.removed) > 2)
+    .filter((x) => Number(x.d?.added) + Number(x.d?.removed) > 4)
     .sort((a, b) => Number(b.d?.added) + Number(b.d?.removed) - Number(a.d?.added) - Number(a.d?.removed));
   if (big.length > 0) {
-    lines.push("", "## check these first", "", "The crew's checks can be wrong. These merged PRs changed more than two lines:", "");
+    lines.push("", "## check these first", "", "The crew's checks can be wrong. These merged PRs changed more than four lines:", "");
     for (const x of big) lines.push(`- [PR #${x.pr}](${prUrl(x.pr)}): +${str(x.d?.added)} -${str(x.d?.removed)}`);
   }
   return lines.join("\n") + "\n";

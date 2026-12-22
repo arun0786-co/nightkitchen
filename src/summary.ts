@@ -21,7 +21,7 @@ function needsYou(f: ForkNight): string[] {
   const at = (e: LedgerEvent) => `${f.name}: ${place.get(e.issueKey) ?? e.issueKey}`;
   const rejected = f.events.filter((e) => e.kind === "rejected").map((e) => `- ${at(e)} was rejected (${String(e.detail.reason)}).`);
   const big = f.events
-    .filter((e) => e.kind === "merged" && (size.get(e.issueKey) ?? 0) > 2)
+    .filter((e) => e.kind === "merged" && (size.get(e.issueKey) ?? 0) > 4)
     .map((e) => `- ${at(e)} changed ${size.get(e.issueKey)} lines: read [PR #${String(e.detail.pr)}](https://github.com/${f.slug}/pull/${String(e.detail.pr)}).`);
   return [...rejected, ...big];
 }
@@ -36,7 +36,7 @@ export function nightSummary(night: string, forks: ForkNight[]): string {
   const total = (kind: LedgerEvent["kind"]) => worked.reduce((n, f) => n + count(f.events, kind), 0);
   const rows = worked.map((f) => {
     const n = (kind: LedgerEvent["kind"]) => count(f.events, kind);
-    return `| [${f.name}](${f.name}/morning-report.md) | ${n("merged")} | ${n("rejected")} | ${n("failed")} | ${n("boot")} |`;
+    return `| [${f.name}](${f.name}/morning-report.md) | ${n("merged")} | ${n("sent_back")} | ${n("rejected")} | ${n("failed")} | ${n("boot")} |`;
   });
   const todo = worked.flatMap(needsYou);
   return [
@@ -46,12 +46,12 @@ export function nightSummary(night: string, forks: ForkNight[]): string {
     "",
     "## needs you",
     "",
-    ...(todo.length > 0 ? todo : ["Nothing was rejected and no merge changed more than two lines. Spot-check a few anyway: the checks have been wrong before."]),
+    ...(todo.length > 0 ? todo : ["Nothing was rejected and no merge changed more than four lines. Spot-check a few anyway: the checks have been wrong before."]),
     "",
     "## by fork",
     "",
-    "| fork | merged | rejected | failed attempts | crew starts |",
-    "|---|---|---|---|---|",
+    "| fork | merged | sent back to Tirion | rejected | failed attempts | crew starts |",
+    "|---|---|---|---|---|---|",
     ...rows,
     ""
   ].join("\n");
