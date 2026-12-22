@@ -51,7 +51,7 @@ export function nightFacts(forks: ForkNight[]): Record<string, string> {
     sent_back: total("sent_back"),
     retries: total("failed"),
     projects: worked.map((f) => f.name).join(", "),
-    first_look: todo === 0 ? "a few merges picked at random" : `the ${todo} ${todo === 1 ? "item" : "items"} under "needs you"`
+    first_look: todo === 0 ? "a few merges picked at random" : `the ${todo} ${todo === 1 ? "item" : "items"} listed under needs you`
   };
 }
 
