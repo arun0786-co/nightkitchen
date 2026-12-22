@@ -8,4 +8,4 @@ every change in this repo starts as a card here. Tirion gets the card as its who
 
 the card fixes the files, the exact signatures and behaviour, the tests and the acceptance
 commands. the diff is reviewed against the card; anything off-card is rejected and the card is
-rerun, never hand-patched. one commit per card.
+rerun. the few hand changes are listed in the main README. one commit per card.

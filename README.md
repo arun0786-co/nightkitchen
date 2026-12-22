@@ -179,6 +179,12 @@ tab into the code as indentation and dropped test assertions) and was split into
 `giveUp` optional; its commit was redone as card 032a without the test edit, and `giveUp` was made
 required by hand, as the card says.
 
+### other tools
+
+Tirion is the main tool this was built with. Claude Code helped write the task cards, check Tirion's
+diffs, operate the runs and write the docs, and it made the hand changes listed above. GLM, MiniMax,
+Step and Qwen models were asked to propose or criticise the plan before the build, and GLM reviewed the code late in it.
+
 ## evidence
 
 - `runs/backlog-2026-12-19.json`: the fork's open SonarQube issues, taken before the crew touched it.
@@ -220,7 +226,8 @@ night and 1 closed earlier that day by PR #1 from plug test c. The crew was rest
 22 merged PRs on GitHub against 21 in the night's ledger because PR #1 is from plug test c. By 02:01
 every issue on the allowlist was done, and the crew idled until 06:00. Its
 [crew log](runs/2026-12-19/crew.log) shows it checking for new issues every 10 minutes until it
-exited at 06:00 with code 0.
+exited at 06:00 with code 0. Because the 00:33 restart was done by hand, the longest stretch of this
+night that nobody touched is 5 hours 26 minutes, 00:33 to 06:00.
 
 ### day runs (2026-12-20)
 
@@ -261,7 +268,7 @@ On yarl three workflows failed once (two while waiting for the gate, one at the 
 on the next attempt, resumed from the checkpoint with no second fix and no second PR. These are in
 the [crew log](runs/2026-12-20/yarl/crew.log) but not in the report, because the ledger recorded only
 finished steps. Card 030 now writes each failed attempt to the ledger, and the report lists it. With several forks the crew exits when the last one has no work left, so this night
-ran 3 hours 42 minutes; night 1 is the run that stayed up for 6.5 hours.
+ran 3 hours 42 minutes.
 
 ### day 3 (2026-12-21, 09:10 to 15:30 IST, idle run on the final code)
 
