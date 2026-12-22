@@ -82,7 +82,7 @@ describe("morningReport", () => {
     const r = morningReport(events, url);
     expect(r).toContain("[PR #9](https://github.com/arun0786-co/httpie/pull/9), fixed by laguna-xs-2.1\n");
     expect(r).toContain("- Tirion with laguna-xs-2.1 failed 1 times; each time the issue was retried later.\n");
-    expect(r).toContain("## check these first\n\nThe crew's checks can be wrong. These merged PRs changed more than two lines:\n\n- [PR #9](https://github.com/arun0786-co/httpie/pull/9): +7 -5\n");
+    expect(r).toContain("## check these first\n\nThe crew's checks can be wrong. These merged PRs changed more than four lines:\n\n- [PR #9](https://github.com/arun0786-co/httpie/pull/9): +7 -5\n");
   });
 
   it("lists failed attempts and dates the report in IST", () => {

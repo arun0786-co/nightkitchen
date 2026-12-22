@@ -19,6 +19,7 @@ describe("nightSummary", () => {
       ev("2026-12-22T17:50:00.000Z", "rejected", "B", { reason: "quality gate failed" })
     ];
     const rich = [
+      ev("2026-12-22T22:58:00.000Z", "sent_back", "C", { reason: "too big" }),
       ev("2026-12-22T23:00:00.000Z", "verified", "C", { ok: true, added: 1, removed: 1 }),
       ev("2026-12-22T23:45:00.000Z", "merged", "C", { pr: 2 })
     ];
@@ -26,8 +27,8 @@ describe("nightSummary", () => {
     expect(text).toContain("# good morning: 2 fixes merged, 1 rejected");
     expect(text).toContain("First event 23:00, last event 05:15 IST (6 h 15 min).");
     expect(text).toContain("- yarl: B was rejected (quality gate failed).\n- yarl: python:S9152 in `a.py` changed 6 lines: read [PR #7](https://github.com/me/yarl/pull/7).");
-    expect(text).toContain("| [yarl](yarl/morning-report.md) | 1 | 1 | 1 | 1 |");
-    expect(text).toContain("| [rich](rich/morning-report.md) | 1 | 0 | 0 | 0 |");
+    expect(text).toContain("| [yarl](yarl/morning-report.md) | 1 | 0 | 1 | 1 | 1 |");
+    expect(text).toContain("| [rich](rich/morning-report.md) | 1 | 1 | 0 | 0 | 0 |");
   });
 
   it("asks for a spot check when nothing stands out", () => {
