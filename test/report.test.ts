@@ -96,6 +96,17 @@ describe("morningReport", () => {
     expect(r).toContain("- Attempt 1 on python:S9152 in `a.py`:9 failed: Error: workflow failed for A.\n");
   });
 
+  it("says when a fix went back to tirion", () => {
+    const r = morningReport(
+      [
+        ev("2026-12-20T18:00:00.000Z", "picked", "A", { rule: "python:S9152", file: "a.py", line: 9 }),
+        ev("2026-12-20T18:01:00.000Z", "sent_back", "A", { reason: "the file lost its final newline" })
+      ],
+      url
+    );
+    expect(r).toContain("- The first fix for python:S9152 in `a.py`:9 went back to Tirion: the file lost its final newline.\n");
+  });
+
   it("says nothing went wrong on a clean night", () => {
     const r = morningReport([ev("2026-12-20T18:00:00.000Z", "boot", "-")], url);
     expect(r).toContain("## merged\n\nNone.");

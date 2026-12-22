@@ -5,7 +5,7 @@ import { functionModel } from "@future-agi/omega-core/testing";
 import { describe, expect, it } from "vitest";
 import type { Exec, ExecResult } from "../src/exec.ts";
 import { Ledger } from "../src/ledger.ts";
-import { checkpointPath, giveUp, loadJob, newJob, runIssue, steps, type Deps } from "../src/night.ts";
+import { checkpointPath, giveUp, jobPath, loadJob, newJob, runIssue, steps, type Deps } from "../src/night.ts";
 import type { GateStatus, SonarIssue } from "../src/sonar.ts";
 
 type World = {
@@ -181,6 +181,37 @@ describe("night workflow", () => {
     d.model = functionModel({ id: "reviewer-model", respond: () => "REJECT: it also changes line 9." });
     expect((await runIssue(d, issue)).rejected).toBe("reviewer: it also changes line 9.");
     expect(count(calls, "gh", "create")).toBe(0);
+  });
+
+  it("sends a rejected fix back to tirion once with the reason and merges the second one", async () => {
+    const { d, calls, ledger } = setup();
+    let n = 0;
+    d.model = functionModel({ id: "reviewer-model", respond: () => (n++ === 0 ? "REJECT: it also changes line 9." : "OK: Good.") });
+    const job = await runIssue(d, issue);
+    expect(job.merged).toBe(true);
+    const prompts = calls.filter((c) => c.cmd === "tirion").map((c) => c.args[c.args.indexOf("--prompt") + 1]);
+    expect(prompts).toHaveLength(2);
+    expect(prompts[0]).not.toContain("sent back");
+    expect(prompts[1]).toContain("your last fix for this issue was sent back: reviewer: it also changes line 9.");
+    const kinds = ledger.read().map((e) => e.kind);
+    expect(kinds).toEqual(["picked", "fixed", "verified", "sent_back", "picked", "fixed", "verified", "pr_opened", "gate", "merged"]);
+    expect(count(calls, "gh", "create")).toBe(1);
+  });
+
+  it("rejects the second bad fix for good", async () => {
+    const { d, calls, ledger } = setup({ numstat: "25\t0\ttests/test_cli.py\n" });
+    expect((await runIssue(d, issue)).rejected).toBe("25 added lines, limit 19");
+    expect(calls.filter((c) => c.cmd === "tirion")).toHaveLength(2);
+    expect(ledger.read().filter((e) => e.kind === "sent_back")).toHaveLength(1);
+    expect(ledger.finished().has(issue.key)).toBe(true);
+  });
+
+  it("starts afresh when the crew died between dropping the checkpoint and the second try", async () => {
+    const { d, ledger } = setup();
+    const job = newJob(d, issue);
+    writeFileSync(jobPath(d.stateDir, issue.key), JSON.stringify({ ...job, rejected: "too big", sentBack: true }));
+    expect((await runIssue(d, issue)).merged).toBe(true);
+    expect(ledger.read().filter((e) => e.kind === "merged")).toHaveLength(1);
   });
 
   it("gives the reviewer the issue and drops OK from the pr note", async () => {

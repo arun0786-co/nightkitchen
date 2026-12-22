@@ -56,6 +56,17 @@ describe("inFlight", () => {
 });
 
 describe("crewLoop", () => {
+  it("logs why a merged fix needed a second try", async () => {
+    const { stateDir, ledger } = setup();
+    const lines: string[] = [];
+    const runIssue = async (i: SonarIssue): Promise<Job> => {
+      ledger.append("merged", i.key, { pr: 7 });
+      return { issue: i, branch: "b", dir: "/w", merged: true, pr: 7, feedback: "too big" };
+    };
+    await crewLoop(opts({ stateDir, ledger, listIssues: async () => [issue("A")], runIssue, exitWhenIdle: true, log: (m) => lines.push(m) }));
+    expect(lines).toContain("A: merged pr 7, on the second try (sent back: too big)");
+  });
+
   it("never sleeps past the deadline", async () => {
     const { stateDir, ledger } = setup();
     let t = 0;
