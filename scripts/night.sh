@@ -36,3 +36,4 @@ for fork in ${@:-none}; do
   done
   node src/cli/report.ts $night $since >> $state/crew.log 2>&1
 done
+node src/cli/summary.ts $night
