@@ -8,8 +8,8 @@ night it takes open SonarQube issues from forks of [httpie](https://github.com/h
 [rich](https://github.com/Textualize/rich), and since December 22 also
 [aiohttp](https://github.com/aio-libs/aiohttp), [multidict](https://github.com/aio-libs/multidict),
 [frozenlist](https://github.com/aio-libs/frozenlist), [propcache](https://github.com/aio-libs/propcache),
-[aiosignal](https://github.com/aio-libs/aiosignal) and [typer](https://github.com/fastapi/typer). It
-has Tirion write each fix, runs the project's tests, opens a pull request, and merges it only when the
+[aiosignal](https://github.com/aio-libs/aiosignal), [typer](https://github.com/fastapi/typer),
+[jinja](https://github.com/pallets/jinja) and [werkzeug](https://github.com/pallets/werkzeug). It has Tirion write each fix, runs the project's tests, opens a pull request, and merges it only when the
 SonarQube quality gate on that pull request passes. The crew runs on Omega: every issue is one Omega workflow run with a checkpoint after each
 step, so you can `kill -9` it at any moment and it picks up where it stopped without doing anything
 twice. In the morning it leaves a report of what merged, what was rejected and why.
