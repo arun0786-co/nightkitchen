@@ -101,14 +101,13 @@ export function morningReport(events: LedgerEvent[], prUrl: (n: number) => strin
   for (const e of events) {
     if (e.kind === "failed") wrong.push(`Attempt ${str(e.detail.attempt)} on ${where(e.issueKey)} failed: ${str(e.detail.error)}.`);
   }
-  if (wrong.length === 0) wrong.push("Nothing.");
+  if (wrong.length === 0) wrong.push("Nothing the crew noticed. Its checks can miss things.");
   for (const w of wrong) lines.push(`- ${w}`);
 
   const big = merged
     .map((e) => ({ pr: Number(e.detail.pr), d: verified.get(e.issueKey) }))
     .filter((x) => Number(x.d?.added) + Number(x.d?.removed) > 2)
-    .sort((a, b) => Number(b.d?.added) + Number(b.d?.removed) - Number(a.d?.added) - Number(a.d?.removed))
-    .slice(0, 3);
+    .sort((a, b) => Number(b.d?.added) + Number(b.d?.removed) - Number(a.d?.added) - Number(a.d?.removed));
   if (big.length > 0) {
     lines.push("", "## check these first", "", "The crew's checks can be wrong. These merged PRs changed more than two lines:", "");
     for (const x of big) lines.push(`- [PR #${x.pr}](${prUrl(x.pr)}): +${str(x.d?.added)} -${str(x.d?.removed)}`);
