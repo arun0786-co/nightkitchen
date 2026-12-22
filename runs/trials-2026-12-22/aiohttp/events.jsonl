@@ -1,0 +1,14 @@
+{"at":"2026-12-22T08:59:28.841Z","kind":"boot","issueKey":"-","detail":{"pid":33693,"until":"2026-12-22T09:00:28.840Z","model":"nvidia/nemotron-3-ultra-550b-a55b"}}
+{"at":"2026-12-22T08:59:31.557Z","kind":"picked","issueKey":"AaKcce0R31aAfOjYK688","detail":{"rule":"python:S9000","file":"tests/test_streams.py","line":1712}}
+{"at":"2026-12-22T09:01:09.121Z","kind":"fixed","issueKey":"AaKcce0R31aAfOjYK688","detail":{"model":"poolside/laguna-xs-2.1","exitCode":0,"summary":"I've converted the `pytest.raises(StopIteration, next, line_iter)` call at line 1710 (now lines 1712-1714) to the context manager form:\n\nChanged `pytest.raises(StopIteration, next, line_iter)` to `with pytest.raises(StopIteration): next(line_iter)`.","resultFile":"/Users/arun/workspace/nightkitchen/state/aiohttp/tirion/AaKcce0R31aAfOjYK688.json"}}
+{"at":"2026-12-22T09:03:16.070Z","kind":"verified","issueKey":"AaKcce0R31aAfOjYK688","detail":{"ok":true,"added":2,"removed":1,"newFailures":[]}}
+{"at":"2026-12-22T09:03:23.609Z","kind":"pr_opened","issueKey":"AaKcce0R31aAfOjYK688","detail":{"pr":1}}
+{"at":"2026-12-22T09:04:57.890Z","kind":"gate","issueKey":"AaKcce0R31aAfOjYK688","detail":{"pr":1,"status":"OK"}}
+{"at":"2026-12-22T09:05:03.453Z","kind":"merged","issueKey":"AaKcce0R31aAfOjYK688","detail":{"pr":1}}
+{"at":"2026-12-22T09:33:29.657Z","kind":"boot","issueKey":"-","detail":{"pid":92139,"until":"2026-12-22T09:34:29.657Z","model":"nvidia/nemotron-3-ultra-550b-a55b"}}
+{"at":"2026-12-22T09:33:33.087Z","kind":"picked","issueKey":"AaKcce0R31aAfOjYK689","detail":{"rule":"python:S9000","file":"tests/test_streams.py","line":1722}}
+{"at":"2026-12-22T09:34:25.032Z","kind":"fixed","issueKey":"AaKcce0R31aAfOjYK689","detail":{"model":"poolside/laguna-xs-2.1","exitCode":0,"summary":"The patch was applied successfully. The code at line 1722 was changed from `pytest.raises(StopIteration, next, chunk_iter)` to the context manager form:\n\nChanged `pytest.raises(StopIteration, next, chunk_iter)` at line 1722 to `with pytest.raises(StopIteration):\\n        next(chunk_iter)`.","resultFile":"/Users/arun/workspace/nightkitchen/state/aiohttp/tirion/AaKcce0R31aAfOjYK689.json"}}
+{"at":"2026-12-22T09:36:26.770Z","kind":"verified","issueKey":"AaKcce0R31aAfOjYK689","detail":{"ok":true,"added":2,"removed":1,"newFailures":[]}}
+{"at":"2026-12-22T09:36:39.748Z","kind":"pr_opened","issueKey":"AaKcce0R31aAfOjYK689","detail":{"pr":2}}
+{"at":"2026-12-22T09:38:12.509Z","kind":"gate","issueKey":"AaKcce0R31aAfOjYK689","detail":{"pr":2,"status":"OK"}}
+{"at":"2026-12-22T09:38:18.132Z","kind":"merged","issueKey":"AaKcce0R31aAfOjYK689","detail":{"pr":2}}

@@ -58,8 +58,8 @@ an issue whose run fails 3 times is rejected too, restarts included (cards 032, 
   runs the fork's test suite, comparing failures against the baseline taken before the night. A
   test run that times out or stops early (any exit code but 0 or 1) is a rejection. So is an edit the
   rule did not ask for: a lost final newline or, for Python rules, a number that was not on the changed
-  lines (card 034a). Run over the 74 fixes merged before it was added, this check flags one, the flawed
-  rich PR #10.
+  lines (card 034a). Run over the 74 fixes merged before it was added (72 up to December
+  21 and 2 trials on the 22nd), this check flags one, the flawed rich PR #10.
 - **review** is an Omega agent (model `NK_REVIEW_MODEL`) that reads the SonarQube issue and the
   diff and answers `OK:` or `REJECT:` with one sentence. A `REJECT` hands the job back to Tirion
   with that sentence; after a second one the issue is rejected before anything is pushed. An answer with
@@ -227,6 +227,7 @@ Gemini reviewed the project late in it; cards 034a to 034d and 035a to 035d come
 - `runs/plugtest-2026-12-22/`: the plug test on the multidict fork with the real services. Three
   `kill -9`s in 13 minutes, 3 PRs merged during it, then 4 in the ledger and 4 on GitHub (one from an
   earlier trial), no duplicates.
+- `runs/trials-2026-12-22/`: ledgers and logs of the first live fixes on the forks added that day.
 
 ### night 1 (2026-12-19, 23:26 to 06:00 IST)
 
@@ -307,7 +308,7 @@ ran 3 hours 42 minutes.
 [One page for the whole night](runs/2026-12-20/README.md) starts with what needs a person. Card 033
 added it afterwards, so night 2's page was made from its ledgers on Dec 22.
 
-### day 3 (2026-12-21, 09:10 to 15:30 IST, idle run on the final code)
+### day 3 (2026-12-21, 09:10 to 15:30 IST, idle run)
 
 The code after card 030 ran on yarl for 6 hours 20 minutes, with night 2's ledger kept. Nothing on
 the allowlist was left, so the crew checked SonarQube every 10 minutes and fixed nothing. A script
