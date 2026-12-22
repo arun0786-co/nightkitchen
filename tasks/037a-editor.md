@@ -40,7 +40,7 @@ export function noteProblem(text: string, facts: Facts): string {
   const missing = ["merged", "rejected", "sent_back", "retries", "first_look"].find((k) => !used.includes(k));
   if (missing !== undefined) return `{${missing}} is missing`;
   if (new Set(used).size < used.length) return "a placeholder is used twice";
-  const word = NUMBER.exec(text.replace(/\{\w+\}/g, ""));
+  const word = NUMBER.exec(text.replace(/\{(\w+)\}/g, ""));
   if (word) return `it says "${word[0]}", use a placeholder or leave it out`;
   if (text.length > 700 || /[<>[\]|#`]|https?:/.test(text)) return "it must be a short plain paragraph";
   return "";
