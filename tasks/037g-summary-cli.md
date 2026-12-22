@@ -1,4 +1,4 @@
-# 037e ask the editor when the page is written
+# 037g ask the editor when the page is written
 
 The page is written first and rewritten with the note, so a slow or broken model costs only the note.
 
@@ -37,12 +37,11 @@ const night = process.argv[2] ?? "";
 ### edit 2: src/cli/summary.ts
 find:
 ```ts
-}
 writeFileSync(join(dir, "README.md"), nightSummary(night, forks));
-console.log(`wrote ${join(dir, "README.md")}`);```
+console.log(`wrote ${join(dir, "README.md")}`);
+```
 replace:
 ```ts
-}
 writeFileSync(join(dir, "README.md"), nightSummary(night, forks));
 console.log(`wrote ${join(dir, "README.md")}`);
 

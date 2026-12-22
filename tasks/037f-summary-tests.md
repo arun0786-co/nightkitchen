@@ -1,6 +1,6 @@
-# 037d tests for card 037c
+# 037f tests for card 037e
 
-Tests for the chart, the table, the facts and the note.
+Tests for the facts and the note.
 
 Make exactly the edits below, in order. Each "find" block occurs exactly once in its file; replace it
 with the "replace" block. Change nothing else. Do not commit.
@@ -24,7 +24,7 @@ replace:
 ```ts
 import { describe, expect, it } from "vitest";
 import type { LedgerEvent } from "../src/ledger.ts";
-import { nightFacts, nightSummary, nightWork } from "../src/summary.ts";
+import { nightFacts, nightSummary } from "../src/summary.ts";
 
 const ev = (at: string, kind: LedgerEvent["kind"], issueKey: string, detail: Record<string, unknown> = {}): LedgerEvent => ({ at, kind, issueKey, detail });
 ```
@@ -34,23 +34,11 @@ find:
 ```ts
     expect(nightSummary("2026-12-22", [{ name: "rich", slug: "me/rich", events }])).toContain("Spot-check a few anyway");
   });
-});```
+});
+```
 replace:
 ```ts
     expect(nightSummary("2026-12-22", [{ name: "rich", slug: "me/rich", events }])).toContain("Spot-check a few anyway");
-  });
-
-  it("draws merges per hour, idle hours included, and names the fixes", () => {
-    const events = [
-      ev("2026-12-22T17:30:00.000Z", "picked", "A", { rule: "python:S9000" }),
-      ev("2026-12-22T17:35:00.000Z", "merged", "A", { pr: 1 }),
-      ev("2026-12-22T19:40:00.000Z", "merged", "B", { pr: 2 })
-    ];
-    const text = nightWork([{ name: "rich", slug: "me/rich", events }]).join("\n");
-    expect(text).toContain('x-axis ["23h", "00h", "01h"]');
-    expect(text).toContain("bar [1, 0, 1]");
-    expect(text).toContain("| 1 | `pytest.raises` call turned into a `with` block | python:S9000 |");
-    expect(nightWork([{ name: "rich", slug: "me/rich", events: [] }])).toEqual([]);
   });
 
   it("gives the editor its facts and quotes its note", () => {
