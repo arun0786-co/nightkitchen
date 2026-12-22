@@ -31,6 +31,19 @@ export function touchesLine(diffU0: string, line: number): boolean {
   return false;
 }
 
+// an edit the rule did not ask for: a lost final newline, or (python rules) a number that was not on the changed lines
+export function strayEdit(diffU0: string, rule: string): string {
+  if (/^\+.*\n\\ No newline/m.test(diffU0) && !/^-.*\n\\ No newline/m.test(diffU0)) return "the file lost its final newline";
+  if (!rule.startsWith("python:")) return "";
+  const numbers = (sign: string) => {
+    const lines = diffU0.split("\n").filter((l) => l.startsWith(sign) && !l.startsWith(sign.repeat(3)));
+    return lines.flatMap((l) => l.slice(1).match(/(?<![\w.])\d[\w.]*|\.\d+\w*/g) ?? []);
+  };
+  const before = new Set(numbers("-"));
+  const added = numbers("+").find((n) => !before.has(n));
+  return added === undefined ? "" : `the fix introduces the number ${added}`;
+}
+
 export function parsePytestFailures(out: string): string[] {
   const ids = new Set<string>();
   for (const line of out.split("\n")) {

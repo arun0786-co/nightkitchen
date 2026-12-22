@@ -1,0 +1,4 @@
+The edit was applied successfully. The TypeScript compiler passed with no errors. The `strayEdit` function has been added to `src/verify.ts`, which:
+
+1. Detects when a diff loses a final newline (shows `\ No newline` after additions but not after removals)
+2. For Python rules, detects when a number is introduced that wasn't on the changed lines (e.g., line count changes in assertions)

@@ -1,0 +1,7 @@
+The edit has been successfully applied to `src/verify.ts`. The new `strayEdit` function has been added between `touchesLine` and `parsePytestFailures`, and TypeScript compilation passes with no errors (`npx tsc --noEmit` exit code: 0).
+
+**Summary of the edit:**
+- Added the `strayEdit` function at line 33 (between `touchesLine` and `parsePytestFailures`)
+- The function checks for two types of unauthorized edits:
+  1. When a file loses its final newline (detected via the `\ No newline` marker in diff)
+  2. When a Python rule fix introduces a new number not present in the original code (extracts numbers from changed lines and checks for additions)
