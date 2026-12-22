@@ -1,4 +1,4 @@
-import { existsSync, mkdirSync, readFileSync, renameSync, writeFileSync } from "node:fs";
+import { existsSync, mkdirSync, readFileSync, renameSync, rmSync, writeFileSync } from "node:fs";
 import { dirname, join, resolve } from "node:path";
 import {
   AgentWorkflowRunner,
@@ -14,7 +14,7 @@ import {
   type ModelProvider
 } from "@future-agi/omega-core";
 import type { Exec } from "./exec.ts";
-import { fixPrompt, parseUses, runFix, type FixResult, type Pin } from "./fixer.ts";
+import { fixPrompt, parseUses, runFix, type FixContext, type FixResult, type Pin } from "./fixer.ts";
 import { commitAndPush, prepareWorktree, removeWorktree, resetWorktree, stagedDiff, type Repo } from "./git.ts";
 import { actionSha, closePr, mergePr, openPr } from "./github.ts";
 import type { Ledger } from "./ledger.ts";
@@ -48,6 +48,8 @@ export type Job = {
   diff?: string;
   pr?: number;
   rejected?: string;
+  sentBack?: boolean;
+  feedback?: string;
   merged?: boolean;
 };
 
@@ -71,8 +73,9 @@ export function loadJob(stateDir: string, key: string): Job {
   return JSON.parse(readFileSync(jobPath(stateDir, key), "utf8")) as Job;
 }
 
-export function newJob(d: Deps, issue: SonarIssue): Job {
+export function newJob(d: Deps, issue: SonarIssue, feedback?: string): Job {
   const job: Job = { issue, branch: `nk/${safe(issue.key)}`, dir: join(d.workRoot, safe(issue.key)) };
+  if (feedback !== undefined) job.feedback = feedback;
   writeAtomic(jobPath(d.stateDir, issue.key), job);
   return job;
 }
