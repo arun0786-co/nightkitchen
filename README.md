@@ -2,21 +2,65 @@
 
 [![Quality gate](https://sonarcloud.io/api/project_badges/measure?project=arun0786-co_nightkitchen&metric=alert_status)](https://sonarcloud.io/project/overview?id=arun0786-co_nightkitchen)
 
-An overnight crew that pays down SonarQube debt in real open-source code while you sleep. Each
-night it takes open SonarQube issues from forks of [httpie](https://github.com/httpie/cli),
-[tqdm](https://github.com/tqdm/tqdm), [yarl](https://github.com/aio-libs/yarl) and
-[rich](https://github.com/Textualize/rich), and since December 22 also
-[aiohttp](https://github.com/aio-libs/aiohttp), [multidict](https://github.com/aio-libs/multidict),
-[frozenlist](https://github.com/aio-libs/frozenlist), [propcache](https://github.com/aio-libs/propcache),
-[aiosignal](https://github.com/aio-libs/aiosignal), [typer](https://github.com/fastapi/typer),
-[jinja](https://github.com/pallets/jinja) and [werkzeug](https://github.com/pallets/werkzeug). It has Tirion write each fix, runs the project's tests, opens a pull request, and merges it only when the
-SonarQube quality gate on that pull request passes. The crew runs on Omega: every issue is one Omega workflow run with a checkpoint after each
-step, so you can `kill -9` it at any moment and it picks up where it stopped without doing anything
-twice. In the morning it leaves a report of what merged, what was rejected and why.
+An overnight crew that pays down SonarQube debt in real open-source code while you sleep.
+
+Each night it takes open SonarQube issues from forks of Python projects such as rich, tqdm, aiohttp, jinja
+and werkzeug. Tirion writes each fix, the project's own tests run, an Omega agent reviews the diff, a pull
+request goes up, and it merges only when the SonarQube quality gate on that pull request passes. Every issue
+is one Omega workflow run with a checkpoint after each step, so you can `kill -9` the crew at any moment and
+it picks up where it stopped without doing anything twice. In the morning it leaves one page that says what
+merged, what was rejected and what to read first.
 
 Built for the WeMakeDevs Night Shift hackathon. This repo is on SonarQube Cloud too
 ([arun0786-co_nightkitchen](https://sonarcloud.io/project/overview?id=arun0786-co_nightkitchen)),
 analysed by CI on every push, and its quality gate on `main` passes.
+
+## results so far
+
+| run | merged | rejected | duplicates | after reading every merged diff |
+|---|---|---|---|---|
+| [night 1](runs/2026-12-19/morning-report.md), Dec 19, httpie | 21 | 2 | 0 | 13 right, 8 wrong: 7 pins on the wrong line, reverted, and 1 empty change |
+| [day runs](runs/2026-12-20-day/morning-report.md), Dec 20, httpie and tqdm | 20 | 1 | 0 | all right |
+| [night 2](runs/2026-12-20/README.md), Dec 20, yarl, rich, tqdm | 30 | 0 | 0 | 29 right, 1 also changed a print format |
+| [idle run](runs/2026-12-21/yarl/crew.log), Dec 21, yarl, `kill -9` twice | 0 | 0 | 0 | nothing was left to fix |
+| [plug test](runs/plugtest-2026-12-22/) and [trials](runs/trials-2026-12-22/), Dec 22, six new forks, `kill -9` three times | 15 | 0 | 0 | all right |
+
+The SonarQube gate had passed all 8 wrong fixes of night 1, which is why verify now checks the flagged line
+itself. [What happened each night](docs/nights.md).
+
+## where to look
+
+| if you want to see | open |
+|---|---|
+| it surviving `kill -9` on your machine, no accounts, 3 minutes | [pull the plug yourself](#pull-the-plug-yourself) |
+| the same test on the real GitHub and SonarQube | [runs/plugtest-2026-12-22](runs/plugtest-2026-12-22/) |
+| the morning report | [runs/2026-12-20/README.md](runs/2026-12-20/README.md) |
+| Tirion fixing real code | [merged PRs on the werkzeug fork](https://github.com/arun0786-co/werkzeug/pulls?q=is%3Apr+is%3Amerged) |
+| the Omega workflow | [`src/night.ts`](src/night.ts) |
+| how Tirion built this repo | [`tasks/`](tasks/) and [`runs/build/`](runs/build/) |
+
+The forks: [httpie](https://github.com/arun0786-co/httpie), [tqdm](https://github.com/arun0786-co/tqdm),
+[yarl](https://github.com/arun0786-co/yarl), [rich](https://github.com/arun0786-co/rich),
+[aiohttp](https://github.com/arun0786-co/aiohttp), [multidict](https://github.com/arun0786-co/multidict),
+[frozenlist](https://github.com/arun0786-co/frozenlist), [propcache](https://github.com/arun0786-co/propcache),
+[aiosignal](https://github.com/arun0786-co/aiosignal), [typer](https://github.com/arun0786-co/typer),
+[jinja](https://github.com/arun0786-co/jinja) and [werkzeug](https://github.com/arun0786-co/werkzeug).
+Nothing was sent to the original projects.
+
+## who does what
+
+| role | runs on | hands over to |
+|---|---|---|
+| picker | plain code | fixer |
+| fixer | Tirion, called from an Omega workflow step | verifier |
+| verifier | an Omega workflow step: diff limits, pytest | reviewer, or back to the fixer with the reason |
+| reviewer | an Omega agent | publisher, or back to the fixer with the reason |
+| publisher | Omega workflow steps: PR, SonarQube gate, merge | the ledger |
+| editor | an Omega agent, once in the morning | you |
+
+The editor writes the opening note of the morning page. It may not write a count itself: it writes
+`{merged}` and code fills in the number from the ledger. A note with its own number in it goes back once
+with the reason, and a second bad one is left out (cards 037a to 037g).
 
 ## how one issue goes through the night
 
@@ -206,12 +250,23 @@ required by hand, as the card says.
 Cards 034a and 034b took Tirion several tries: the small model kept changing one regular expression, and
 the larger one made no edit in 4 minutes. Each wrong result was thrown away and the card run again, with
 034b's pattern made simpler first. Card 035b had six edits and never came out right, so it was split into 035b and 035b2.
-The rejected results are kept as `runs/build/*-rejected*`.
+The rejected results are kept as `runs/build/*-rejected*`. Card 037a's pattern was changed to the form
+Tirion kept writing, which does the same thing, and its first three results are kept as `037a0-rejected-*`.
+Card 037c put 64 new lines into an existing file, failed twice and was split: the chart now has a file of
+its own. In cards 037a to 037g a missing final newline was added by hand where Tirion left it out.
+
+### what SonarQube found in this repo
+
+The first analyses of this repo listed 17 issues, and the gate on `main` failed. Card 013 had Tirion fix the 7
+in `src/`: 3 string sorts without a compare function (typescript:S2871) and 4 reports of a command line
+argument used in a path (tssecurity:S8707). The other 10 were in `scripts/` and the CI file. They closed when
+the analysis moved to CI, which reads `src/` and `test/` only, so SonarQube does not check those scripts now.
+There are 0 open issues.
 
 ### other tools
 
 Tirion is the main tool this was built with. Claude Code helped write the task cards, check Tirion's
-diffs, operate the runs and write the docs, and it made the hand changes listed above. GLM, MiniMax,
+diffs, read the crew's merged fixes, operate the runs and write the docs, and it made the hand changes listed above. GLM, MiniMax,
 Step and Qwen models were asked to propose or criticise the plan before the build, and GLM, GPT and
 Gemini reviewed the project late in it; cards 034a to 034d and 035a to 035d come from that review.
 
@@ -222,104 +277,16 @@ Gemini reviewed the project late in it; cards 034a to 034d and 035a to 035d come
 - `runs/plugtest-2026-12-19-{a,b,c}/`: three pull-the-plug tests. Test a found real bugs: a killed
   crew left its Tirion process running, so up to four ran at once, and a Tirion timeout rejected the
   issue instead of retrying it. Cards 014 to 016 fixed them. Test c ran on the real fork: two
-  `kill -9`s, one PR merged through the SonarQube gate, ledger 1, GitHub 1, no duplicates.
+  `kill -9`s, one PR merged through the SonarQube gate, ledger 1, GitHub 1, no duplicates. In the same test
+  the free model stopped working after the first fix: Tirion failed 20 times and the crew gave up on 6
+  issues after three tries each. The fix step has tried a second model since then.
 
 - `runs/plugtest-2026-12-22/`: the plug test on the multidict fork with the real services. Three
   `kill -9`s in 13 minutes, 3 PRs merged during it, then 4 in the ledger and 4 on GitHub (one from an
   earlier trial), no duplicates.
 - `runs/trials-2026-12-22/`: ledgers and logs of the first live fixes on the forks added that day.
 
-### night 1 (2026-12-19, 23:26 to 06:00 IST)
-
-[Morning report](runs/2026-12-19/morning-report.md). 21 pull requests merged on the fork, each
-through the SonarQube quality gate on the PR. Checking every merged diff the next morning showed
-that 8 of them were wrong, and the gate had passed all 8:
-
-- 7 action pins (#16, #19 to #24) put the commit SHA resolved for the flagged action on a different
-  `uses:` line, mostly `actions/checkout`. The playbook's example line named `actions/checkout`, and
-  the model followed the example. SonarQube does not flag `actions/checkout`, so the gate stayed
-  green, but none of those SHAs exist in the repo they now pointed at, and the workflows would have
-  failed. [PR #25](https://github.com/arun0786-co/httpie/pull/25) reverted them. Card 019 makes
-  verify reject a diff that does not change the flagged line, and reject a pin unless the flagged
-  line ends up as `action@sha`.
-- PR #4 was built on a stale `master`, repeated the change #3 had just merged, and merged with no
-  change at all (the stale-base bug that card 018 fixed during the night).
-
-That leaves 13 correct fixes: 4 Dockerfile `apt-get` installs without recommended packages, 3
-test-code issues, 2 action pins, and 4 small Python fixes in `httpie/` and `docs/`. 2 PRs were
-rejected by the gate, and both rejections were right:
-
-- PR #5 was built on a stale copy of `master` in a reused worktree, and the gate failed on it.
-  This led to card 018: the crew now fetches before resetting a worktree and waits for SonarQube
-  to analyse the latest `master` before picking.
-- PR #11 changed `ADD` to `COPY .` in the Dockerfile, which SonarQube flagged as a new critical
-  issue (docker:S6470).
-
-Open SonarQube issues on the fork went from 56 to 41: SonarQube lists 14 issues closed during the
-night and 1 closed earlier that day by PR #1 from plug test c. The crew was restarted once during the night
-(to load card 018) and resumed from its checkpoint. The audit reports 0 duplicate merges; it counts
-22 merged PRs on GitHub against 21 in the night's ledger because PR #1 is from plug test c. By 02:01
-every issue on the allowlist was done, and the crew idled until 06:00. Its
-[crew log](runs/2026-12-19/crew.log) shows it checking for new issues every 10 minutes until it
-exited at 06:00 with code 0. Because the 00:33 restart was done by hand, the longest stretch of this
-night that nobody touched is 5 hours 26 minutes, 00:33 to 06:00.
-
-### day runs (2026-12-20)
-
-After cards 019 to 021, a 45-minute run on httpie (35 minutes from first to last event) ([report](runs/2026-12-20-day/morning-report.md))
-merged 11 PRs (#26 to #36) with 0 rejections: the 7 pins from PR #25 again, this time each on the
-flagged line with a SHA that exists in that action's own repo (checked with the GitHub API), 2
-test fixes, and the first python:S9152 and python:S4830 fixes. The fork's open SonarQube issues
-went from 41 to 29 (one PR closed two issues). We think none of the 29 has a mechanical fix.
-
-A second run tested several forks in one night: httpie (nothing left, the crew exited at once) and
-then tqdm, analysed from CI ([report](runs/2026-12-20-day/tqdm/morning-report.md)). 9 PRs merged
-in 28 minutes, each after SonarQube analysed that PR's head commit. 1 was rejected: the flagged
-`uses: docker/login-action@v4` on line 128 also appears on line 133, the model's edit missed line
-128, and verify found no change. Card 023 now tells the model to change only line N.
-
-### night 2 (2026-12-20, 23:00 to 02:42 IST)
-
-The code after cards 028 and 029 (the reviewer can now reject) ran on three forks in one launch:
-yarl, then rich, then tqdm. 30 pull requests merged, 0 were rejected, and the audit found 0
-duplicate merges on each fork.
-
-- yarl ([report](runs/2026-12-20/yarl/morning-report.md)): 19 action pins in 150 minutes. Open
-  SonarQube issues went from 51 to 32.
-- rich ([report](runs/2026-12-20/rich/morning-report.md)): 10 in 63 minutes: 4 loop variables that
-  shadowed an outer one renamed, 2 cleanups after `yield` moved into `finally`, 1
-  `next(iter(...))`, 3 action pins. Open issues went from 42 to 32.
-- tqdm ([report](runs/2026-12-20/tqdm/morning-report.md)): 1, the `docker/login-action` pin on
-  line 128 that was rejected on Dec 20. This time the model changed line 128 (card 023).
-  Open issues went from 29 to 28.
-
-Every merged diff was read the next morning. 29 of 30 are right; each of the 23 pins is the commit
-its old tag points to, checked with the GitHub API. rich PR #10 fixed the issue but also changed a
-printed time from `.1f` to `.2f` and dropped the file's final newline. Verify passed it and the
-reviewer said OK, as it did for all 30; it was first under "check these first" in the rich report.
-[PR #11](https://github.com/arun0786-co/rich/pull/11) put both back by hand.
-
-On yarl three workflows failed once (two while waiting for the gate, one at the merge) and merged
-on the next attempt, resumed from the checkpoint with no second fix and no second PR. These are in
-the [crew log](runs/2026-12-20/yarl/crew.log) but not in the report, because the ledger recorded only
-finished steps. Card 030 now writes each failed attempt to the ledger, and the report lists it. With several forks the crew exits when the last one has no work left, so this night
-ran 3 hours 42 minutes.
-
-[One page for the whole night](runs/2026-12-20/README.md) starts with what needs a person. Card 033
-added it afterwards, so night 2's page was made from its ledgers on Dec 22.
-
-### day 3 (2026-12-21, 09:10 to 15:30 IST, idle run)
-
-The code after card 030 ran on yarl for 6 hours 20 minutes, with night 2's ledger kept. Nothing on
-the allowlist was left, so the crew checked SonarQube every 10 minutes and fixed nothing. A script
-sent `kill -9` to the crew's process group at 11:30 and 13:45; each time a new crew was up within
-6 seconds and redid none of night 2's 19 merges. SonarQube or GitHub could not be reached twice
-(10:00 and 15:25, network errors); the crew logged it and tried again on the next check. The
-[crew log](runs/2026-12-21/yarl/crew.log) covers the whole run. The report's window ends at 13:45
-because waiting writes nothing to the ledger. When it ended, the report command wrote into night 2's folder,
-because it named the folder after the first event in the reused ledger; night 2's files were put
-back from git. Card 031 fixed it: `night.sh` now passes the launch date and start time, and the
-report, ledger copy and crew log copy keep only that launch.
+Each night in detail, with what went wrong: [docs/nights.md](docs/nights.md).
 
 ## license
 
