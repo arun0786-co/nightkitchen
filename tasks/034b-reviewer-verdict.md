@@ -66,7 +66,7 @@ replace:
 ```ts
 
     step("publish", "Commit, push and open the pull request.", async (job, note) => {
-      const verdict = /^[\s*_`"]*(OK|REJECT)\b[\s*_`":.]*/i.exec(note);
+      const verdict = /^\W*(OK|REJECT)\b\W*/i.exec(note);
       if (!verdict) return reject(d, job, "the reviewer gave no verdict");
       note = note.slice(verdict[0].length);
       if (verdict[1]?.toUpperCase() === "REJECT") return reject(d, job, `reviewer: ${note}`);
