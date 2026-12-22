@@ -165,7 +165,7 @@ export function steps(d: Deps) {
       const verdict = judgeDiff(stat, job.issue.file);
       if (!verdict.ok) {
         d.ledger.append("verified", job.issue.key, { ok: false, reason: verdict.reason, ...stat });
-        return reject(d, job, verdict.reason);
+        return sendBack(d, job, verdict.reason);
       }
       const line = job.issue.line;
       const diffU0 = (await d.exec("git", ["diff", "--cached", "-U0"], { cwd: job.dir })).stdout;
@@ -178,7 +178,7 @@ export function steps(d: Deps) {
       }
       if (wrong !== "") {
         d.ledger.append("verified", job.issue.key, { ok: false, reason: wrong, ...stat });
-        return reject(d, job, wrong);
+        return sendBack(d, job, wrong);
       }
       const t = await d.exec(d.python, ["-m", "pytest", "-q", "-rfE", "-p", "no:cacheprovider"], { cwd: job.dir, timeoutMs: 600_000 });
       if (t.code !== 0 && t.code !== 1) {
@@ -187,7 +187,7 @@ export function steps(d: Deps) {
       }
       const fresh = newFailures(d.baseline, parsePytestFailures(t.stdout));
       d.ledger.append("verified", job.issue.key, { ok: fresh.length === 0, added: stat.added, removed: stat.removed, newFailures: fresh });
-      if (fresh.length > 0) return reject(d, job, `new test failures: ${fresh.join(", ")}`);
+      if (fresh.length > 0) return sendBack(d, job, `new test failures: ${fresh.join(", ")}`);
       job.diff = (await d.exec("git", ["diff", "--cached"], { cwd: job.dir })).stdout.slice(0, 4000);
       save(d, job);
       return `SonarQube issue ${job.issue.rule} on line ${line ?? "?"} of ${job.issue.file}: ${job.issue.message}\n\n${job.diff}`;
@@ -197,7 +197,7 @@ export function steps(d: Deps) {
       const verdict = /^\W*(OK|REJECT)\b\W*/i.exec(note);
       if (!verdict) return reject(d, job, "the reviewer gave no verdict");
       note = note.slice(verdict[0].length);
-      if (verdict[1]?.toUpperCase() === "REJECT") return reject(d, job, `reviewer: ${note}`);
+      if (verdict[1]?.toUpperCase() === "REJECT") return sendBack(d, job, `reviewer: ${note}`);
       await commitAndPush(d.exec, job.dir, job.branch, `fix ${job.issue.rule} in ${job.issue.file}`);
       const body = [
         `Fixes SonarQube issue \`${job.issue.key}\` (${job.issue.rule}): ${job.issue.message}`,
@@ -287,9 +287,17 @@ export function runner(d: Deps, key: string): AgentWorkflowRunner {
 }
 
 export async function runIssue(d: Deps, issue: SonarIssue): Promise<Job> {
+  const job = await runOnce(d, issue);
+  if (!job.sentBack) return job;
+  // the checkpoint goes first: a crash here starts the issue afresh, never a new job on an old checkpoint
+  rmSync(checkpointPath(d.stateDir, issue.key), { force: true });
+  return runOnce(d, issue, job.rejected);
+}
+
+async function runOnce(d: Deps, issue: SonarIssue, feedback?: string): Promise<Job> {
   const cp = checkpointPath(d.stateDir, issue.key);
   const resuming = existsSync(cp) && existsSync(jobPath(d.stateDir, issue.key));
-  if (!resuming) newJob(d, issue);
+  if (!resuming) newJob(d, issue, feedback);
   const r = runner(d, issue.key);
   const result = resuming
     ? await r.resume(nightWorkflow(d.model), { input: { key: issue.key } }, { checkpoint: JSON.parse(readFileSync(cp, "utf8")) })
