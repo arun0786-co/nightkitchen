@@ -65,7 +65,8 @@ export async function crewLoop(o: LoopOptions): Promise<{ merged: number; reject
       const job = await o.runIssue(issue);
       if (job.merged) merged++;
       if (job.rejected !== undefined) rejected++;
-      o.log(`${issue.key}: ${job.merged ? `merged pr ${job.pr}` : `rejected: ${job.rejected}`}`);
+      const again = job.feedback === undefined ? "" : `, on the second try (sent back: ${job.feedback})`;
+      o.log(`${issue.key}: ${job.merged ? `merged pr ${job.pr}` : `rejected: ${job.rejected}`}${again}`);
     } catch (err) {
       const n = (failures.get(issue.key) ?? 0) + 1;
       failures.set(issue.key, n);

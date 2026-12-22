@@ -101,6 +101,9 @@ export function morningReport(events: LedgerEvent[], prUrl: (n: number) => strin
   for (const e of events) {
     if (e.kind === "failed") wrong.push(`Attempt ${str(e.detail.attempt)} on ${where(e.issueKey)} failed: ${str(e.detail.error)}.`);
   }
+  for (const e of events) {
+    if (e.kind === "sent_back") wrong.push(`The first fix for ${where(e.issueKey)} went back to Tirion: ${str(e.detail.reason)}.`);
+  }
   if (wrong.length === 0) wrong.push("Nothing the crew noticed. Its checks can miss things.");
   for (const w of wrong) lines.push(`- ${w}`);
 
