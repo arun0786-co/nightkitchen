@@ -35,6 +35,8 @@ export type LoopOptions = {
 export async function crewLoop(o: LoopOptions): Promise<{ merged: number; rejected: number }> {
   const maxFailures = o.maxFailures ?? 3;
   const failures = new Map<string, number>();
+  // count attempts that failed before a restart too, so a crash does not reset the limit
+  for (const e of o.ledger.read()) if (e.kind === "failed") failures.set(e.issueKey, (failures.get(e.issueKey) ?? 0) + 1);
   const pause = (ms: number) => o.sleep(Math.min(ms, Math.max(0, o.until.getTime() - o.now().getTime())));
   let merged = 0;
   let rejected = 0;

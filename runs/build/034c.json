@@ -1,0 +1,517 @@
+{
+  "schema_version": 1,
+  "session_id": "sess_712727cc07df74c9",
+  "outcome": {
+    "status": "completed"
+  },
+  "exit_code": 0,
+  "exit_classification": "success",
+  "turn_ids": [
+    "turn-1"
+  ],
+  "final_text": "The edit was applied successfully. The TypeScript compiler passed with no errors. The change adds a loop that reads the ledger and counts previous failed attempts before the restart, ensuring that a crash doesn't reset the three-attempt limit.\n\n**Summary:**\n- Added comment: `// count attempts that failed before a restart too, so a crash does not reset the limit`\n- Added loop: `for (const e of o.ledger.read()) if (e.kind === \"failed\") failures.set(e.issueKey, (failures.get(e.issueKey) ?? 0) + 1);`\n\nThis initializes the `failures` map with counts from the ledger, so previous failed attempts recorded before a crash/restart are counted toward the `maxFailures` limit.",
+  "stop_reason": "end_turn",
+  "tools": {
+    "calls": 4,
+    "successes": 3,
+    "errors": 1,
+    "denials": 0
+  },
+  "permissions": {
+    "mode": "auto-approve-ask",
+    "auto_approved": 0,
+    "denied": 0
+  },
+  "usage": {
+    "pricing_status": [
+      {
+        "provider": "openai_compatible",
+        "provider_profile": "openai_compatible",
+        "model": "poolside/laguna-xs-2.1",
+        "pricing": {
+          "origin": "unattributed",
+          "estimate_only": false,
+          "accounting_unavailable": true
+        },
+        "unpriced_reason": "the response has no provider bill or complete usable rate",
+        "accounting_available": false,
+        "pin_rate_config_path": [
+          "base_model_facts",
+          "openai_compatible:poolside/laguna-xs-2.1"
+        ]
+      }
+    ],
+    "turn": {
+      "input_tokens": 55358,
+      "output_tokens": 628,
+      "reasoning_output_tokens": 0,
+      "cached_input_tokens": 40624,
+      "cache_write_input_tokens": null,
+      "estimated_usd_micros": null,
+      "pricing": [
+        {
+          "origin": "unattributed",
+          "estimate_only": false,
+          "accounting_unavailable": true
+        }
+      ],
+      "unpriced_provider_calls": 4,
+      "pricing_coverage_unknown": true,
+      "provider_request_attempts": 5,
+      "failed_provider_requests": 1,
+      "provider_tool_items_raw": 3,
+      "provider_tool_calls_effective": 3,
+      "provider_requests": [
+        {
+          "process_scope_id": "3ed2e63f9865ad787260489e476aef03",
+          "sequence": 1,
+          "logical_request_sequence": 1,
+          "attempt": 1,
+          "lane": "task",
+          "requested_provider": "openai_compatible",
+          "provider_profile": "openai_compatible",
+          "requested_model": "poolside/laguna-xs-2.1",
+          "wire_protocol": "open_ai_chat_completions",
+          "requested_service_tier": "standard",
+          "served_model": "poolside/laguna-xs-2.1",
+          "dispatch_evidence": "transport_dispatch",
+          "response_accepted": true,
+          "settlement": "settled",
+          "usage_authority": "provider_reported",
+          "input_tokens": 13080,
+          "cached_input_tokens": 0,
+          "output_tokens": 120,
+          "reasoning_output_tokens": 0,
+          "estimated_input_tokens": 14965,
+          "gate_input_tokens": 10971,
+          "context_limit_unavailable_reason": "raw_context_window_unknown",
+          "requested_output_tokens": 32000,
+          "pricing": [
+            {
+              "origin": "unattributed",
+              "estimate_only": false,
+              "accounting_unavailable": true
+            }
+          ],
+          "cost_unavailable_reason": "pricing_unavailable",
+          "service_tier": "standard",
+          "service_tier_source": "requested",
+          "provider_tool_items_raw": 1,
+          "provider_tool_calls_effective": 1
+        },
+        {
+          "process_scope_id": "3ed2e63f9865ad787260489e476aef03",
+          "sequence": 2,
+          "logical_request_sequence": 2,
+          "attempt": 1,
+          "lane": "task",
+          "requested_provider": "openai_compatible",
+          "provider_profile": "openai_compatible",
+          "requested_model": "poolside/laguna-xs-2.1",
+          "wire_protocol": "open_ai_chat_completions",
+          "requested_service_tier": "standard",
+          "served_model": "poolside/laguna-xs-2.1",
+          "dispatch_evidence": "transport_dispatch",
+          "response_accepted": true,
+          "settlement": "settled",
+          "usage_authority": "provider_reported",
+          "input_tokens": 13256,
+          "cached_input_tokens": 13072,
+          "output_tokens": 41,
+          "reasoning_output_tokens": 0,
+          "estimated_input_tokens": 13293,
+          "gate_input_tokens": 13189,
+          "context_limit_unavailable_reason": "raw_context_window_unknown",
+          "requested_output_tokens": 32000,
+          "pricing": [
+            {
+              "origin": "unattributed",
+              "estimate_only": false,
+              "accounting_unavailable": true
+            }
+          ],
+          "cost_unavailable_reason": "pricing_unavailable",
+          "service_tier": "standard",
+          "service_tier_source": "requested",
+          "provider_tool_items_raw": 1,
+          "provider_tool_calls_effective": 1
+        },
+        {
+          "process_scope_id": "3ed2e63f9865ad787260489e476aef03",
+          "sequence": 3,
+          "logical_request_sequence": 3,
+          "attempt": 1,
+          "lane": "task",
+          "requested_provider": "openai_compatible",
+          "provider_profile": "openai_compatible",
+          "requested_model": "poolside/laguna-xs-2.1",
+          "wire_protocol": "open_ai_chat_completions",
+          "requested_service_tier": "standard",
+          "served_model": "poolside/laguna-xs-2.1",
+          "dispatch_evidence": "transport_dispatch",
+          "response_accepted": true,
+          "settlement": "settled",
+          "usage_authority": "provider_reported",
+          "input_tokens": 14320,
+          "cached_input_tokens": 13248,
+          "output_tokens": 312,
+          "reasoning_output_tokens": 0,
+          "estimated_input_tokens": 14213,
+          "gate_input_tokens": 14111,
+          "context_limit_unavailable_reason": "raw_context_window_unknown",
+          "requested_output_tokens": 32000,
+          "pricing": [
+            {
+              "origin": "unattributed",
+              "estimate_only": false,
+              "accounting_unavailable": true
+            }
+          ],
+          "cost_unavailable_reason": "pricing_unavailable",
+          "service_tier": "standard",
+          "service_tier_source": "requested",
+          "provider_tool_items_raw": 1,
+          "provider_tool_calls_effective": 1
+        },
+        {
+          "process_scope_id": "3ed2e63f9865ad787260489e476aef03",
+          "sequence": 4,
+          "logical_request_sequence": 4,
+          "attempt": 1,
+          "lane": "task",
+          "requested_provider": "openai_compatible",
+          "provider_profile": "openai_compatible",
+          "requested_model": "poolside/laguna-xs-2.1",
+          "wire_protocol": "open_ai_chat_completions",
+          "requested_service_tier": "standard",
+          "dispatch_evidence": "transport_dispatch",
+          "failure_phase": "send",
+          "failure_kind": "transport",
+          "failure_retryability": "terminal",
+          "settlement": "retried",
+          "usage_authority": "unavailable",
+          "usage_unavailable_reason": "attempt_not_accepted",
+          "estimated_input_tokens": 14756,
+          "gate_input_tokens": 14626,
+          "context_limit_unavailable_reason": "raw_context_window_unknown",
+          "requested_output_tokens": 32000,
+          "cost_unavailable_reason": "pricing_unavailable",
+          "service_tier": "standard",
+          "service_tier_source": "requested"
+        },
+        {
+          "process_scope_id": "3ed2e63f9865ad787260489e476aef03",
+          "sequence": 5,
+          "logical_request_sequence": 4,
+          "attempt": 2,
+          "lane": "task",
+          "requested_provider": "openai_compatible",
+          "provider_profile": "openai_compatible",
+          "requested_model": "poolside/laguna-xs-2.1",
+          "wire_protocol": "open_ai_chat_completions",
+          "requested_service_tier": "standard",
+          "served_model": "poolside/laguna-xs-2.1",
+          "retry_of_sequence": 4,
+          "retry_reason": "stream_reconnect",
+          "dispatch_evidence": "transport_dispatch",
+          "response_accepted": true,
+          "settlement": "settled",
+          "usage_authority": "provider_reported",
+          "input_tokens": 14702,
+          "cached_input_tokens": 14304,
+          "output_tokens": 155,
+          "reasoning_output_tokens": 0,
+          "estimated_input_tokens": 14756,
+          "gate_input_tokens": 14626,
+          "context_limit_unavailable_reason": "raw_context_window_unknown",
+          "requested_output_tokens": 32000,
+          "pricing": [
+            {
+              "origin": "unattributed",
+              "estimate_only": false,
+              "accounting_unavailable": true
+            }
+          ],
+          "cost_unavailable_reason": "pricing_unavailable",
+          "service_tier": "standard",
+          "service_tier_source": "requested"
+        }
+      ]
+    },
+    "session": {
+      "input_tokens": 60927,
+      "output_tokens": 775,
+      "reasoning_output_tokens": 0,
+      "cached_input_tokens": 43376,
+      "cache_write_input_tokens": null,
+      "estimated_usd_micros": null,
+      "pricing": [
+        {
+          "origin": "unattributed",
+          "estimate_only": false,
+          "accounting_unavailable": true
+        }
+      ],
+      "unpriced_provider_calls": 6,
+      "pricing_coverage_unknown": true,
+      "provider_request_attempts": 7,
+      "failed_provider_requests": 1,
+      "provider_tool_items_raw": 3,
+      "provider_tool_calls_effective": 3,
+      "provider_requests": [
+        {
+          "process_scope_id": "3ed2e63f9865ad787260489e476aef03",
+          "sequence": 1,
+          "logical_request_sequence": 1,
+          "attempt": 1,
+          "lane": "task",
+          "requested_provider": "openai_compatible",
+          "provider_profile": "openai_compatible",
+          "requested_model": "poolside/laguna-xs-2.1",
+          "wire_protocol": "open_ai_chat_completions",
+          "requested_service_tier": "standard",
+          "served_model": "poolside/laguna-xs-2.1",
+          "dispatch_evidence": "transport_dispatch",
+          "response_accepted": true,
+          "settlement": "settled",
+          "usage_authority": "provider_reported",
+          "input_tokens": 13080,
+          "cached_input_tokens": 0,
+          "output_tokens": 120,
+          "reasoning_output_tokens": 0,
+          "estimated_input_tokens": 14965,
+          "gate_input_tokens": 10971,
+          "context_limit_unavailable_reason": "raw_context_window_unknown",
+          "requested_output_tokens": 32000,
+          "pricing": [
+            {
+              "origin": "unattributed",
+              "estimate_only": false,
+              "accounting_unavailable": true
+            }
+          ],
+          "cost_unavailable_reason": "pricing_unavailable",
+          "service_tier": "standard",
+          "service_tier_source": "requested",
+          "provider_tool_items_raw": 1,
+          "provider_tool_calls_effective": 1
+        },
+        {
+          "process_scope_id": "3ed2e63f9865ad787260489e476aef03",
+          "sequence": 2,
+          "logical_request_sequence": 2,
+          "attempt": 1,
+          "lane": "task",
+          "requested_provider": "openai_compatible",
+          "provider_profile": "openai_compatible",
+          "requested_model": "poolside/laguna-xs-2.1",
+          "wire_protocol": "open_ai_chat_completions",
+          "requested_service_tier": "standard",
+          "served_model": "poolside/laguna-xs-2.1",
+          "dispatch_evidence": "transport_dispatch",
+          "response_accepted": true,
+          "settlement": "settled",
+          "usage_authority": "provider_reported",
+          "input_tokens": 13256,
+          "cached_input_tokens": 13072,
+          "output_tokens": 41,
+          "reasoning_output_tokens": 0,
+          "estimated_input_tokens": 13293,
+          "gate_input_tokens": 13189,
+          "context_limit_unavailable_reason": "raw_context_window_unknown",
+          "requested_output_tokens": 32000,
+          "pricing": [
+            {
+              "origin": "unattributed",
+              "estimate_only": false,
+              "accounting_unavailable": true
+            }
+          ],
+          "cost_unavailable_reason": "pricing_unavailable",
+          "service_tier": "standard",
+          "service_tier_source": "requested",
+          "provider_tool_items_raw": 1,
+          "provider_tool_calls_effective": 1
+        },
+        {
+          "process_scope_id": "3ed2e63f9865ad787260489e476aef03",
+          "sequence": 3,
+          "logical_request_sequence": 3,
+          "attempt": 1,
+          "lane": "task",
+          "requested_provider": "openai_compatible",
+          "provider_profile": "openai_compatible",
+          "requested_model": "poolside/laguna-xs-2.1",
+          "wire_protocol": "open_ai_chat_completions",
+          "requested_service_tier": "standard",
+          "served_model": "poolside/laguna-xs-2.1",
+          "dispatch_evidence": "transport_dispatch",
+          "response_accepted": true,
+          "settlement": "settled",
+          "usage_authority": "provider_reported",
+          "input_tokens": 14320,
+          "cached_input_tokens": 13248,
+          "output_tokens": 312,
+          "reasoning_output_tokens": 0,
+          "estimated_input_tokens": 14213,
+          "gate_input_tokens": 14111,
+          "context_limit_unavailable_reason": "raw_context_window_unknown",
+          "requested_output_tokens": 32000,
+          "pricing": [
+            {
+              "origin": "unattributed",
+              "estimate_only": false,
+              "accounting_unavailable": true
+            }
+          ],
+          "cost_unavailable_reason": "pricing_unavailable",
+          "service_tier": "standard",
+          "service_tier_source": "requested",
+          "provider_tool_items_raw": 1,
+          "provider_tool_calls_effective": 1
+        },
+        {
+          "process_scope_id": "3ed2e63f9865ad787260489e476aef03",
+          "sequence": 4,
+          "logical_request_sequence": 4,
+          "attempt": 1,
+          "lane": "task",
+          "requested_provider": "openai_compatible",
+          "provider_profile": "openai_compatible",
+          "requested_model": "poolside/laguna-xs-2.1",
+          "wire_protocol": "open_ai_chat_completions",
+          "requested_service_tier": "standard",
+          "dispatch_evidence": "transport_dispatch",
+          "failure_phase": "send",
+          "failure_kind": "transport",
+          "failure_retryability": "terminal",
+          "settlement": "retried",
+          "usage_authority": "unavailable",
+          "usage_unavailable_reason": "attempt_not_accepted",
+          "estimated_input_tokens": 14756,
+          "gate_input_tokens": 14626,
+          "context_limit_unavailable_reason": "raw_context_window_unknown",
+          "requested_output_tokens": 32000,
+          "cost_unavailable_reason": "pricing_unavailable",
+          "service_tier": "standard",
+          "service_tier_source": "requested"
+        },
+        {
+          "process_scope_id": "3ed2e63f9865ad787260489e476aef03",
+          "sequence": 5,
+          "logical_request_sequence": 4,
+          "attempt": 2,
+          "lane": "task",
+          "requested_provider": "openai_compatible",
+          "provider_profile": "openai_compatible",
+          "requested_model": "poolside/laguna-xs-2.1",
+          "wire_protocol": "open_ai_chat_completions",
+          "requested_service_tier": "standard",
+          "served_model": "poolside/laguna-xs-2.1",
+          "retry_of_sequence": 4,
+          "retry_reason": "stream_reconnect",
+          "dispatch_evidence": "transport_dispatch",
+          "response_accepted": true,
+          "settlement": "settled",
+          "usage_authority": "provider_reported",
+          "input_tokens": 14702,
+          "cached_input_tokens": 14304,
+          "output_tokens": 155,
+          "reasoning_output_tokens": 0,
+          "estimated_input_tokens": 14756,
+          "gate_input_tokens": 14626,
+          "context_limit_unavailable_reason": "raw_context_window_unknown",
+          "requested_output_tokens": 32000,
+          "pricing": [
+            {
+              "origin": "unattributed",
+              "estimate_only": false,
+              "accounting_unavailable": true
+            }
+          ],
+          "cost_unavailable_reason": "pricing_unavailable",
+          "service_tier": "standard",
+          "service_tier_source": "requested"
+        },
+        {
+          "process_scope_id": "3ed2e63f9865ad787260489e476aef03",
+          "sequence": 6,
+          "logical_request_sequence": 5,
+          "attempt": 1,
+          "lane": "memory_extraction",
+          "requested_provider": "openai_compatible",
+          "provider_profile": "openai_compatible",
+          "requested_model": "poolside/laguna-xs-2.1",
+          "wire_protocol": "open_ai_chat_completions",
+          "requested_service_tier": "standard",
+          "served_model": "poolside/laguna-xs-2.1",
+          "dispatch_evidence": "transport_dispatch",
+          "response_accepted": true,
+          "settlement": "settled",
+          "usage_authority": "provider_reported",
+          "input_tokens": 2763,
+          "cached_input_tokens": 0,
+          "output_tokens": 145,
+          "reasoning_output_tokens": 0,
+          "estimated_input_tokens": 2928,
+          "context_limit_unavailable_reason": "raw_context_window_unknown",
+          "requested_output_tokens": 2048,
+          "pricing": [
+            {
+              "origin": "unattributed",
+              "estimate_only": false,
+              "accounting_unavailable": true
+            }
+          ],
+          "cost_unavailable_reason": "pricing_unavailable",
+          "service_tier": "standard",
+          "service_tier_source": "requested"
+        },
+        {
+          "process_scope_id": "3ed2e63f9865ad787260489e476aef03",
+          "sequence": 7,
+          "logical_request_sequence": 6,
+          "attempt": 1,
+          "lane": "memory_extraction",
+          "requested_provider": "openai_compatible",
+          "provider_profile": "openai_compatible",
+          "requested_model": "poolside/laguna-xs-2.1",
+          "wire_protocol": "open_ai_chat_completions",
+          "requested_service_tier": "standard",
+          "served_model": "poolside/laguna-xs-2.1",
+          "dispatch_evidence": "transport_dispatch",
+          "response_accepted": true,
+          "settlement": "settled",
+          "usage_authority": "provider_reported",
+          "input_tokens": 2806,
+          "cached_input_tokens": 2752,
+          "output_tokens": 2,
+          "reasoning_output_tokens": 0,
+          "estimated_input_tokens": 2990,
+          "context_limit_unavailable_reason": "raw_context_window_unknown",
+          "requested_output_tokens": 2048,
+          "pricing": [
+            {
+              "origin": "unattributed",
+              "estimate_only": false,
+              "accounting_unavailable": true
+            }
+          ],
+          "cost_unavailable_reason": "pricing_unavailable",
+          "service_tier": "standard",
+          "service_tier_source": "requested"
+        }
+      ]
+    }
+  },
+  "provider": "openai_compatible",
+  "configured_model": "poolside/laguna-xs-2.1",
+  "effective_model": "poolside/laguna-xs-2.1",
+  "memory_extraction_route": {
+    "provider": "openai_compatible",
+    "model": "poolside/laguna-xs-2.1"
+  },
+  "model_steps": 4,
+  "sandbox_degraded": false,
+  "approval_bypass": true
+}
