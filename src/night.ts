@@ -19,7 +19,7 @@ import { commitAndPush, prepareWorktree, removeWorktree, resetWorktree, stagedDi
 import { actionSha, closePr, mergePr, openPr } from "./github.ts";
 import type { Ledger } from "./ledger.ts";
 import type { GateStatus, SonarIssue } from "./sonar.ts";
-import { judgeDiff, newFailures, parsePytestFailures, touchesLine } from "./verify.ts";
+import { judgeDiff, newFailures, parsePytestFailures, strayEdit, touchesLine } from "./verify.ts";
 
 export type Deps = {
   exec: Exec;
@@ -151,8 +151,9 @@ export function steps(d: Deps) {
         return reject(d, job, verdict.reason);
       }
       const line = job.issue.line;
-      let wrong = "";
-      if (line !== null && !touchesLine((await d.exec("git", ["diff", "--cached", "-U0"], { cwd: job.dir })).stdout, line)) {
+      const diffU0 = (await d.exec("git", ["diff", "--cached", "-U0"], { cwd: job.dir })).stdout;
+      let wrong = strayEdit(diffU0, job.issue.rule);
+      if (line !== null && !touchesLine(diffU0, line)) {
         wrong = `the diff does not change line ${line}`;
       } else if (job.pin !== undefined) {
         const now = parseUses(readFileSync(join(job.dir, job.issue.file), "utf8"), line ?? 0);
@@ -176,9 +177,10 @@ export function steps(d: Deps) {
     }),
 
     step("publish", "Commit, push and open the pull request.", async (job, note) => {
-      const verdict = /^\s*(OK|REJECT)\b:?\s*/i.exec(note);
-      if (verdict?.[1]?.toUpperCase() === "REJECT") return reject(d, job, `reviewer: ${note.slice(verdict[0].length)}`);
-      if (verdict) note = note.slice(verdict[0].length);
+      const verdict = /^\W*(OK|REJECT)\b\W*/i.exec(note);
+      if (!verdict) return reject(d, job, "the reviewer gave no verdict");
+      note = note.slice(verdict[0].length);
+      if (verdict[1]?.toUpperCase() === "REJECT") return reject(d, job, `reviewer: ${note}`);
       await commitAndPush(d.exec, job.dir, job.branch, `fix ${job.issue.rule} in ${job.issue.file}`);
       const body = [
         `Fixes SonarQube issue \`${job.issue.key}\` (${job.issue.rule}): ${job.issue.message}`,
