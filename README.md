@@ -26,7 +26,7 @@ SonarQube issues (fork)          one Omega workflow run per issue, checkpoint af
                                           pytest vs                               the PR)
                                           baseline)
         any step can reject: the PR is closed, the worktree removed, the reason logged
-        an issue whose run fails 3 times is rejected the same way (card 032)
+        an issue whose run fails 3 times is rejected the same way, restarts included (cards 032, 034c)
 ```
 
 - **picker** takes only rules on an allowlist where a fix is a few mechanical lines
@@ -40,10 +40,13 @@ SonarQube issues (fork)          one Omega workflow run per issue, checkpoint af
   resetting the worktree between tries, and logs which model made the fix.
 - **verify** rejects a change that touches another file or adds or removes more than 19 lines, and
   runs the fork's test suite, comparing failures against the baseline taken before the night. A
-  test run that times out or stops early (any exit code but 0 or 1) is a rejection.
+  test run that times out or stops early (any exit code but 0 or 1) is a rejection. So is an edit the
+  rule did not ask for: a lost final newline or, for Python rules, a number that was not on the changed
+  lines (card 034a). Run over the 74 fixes merged before it was added, this check flags one, the flawed
+  rich PR #10.
 - **review** is an Omega agent (model `NK_REVIEW_MODEL`) that reads the SonarQube issue and the
   diff and answers `OK:` or `REJECT:` with one sentence. A `REJECT` stops the job before anything is
-  pushed; the `OK` sentence goes into the PR description. Before turning this on we gave laguna 8
+  pushed, and so does an answer with no verdict; the `OK` sentence goes into the PR description. Before turning this on we gave laguna 8
   earlier PRs. It said OK to the 6 correct ones, and also to two of night 1's wrong pins (#19, #20),
   which verify now rejects. Verify stays the main check, and the reviewer is a second one.
 - **gate** polls `api/qualitygates/project_status?pullRequest=N`; anything but `OK` rejects.
@@ -59,7 +62,8 @@ one that was killed halfway, and the plug test kills the crew halfway.
 
 ### in 3 minutes, with no accounts
 
-Needs Node 22.18+, git, Python 3, zsh and perl (all preinstalled on macOS).
+Needs Node 22.18+, git, Python 3, zsh and perl. On a Mac with the Xcode command line tools, only Node has
+to be installed.
 
 ```sh
 git clone https://github.com/arun0786-co/nightkitchen && cd nightkitchen
@@ -87,6 +91,8 @@ one per issue. The morning report of the run is in `runs/<date>/sandbox/morning-
 run is in [runs/plugtest-sandbox-2026-12-20.txt](runs/plugtest-sandbox-2026-12-20.txt).
 
 ### against the real services
+
+This needs the setup in [run it](#run-it) first.
 
 ```sh
 KILLS=3 MINUTES=30 npm run plugtest
@@ -179,11 +185,16 @@ tab into the code as indentation and dropped test assertions) and was split into
 `giveUp` optional; its commit was redone as card 032a without the test edit, and `giveUp` was made
 required by hand, as the card says.
 
+Cards 034a and 034b took Tirion several tries: the small model kept changing one regular expression, and
+the larger one made no edit in 4 minutes. Each wrong result was thrown away and the card run again, with
+034b's pattern made simpler first. The rejected results are kept as `runs/build/034*-rejected*`.
+
 ### other tools
 
 Tirion is the main tool this was built with. Claude Code helped write the task cards, check Tirion's
 diffs, operate the runs and write the docs, and it made the hand changes listed above. GLM, MiniMax,
-Step and Qwen models were asked to propose or criticise the plan before the build, and GLM reviewed the code late in it.
+Step and Qwen models were asked to propose or criticise the plan before the build, and GLM, GPT and
+Gemini reviewed the project late in it; cards 034a to 034d come from that review.
 
 ## evidence
 
@@ -193,6 +204,10 @@ Step and Qwen models were asked to propose or criticise the plan before the buil
   crew left its Tirion process running, so up to four ran at once, and a Tirion timeout rejected the
   issue instead of retrying it. Cards 014 to 016 fixed them. Test c ran on the real fork: two
   `kill -9`s, one PR merged through the SonarQube gate, ledger 1, GitHub 1, no duplicates.
+
+- `runs/plugtest-2026-12-22/`: the plug test on the multidict fork with the real services. Three
+  `kill -9`s in 13 minutes, 3 PRs merged during it, then 4 in the ledger and 4 on GitHub (one from an
+  earlier trial), no duplicates.
 
 ### night 1 (2026-12-19, 23:26 to 06:00 IST)
 
