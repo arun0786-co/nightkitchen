@@ -5,9 +5,12 @@
 An overnight crew that pays down SonarQube debt in real open-source code while you sleep. Each
 night it takes open SonarQube issues from forks of [httpie](https://github.com/httpie/cli),
 [tqdm](https://github.com/tqdm/tqdm), [yarl](https://github.com/aio-libs/yarl) and
-[rich](https://github.com/Textualize/rich), has Tirion write each fix, runs the project's tests,
-opens a pull request, and merges it only when the SonarQube quality gate on that pull request
-passes. The crew runs on Omega: every issue is one Omega workflow run with a checkpoint after each
+[rich](https://github.com/Textualize/rich), and since December 22 also
+[aiohttp](https://github.com/aio-libs/aiohttp), [multidict](https://github.com/aio-libs/multidict),
+[frozenlist](https://github.com/aio-libs/frozenlist), [propcache](https://github.com/aio-libs/propcache),
+[aiosignal](https://github.com/aio-libs/aiosignal) and [typer](https://github.com/fastapi/typer). It
+has Tirion write each fix, runs the project's tests, opens a pull request, and merges it only when the
+SonarQube quality gate on that pull request passes. The crew runs on Omega: every issue is one Omega workflow run with a checkpoint after each
 step, so you can `kill -9` it at any moment and it picks up where it stopped without doing anything
 twice. In the morning it leaves a report of what merged, what was rejected and why.
 
@@ -24,11 +27,11 @@ one SonarQube issue = one Omega workflow run, checkpoint after every step
     |
   prepare   a fresh git worktree
     |
-  fix       Tirion, headless
-    |
-  verify    one file, <=19 lines, pytest against the baseline
-    |
-  review    an Omega agent answers OK or REJECT
+  fix       Tirion, headless  <-------------------------+
+    |                                                   |  sent back once,
+  verify    one file, <=19 lines, pytest vs baseline ---+  with the reason
+    |                                                   |
+  review    an Omega agent answers OK or REJECT --------+
     |
   publish   commit, push, open the PR
     |
@@ -36,7 +39,8 @@ one SonarQube issue = one Omega workflow run, checkpoint after every step
     |
   merge     squash merge
 
-any step can reject: the PR is closed, the worktree removed, the reason logged.
+a second bad fix, a failed gate or a stuck test run rejects the issue:
+the PR is closed, the worktree removed, the reason logged.
 an issue whose run fails 3 times is rejected too, restarts included (cards 032, 034c).
 ```
 
@@ -46,7 +50,8 @@ an issue whose run fails 3 times is rejected too, restarts included (cards 032, 
   worktree. Tirion gets an exact instruction for the rule (`playbook()` in `src/fixer.ts`) and an
   environment with only `PATH`, `HOME` and the model key: no GitHub or SonarQube token. For pinning
   GitHub Actions, the crew resolves the real commit SHA with the GitHub API first, so the model never
-  guesses one. The free NVIDIA models fail in different ways (one answers `400 DEGRADED` for hours,
+  guesses one. When verify or the reviewer turned the last fix down, the prompt says why (cards 035a to
+  035d). The free NVIDIA models fail in different ways (one answers `400 DEGRADED` for hours,
   others hold a request for minutes), so the fix step tries each model in `NK_FIX_MODELS` in turn,
   resetting the worktree between tries, and logs which model made the fix.
 - **verify** rejects a change that touches another file or adds or removes more than 19 lines, and
@@ -56,9 +61,10 @@ an issue whose run fails 3 times is rejected too, restarts included (cards 032, 
   lines (card 034a). Run over the 74 fixes merged before it was added, this check flags one, the flawed
   rich PR #10.
 - **review** is an Omega agent (model `NK_REVIEW_MODEL`) that reads the SonarQube issue and the
-  diff and answers `OK:` or `REJECT:` with one sentence. A `REJECT` stops the job before anything is
-  pushed, and so does an answer with no verdict; the `OK` sentence goes into the PR description. Before turning this on we gave laguna 8
-  earlier PRs. It said OK to the 6 correct ones, and also to two of night 1's wrong pins (#19, #20),
+  diff and answers `OK:` or `REJECT:` with one sentence. A `REJECT` hands the job back to Tirion
+  with that sentence; after a second one the issue is rejected before anything is pushed. An answer with
+  no verdict rejects it at once. The `OK` sentence goes into the PR description. Before turning the
+  reviewer on we gave its model, laguna-xs-2.1, 8 earlier PRs. It said OK to the 6 correct ones, and also to two of night 1's wrong pins (#19, #20),
   which verify now rejects. Verify stays the main check, and the reviewer is a second one.
 - **gate** polls `api/qualitygates/project_status?pullRequest=N`; anything but `OK` rejects.
 - **merge** squash-merges and logs it once.
@@ -98,7 +104,8 @@ ledger merged 6, github merged 6, duplicate merges 0, ledger duplicates 0
 ```
 
 and `git -C state/sandbox/origin.git log --oneline main` shows six fix commits on top of the seed,
-one per issue. The morning report of the run is in `runs/<date>/sandbox/morning-report.md`. Our own
+one per issue. The stand-in for Tirion makes one bad fix on purpose, so `crew.log` also shows verify sending
+it back. The morning report of the run is in `runs/<date>/sandbox/morning-report.md`. Our own
 run is in [runs/plugtest-sandbox-2026-12-20.txt](runs/plugtest-sandbox-2026-12-20.txt).
 
 ### against the real services
@@ -198,14 +205,15 @@ required by hand, as the card says.
 
 Cards 034a and 034b took Tirion several tries: the small model kept changing one regular expression, and
 the larger one made no edit in 4 minutes. Each wrong result was thrown away and the card run again, with
-034b's pattern made simpler first. The rejected results are kept as `runs/build/034*-rejected*`.
+034b's pattern made simpler first. Card 035b had six edits and never came out right, so it was split into 035b and 035b2.
+The rejected results are kept as `runs/build/*-rejected*`.
 
 ### other tools
 
 Tirion is the main tool this was built with. Claude Code helped write the task cards, check Tirion's
 diffs, operate the runs and write the docs, and it made the hand changes listed above. GLM, MiniMax,
 Step and Qwen models were asked to propose or criticise the plan before the build, and GLM, GPT and
-Gemini reviewed the project late in it; cards 034a to 034d come from that review.
+Gemini reviewed the project late in it; cards 034a to 034d and 035a to 035d come from that review.
 
 ## evidence
 
