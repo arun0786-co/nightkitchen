@@ -1,0 +1,25 @@
+{"at":"2026-12-22T10:04:10.418Z","kind":"boot","issueKey":"-","detail":{"pid":50783,"until":"2026-12-22T10:13:10.417Z","model":"nvidia/nemotron-3-ultra-550b-a55b"}}
+{"at":"2026-12-22T10:04:13.629Z","kind":"picked","issueKey":"AaKdNRgQTYcgwpVulMl3","detail":{"rule":"python:S9000","file":"tests/test_api.py","line":264}}
+{"at":"2026-12-22T10:04:40.276Z","kind":"fixed","issueKey":"AaKdNRgQTYcgwpVulMl3","detail":{"model":"poolside/laguna-xs-2.1","exitCode":0,"summary":"Fixed python:S9000 issue in tests/test_api.py: converted `pytest.raises(UndefinedError, t.render, test=test)` at line 260 to context manager form `with pytest.raises(UndefinedError): t.render(test=test)`.","resultFile":"/Users/arun/workspace/nightkitchen/state/jinja/tirion/AaKdNRgQTYcgwpVulMl3.json"}}
+{"at":"2026-12-22T10:04:41.217Z","kind":"verified","issueKey":"AaKdNRgQTYcgwpVulMl3","detail":{"ok":true,"added":2,"removed":1,"newFailures":[]}}
+{"at":"2026-12-22T10:04:48.227Z","kind":"pr_opened","issueKey":"AaKdNRgQTYcgwpVulMl3","detail":{"pr":1}}
+{"at":"2026-12-22T10:05:50.394Z","kind":"gate","issueKey":"AaKdNRgQTYcgwpVulMl3","detail":{"pr":1,"status":"OK"}}
+{"at":"2026-12-22T10:05:56.074Z","kind":"merged","issueKey":"AaKdNRgQTYcgwpVulMl3","detail":{"pr":1}}
+{"at":"2026-12-22T10:07:01.379Z","kind":"picked","issueKey":"AaKdNRgQTYcgwpVulMl4","detail":{"rule":"python:S9000","file":"tests/test_api.py","line":299}}
+{"at":"2026-12-22T10:07:51.532Z","kind":"fixed","issueKey":"AaKdNRgQTYcgwpVulMl4","detail":{"model":"nvidia/nemotron-3-ultra-550b-a55b","exitCode":0,"summary":"Changed `pytest.raises(UndefinedError, env.from_string(\"{{ missing.attribute }}\").render)` at line 299 to the context manager form `with pytest.raises(UndefinedError):\\n            env.from_string(\"{{ missing.attribute }}\").render()`.","resultFile":"/Users/arun/workspace/nightkitchen/state/jinja/tirion/AaKdNRgQTYcgwpVulMl4.json"}}
+{"at":"2026-12-22T10:07:52.470Z","kind":"verified","issueKey":"AaKdNRgQTYcgwpVulMl4","detail":{"ok":true,"added":2,"removed":1,"newFailures":[]}}
+{"at":"2026-12-22T10:08:00.762Z","kind":"pr_opened","issueKey":"AaKdNRgQTYcgwpVulMl4","detail":{"pr":2}}
+{"at":"2026-12-22T10:09:02.125Z","kind":"gate","issueKey":"AaKdNRgQTYcgwpVulMl4","detail":{"pr":2,"status":"OK"}}
+{"at":"2026-12-22T10:09:08.641Z","kind":"merged","issueKey":"AaKdNRgQTYcgwpVulMl4","detail":{"pr":2}}
+{"at":"2026-12-22T10:10:44.447Z","kind":"picked","issueKey":"AaKdNRgQTYcgwpVulMl5","detail":{"rule":"python:S9000","file":"tests/test_api.py","line":316}}
+{"at":"2026-12-22T10:11:38.682Z","kind":"fixed","issueKey":"AaKdNRgQTYcgwpVulMl5","detail":{"model":"poolside/laguna-xs-2.1","exitCode":0,"summary":"Changed line 316 in test_default_undefined from the call form `pytest.raises(UndefinedError, env.from_string(\"{{ missing.attribute }}\").render)` to the context manager form:\n```python\n        with pytest.raises(UndefinedError):\n            env.from_string(\"{{ missing.attribute }}\").render()\n```","resultFile":"/Users/arun/workspace/nightkitchen/state/jinja/tirion/AaKdNRgQTYcgwpVulMl5.json"}}
+{"at":"2026-12-22T10:11:39.668Z","kind":"verified","issueKey":"AaKdNRgQTYcgwpVulMl5","detail":{"ok":true,"added":2,"removed":1,"newFailures":[]}}
+{"at":"2026-12-22T10:11:46.871Z","kind":"pr_opened","issueKey":"AaKdNRgQTYcgwpVulMl5","detail":{"pr":3}}
+{"at":"2026-12-22T10:12:49.544Z","kind":"gate","issueKey":"AaKdNRgQTYcgwpVulMl5","detail":{"pr":3,"status":"OK"}}
+{"at":"2026-12-22T10:12:57.520Z","kind":"merged","issueKey":"AaKdNRgQTYcgwpVulMl5","detail":{"pr":3}}
+{"at":"2026-12-22T10:14:02.025Z","kind":"picked","issueKey":"AaKdNRgQTYcgwpVulMl6","detail":{"rule":"python:S9000","file":"tests/test_api.py","line":322}}
+{"at":"2026-12-22T10:15:34.800Z","kind":"fixed","issueKey":"AaKdNRgQTYcgwpVulMl6","detail":{"model":"poolside/laguna-xs-2.1","exitCode":0,"summary":"The fix has been applied successfully. I changed `pytest.raises(UndefinedError, env.from_string(\"{{ missing - 1}}\").render)` on line 322 to the context manager form:\n\n```python\nwith pytest.raises(UndefinedError):\n    env.from_string(\"{{ missing - 1}}\").render()\n```","resultFile":"/Users/arun/workspace/nightkitchen/state/jinja/tirion/AaKdNRgQTYcgwpVulMl6.json"}}
+{"at":"2026-12-22T10:15:35.732Z","kind":"verified","issueKey":"AaKdNRgQTYcgwpVulMl6","detail":{"ok":true,"added":2,"removed":1,"newFailures":[]}}
+{"at":"2026-12-22T10:15:42.725Z","kind":"pr_opened","issueKey":"AaKdNRgQTYcgwpVulMl6","detail":{"pr":4}}
+{"at":"2026-12-22T10:16:44.511Z","kind":"gate","issueKey":"AaKdNRgQTYcgwpVulMl6","detail":{"pr":4,"status":"OK"}}
+{"at":"2026-12-22T10:16:50.379Z","kind":"merged","issueKey":"AaKdNRgQTYcgwpVulMl6","detail":{"pr":4}}
