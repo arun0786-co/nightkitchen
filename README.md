@@ -270,6 +270,9 @@ the [crew log](runs/2026-12-20/yarl/crew.log) but not in the report, because the
 finished steps. Card 030 now writes each failed attempt to the ledger, and the report lists it. With several forks the crew exits when the last one has no work left, so this night
 ran 3 hours 42 minutes.
 
+[One page for the whole night](runs/2026-12-20/README.md) starts with what needs a person. Card 033
+added it afterwards, so night 2's page was made from its ledgers on Dec 22.
+
 ### day 3 (2026-12-21, 09:10 to 15:30 IST, idle run on the final code)
 
 The code after card 030 ran on yarl for 6 hours 20 minutes, with night 2's ledger kept. Nothing on
