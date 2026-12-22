@@ -97,6 +97,17 @@ async function reject(d: Deps, job: Job, reason: string): Promise<string> {
   return `rejected: ${reason}`;
 }
 
+// verify and the reviewer hand a bad fix back to tirion once, with the reason. a second bad fix is rejected.
+async function sendBack(d: Deps, job: Job, reason: string): Promise<string> {
+  if (job.feedback !== undefined) return reject(d, job, reason);
+  d.ledger.append("sent_back", job.issue.key, { reason });
+  job.rejected = reason;
+  job.sentBack = true;
+  save(d, job);
+  await removeWorktree(d.exec, d.repo, job.dir);
+  return `rejected: ${reason}`;
+}
+
 export function steps(d: Deps) {
   const step = (name: string, description: string, body: (job: Job, note: string) => Promise<string>) =>
     tool({
@@ -128,7 +139,10 @@ export function steps(d: Deps) {
     step("fix", "Run Tirion on the issue in its worktree.", async (job) => {
       if (job.fixSummary !== undefined) return "fixed";
       await resetWorktree(d.exec, job.dir, d.repo.base);
-      const prompt = fixPrompt(job.issue, job.pin === undefined ? {} : { pin: job.pin });
+      const ctx: FixContext = {};
+      if (job.pin !== undefined) ctx.pin = job.pin;
+      if (job.feedback !== undefined) ctx.feedback = job.feedback;
+      const prompt = fixPrompt(job.issue, ctx);
       const resultFile = resolve(d.stateDir, "tirion", `${safe(job.issue.key)}.json`);
       mkdirSync(dirname(resultFile), { recursive: true });
       let r: FixResult = { ok: false, exitCode: 1, summary: "no fix model" };
