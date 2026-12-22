@@ -99,7 +99,7 @@ describe("morningReport", () => {
   it("says nothing went wrong on a clean night", () => {
     const r = morningReport([ev("2026-12-20T18:00:00.000Z", "boot", "-")], url);
     expect(r).toContain("## merged\n\nNone.");
-    expect(r).toContain("## what went wrong\n\n- Nothing.\n");
+    expect(r).toContain("## what went wrong\n\n- Nothing the crew noticed. Its checks can miss things.\n");
   });
 });
 

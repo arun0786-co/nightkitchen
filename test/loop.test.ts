@@ -148,6 +148,19 @@ describe("crewLoop", () => {
     expect(slept).toBe(0);
   });
 
+  it("counts attempts that failed before a restart", async () => {
+    const { stateDir, ledger } = setup();
+    ledger.append("failed", "A", { attempt: 1 });
+    ledger.append("failed", "A", { attempt: 2 });
+    const gaveUp: string[] = [];
+    const giveUp = async (i: SonarIssue) => void gaveUp.push(i.key);
+    const runIssue = async () => {
+      throw new Error("still broken");
+    };
+    await crewLoop(opts({ stateDir, ledger, listIssues: async () => [issue("A")], runIssue, giveUp }));
+    expect(gaveUp).toEqual(["A"]);
+  });
+
   it("gives up on an issue after three failed attempts", async () => {
     const { stateDir, ledger } = setup();
     const c = clock(5);
