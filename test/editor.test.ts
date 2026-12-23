@@ -16,6 +16,11 @@ describe("noteProblem", () => {
     expect(noteProblem(`${good} Thirty more wait.`, facts)).toContain('it says "Thirty"');
   });
 
+  it("turns down claims about SonarQube that the facts do not cover", () => {
+    expect(noteProblem(`${good} SonarQube is green.`, facts)).toBe('it says "green", and the facts do not cover that');
+    expect(noteProblem(`${good} The gate passed.`, facts)).toContain('it says "gate"');
+  });
+
   it("turns down unknown, missing and repeated facts and markup", () => {
     expect(noteProblem(`${good} {speed}`, facts)).toBe("{speed} is not one of the facts");
     expect(noteProblem("{merged} fixes were merged.", facts)).toBe("{rejected} is missing");
