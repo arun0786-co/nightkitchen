@@ -81,6 +81,32 @@ ran 3 hours 42 minutes.
 [One page for the whole night](../runs/2026-12-20/README.md) starts with what needs a person. Card 033
 added it afterwards, so night 2's page was made from its ledgers on Dec 22.
 
+## night 3 (2026-12-22, 23:00 to 06:03 IST)
+
+Eight forks were queued and the crew got through jinja and werkzeug and into aiohttp before 06:00, when it finished the
+issue it was on and stopped. multidict, frozenlist, propcache, aiosignal and typer were not reached. Nobody touched it:
+the crew started once on each fork, and the longest time without a new line in the ledgers is 10 minutes.
+[One page for the whole night](../runs/2026-12-22/README.md).
+
+- 83 pull requests merged, 0 twice: 36 on jinja, 34 on werkzeug, 13 on aiohttp. The ledgers and GitHub agree.
+- 13 fixes were sent back to Tirion, 9 by verify and 4 by the reviewer. 10 merged on the second try and 3 were rejected.
+  On jinja PR #7 the reviewer saw that only one of four calls had been changed; the second fix changed them all.
+- 5 were rejected: those 3, a werkzeug test run that did not finish, and werkzeug PR #35, where SonarQube's gate
+  failed on reliability.
+- 4 workflows failed and went through on the next attempt.
+- Open SonarQube issues went from 299 to 187 on the three forks together.
+
+Every merged diff was read the next morning and none is wrong. jinja PR #39 indents one line too far, which Python
+accepts. The 8 action pins match the commits their tags point to. The full jinja and werkzeug test suites
+pass on the merged branches (911 and 1016 tests), and so does the changed aiohttp test file (146). 3 fixes
+are in werkzeug's `examples/`, which no test runs. Most of the night was one kind of fix: 71 of 83 turn a
+`pytest.raises` call into a `with` block.
+
+The editor's note said SonarQube was green on the three projects. It was not told that, and it is wrong: each pull
+request passed, but the forks' main branches fail the gate on coverage of new code, which the forks do not send.
+On pull requests SonarQube skips that condition when the change is small. The page has a correction, and cards 038a and
+038b turn such notes down.
+
 ## day 3 (2026-12-21, 09:10 to 15:30 IST, idle run)
 
 The code after card 030 ran on yarl for 6 hours 20 minutes, with night 2's ledger kept. Nothing on

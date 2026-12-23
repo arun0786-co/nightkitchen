@@ -23,6 +23,7 @@ analysed by CI on every push, and its quality gate on `main` passes.
 | [day runs](runs/2026-12-20-day/morning-report.md), Dec 20, httpie and tqdm | 20 | 1 | 0 | all right |
 | [night 2](runs/2026-12-20/README.md), Dec 20, yarl, rich, tqdm | 30 | 0 | 0 | 29 right, 1 also changed a print format |
 | [idle run](runs/2026-12-21/yarl/crew.log), Dec 21, yarl, `kill -9` twice | 0 | 0 | 0 | nothing was left to fix |
+| [night 3](runs/2026-12-22/README.md), Dec 22, 23:00 to 06:03, jinja, werkzeug, aiohttp | 83 | 5 | 0 | all right, 1 with a line indented too far |
 | [plug test](runs/plugtest-2026-12-22/) and [trials](runs/trials-2026-12-22/), Dec 22, six new forks, `kill -9` three times | 15 | 0 | 0 | all right |
 
 The SonarQube gate had passed all 8 wrong fixes of night 1, which is why verify now checks the flagged line
@@ -34,7 +35,8 @@ itself. [What happened each night](docs/nights.md).
 |---|---|
 | it surviving `kill -9` on your machine, no accounts, 3 minutes | [pull the plug yourself](#pull-the-plug-yourself) |
 | the same test on the real GitHub and SonarQube | [runs/plugtest-2026-12-22](runs/plugtest-2026-12-22/) |
-| the morning report | [runs/2026-12-20/README.md](runs/2026-12-20/README.md) |
+| the morning report | [runs/2026-12-22/README.md](runs/2026-12-22/README.md) |
+| 7 hours of work with nobody touching it | [crew logs of night 3](runs/2026-12-22/) |
 | Tirion fixing real code | [merged PRs on the werkzeug fork](https://github.com/arun0786-co/werkzeug/pulls?q=is%3Apr+is%3Amerged) |
 | the Omega workflow | [`src/night.ts`](src/night.ts) |
 | how Tirion built this repo | [`tasks/`](tasks/) and [`runs/build/`](runs/build/) |
@@ -60,7 +62,8 @@ Nothing was sent to the original projects.
 
 The editor writes the opening note of the morning page. It may not write a count itself: it writes
 `{merged}` and code fills in the number from the ledger. A note with its own number in it goes back once
-with the reason, and a second bad one is left out (cards 037a to 037g).
+with the reason, and a second bad one is left out (cards 037a to 037g). On night 3 it also claimed SonarQube was green, which it had
+not been told and which was wrong, so such claims are turned down too (cards 038a and 038b).
 
 ## how one issue goes through the night
 
