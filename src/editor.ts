@@ -29,6 +29,8 @@ export function noteProblem(text: string, facts: Facts): string {
   if (new Set(used).size < used.length) return "a placeholder is used twice";
   const word = NUMBER.exec(text.replace(/\{(\w+)\}/g, ""));
   if (word) return `it says "${word[0]}", use a placeholder or leave it out`;
+  const state = /\b(green|gates?|pass(?:ed|es|ing)?|healthy|coverage)\b/i.exec(text);
+  if (state) return `it says "${state[0]}", and the facts do not cover that`;
   if (text.length > 700 || /[<>[\]|#`]|https?:/.test(text)) return "it must be a short plain paragraph";
   return "";
 }
